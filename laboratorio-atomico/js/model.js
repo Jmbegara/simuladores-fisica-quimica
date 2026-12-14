@@ -5,3 +5,22 @@ function elementPosition(z){for(let i=0;i<rows.length;i++){let j=rows[i].indexOf
 function electronConfig(z){let remaining=z,occ={};for(let [orb,cap] of [['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6],['5s',2],['4d',10],['5p',6],['6s',2],['4f',14],['5d',10],['6p',6],['7s',2],['5f',14],['6d',10],['7p',6]]){occ[orb]=Math.min(remaining,cap);remaining-=occ[orb]};let exceptions={24:{'4s':1,'3d':5},29:{'4s':1,'3d':10},41:{'5s':1,'4d':4},42:{'5s':1,'4d':5},44:{'5s':1,'4d':7},45:{'5s':1,'4d':8},46:{'5s':0,'4d':10},47:{'5s':1,'4d':10},57:{'4f':0,'5d':1},58:{'4f':1,'5d':1},64:{'4f':7,'5d':1},78:{'6s':1,'5d':9},79:{'6s':1,'5d':10},89:{'5f':0,'6d':1},90:{'5f':0,'6d':2},91:{'5f':2,'6d':1},92:{'5f':3,'6d':1},93:{'5f':4,'6d':1},96:{'5f':7,'6d':1},103:{'6d':0,'7p':1}};return Object.assign(occ,exceptions[z]||{})}
 function configLevels(occ){let a=Array(7).fill(0);for(let [k,v] of Object.entries(occ))a[+k[0]-1]+=v;return a}
 function simpleIon(z,E){return z>=1&&z<=20&&E<=20&&((z===E)||({1:[0,2],3:[2],4:[2],7:[10],8:[10],9:[10],11:[10],12:[10],13:[10],15:[18],16:[18],17:[18],19:[18],20:[18]}[z]||[]).includes(E))}
+
+const rows=[[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2],[3,4,0,0,0,0,0,0,0,0,0,0,5,6,7,8,9,10],[11,12,0,0,0,0,0,0,0,0,0,0,13,14,15,16,17,18],[19,20,...Array.from({length:16},(_,i)=>21+i)],[37,38,...Array.from({length:16},(_,i)=>39+i)],[55,56,0,...Array.from({length:15},(_,i)=>72+i)],[87,88,0,...Array.from({length:15},(_,i)=>104+i)],[0,0,...Array.from({length:15},(_,i)=>57+i),0],[0,0,...Array.from({length:15},(_,i)=>89+i),0]];
+
+// Neutral ground state only. The period is tabulated even when ns is empty (Pd).
+function analyzeNeutral(z) {
+  const {group, period} = elementPosition(z);
+  const occ = electronConfig(z);
+  const levels = configLevels(occ);
+  const outer = levels.findLastIndex(v => v > 0) + 1;
+  const external = levels[outer - 1];
+  const block = !group ? 'f' : group >= 3 && group <= 12 ? 'd' : 'representative';
+  const candidates = block === 'representative'
+    ? [period+'s', period+'p']
+    : [period+'s', (period-1)+'d'];
+  if (block === 'f') candidates.push((period-2)+'f', period+'p');
+  const orbitals = candidates.filter(k => occ[k]);
+  const valence = block === 'f' ? null : orbitals.reduce((sum,k) => sum + occ[k], 0);
+  return {z, group, period, block, outer, external, orbitals, valence};
+}

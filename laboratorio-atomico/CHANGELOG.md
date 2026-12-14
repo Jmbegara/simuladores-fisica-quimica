@@ -1,3 +1,11 @@
+## 5.5 · Pendiente de publicación
+
+- Migración del HTML 5.3 a la base modular 5.4 de JMB. Se conservan la ruta, los datos científicos y los avisos de licencia.
+- Numeración de grupos y períodos. La selección respeta las series separadas y la excepción del hidrógeno en la familia de los alcalinos.
+- Distinción entre última capa y valencia con subniveles resaltados. Justificaciones compartidas entre constructor, juego y solucionario.
+- Corrección por campo con dos puntos solo por respuesta completa. Ajuste de controles y desplazamiento de la tabla en móvil.
+- Pruebas de modelo, posición, juegos y fichas en tests/. El HTML portátil se genera desde las fuentes.
+
 ## 5.4
 - Eliminado el bloque «Tu misión»; datos de alcance en «Acerca de».
 - Márgenes verticales más compactos.

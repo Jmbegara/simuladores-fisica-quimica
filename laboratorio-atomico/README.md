@@ -1,13 +1,26 @@
-# Laboratorio atómico 5.4 — JMB
+# Laboratorio atómico 5.5 — JMB
 Recurso docente de Física y Química. Desarrollo asistido por ChatGPT.
 
-## GitHub Pages
-1. Crea un repositorio y sube **el contenido** de esta carpeta, incluidos los archivos ocultos.
-2. En Settings → Pages → Build and deployment, selecciona Deploy from a branch, rama main y /(root). Guarda.
-3. Abre la URL que aparece en Pages. No es una web privada por defecto; no publiques escudos sin permiso.
+## Dirección y distribución
 
-## GitLab Pages
-Sube el contenido al repositorio, incluido `.gitlab-ci.yml`. La pipeline de la rama por defecto publica la web; consulta Deploy → Pages. Requiere un runner habilitado.
+La entrada modular es [laboratorio-atomico/](https://jmbegara.github.io/simuladores-fisica-quimica/laboratorio-atomico/). Conserva la carpeta completa bajo la raíz del portal. Para distribuir un único archivo usa `Laboratorio_atomico_5_5_portatil.html`. La actualización de la web requiere revisión y fusión en la rama que sirve Pages.
+
+## Lectura de la configuración electrónica
+
+En modo completo abre Configuración electrónica. La tarjeta de nivel señala la última capa ocupada y el marcado de subniveles indica qué orbitales se consideran para la valencia del átomo neutro. En Sc se cuentan 4s y 3d (2 externos y 3 de valencia). En Ga se cuentan 4s y 4p (3 y 3). En Pd el nivel ocupado más alto es 4 y el período es 5. Para los iones se conserva la posición del elemento.
+
+## Comprobación desde esta carpeta
+
+Con Node.js y Python 3 ejecuta:
+
+```sh
+node tests/model.test.cjs
+node tests/position.test.cjs
+python3 tools/build_portable.py
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+En otra terminal, desde la misma carpeta, ejecuta `python3 tests/ui.py http://127.0.0.1:8000/`. Esta prueba opcional requiere Playwright para Python y Chromium. Comprueba el sitio y entrega el portátil desde el disco con la red desactivada. La prueba de impresión inspecciona el contenido que recibe el navegador sin abrir el diálogo del sistema.
 
 ## Uso local
 Abre index.html o ejecuta `python -m http.server 8000` desde esta carpeta. También puedes abrir el HTML portátil. No hay dependencias JS externas.
