@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="JMB">
+  <meta name="robots" content="noindex,nofollow"><title>Pruebas · Simuladores de Física y Química · JMB</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f5f6ed; color: #233f2c; font: 16px/1.5 system-ui, sans-serif }
+    header { background: linear-gradient(112deg,#203f2b,#486831); border-bottom: 4px solid #e5ba2b; color: white }
+    main, .bar { width: min(940px,90%); margin: auto }
+    .bar, .action { display: flex; align-items: center; gap: 14px }
+    .bar { padding: 18px 0; font-weight: 650 }
+    strong { font: bold 26px Georgia, serif; color: #ffda65; border-right: 1px solid #ffffff50; padding-right: 14px }
+    .course { margin-left: auto; font-size: .85rem; white-space: nowrap }
+    h1 { margin: clamp(32px,7vh,76px) 0 24px; font-size: clamp(2rem,5vw,3rem); line-height: 1.12; letter-spacing: -.045em }
+    .cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; margin-bottom: 40px }
+    .cards a { background: white; color: inherit; text-decoration: none; border: 1px solid #d6decd; border-radius: 22px; overflow: hidden;
+        box-shadow: 0 8px 24px #243a2010; display: flex; flex-direction: column }
+    .cards a:hover, .cards a:focus-visible { border-color: #476943; box-shadow: 0 10px 28px #243a2025 }
+    a:focus-visible { outline: 3px solid #345734; outline-offset: 4px }
+    .art { background-color: #e2edda; background-image: radial-gradient(#35573522 1px, transparent 1px); background-size: 16px 16px }
+    a + a .art { background-color: #fbefd0 }
+    svg { display: block; width: 100%; height: clamp(160px,24vw,210px) }
+    h2, p, .action { margin: 0 6% }
+    h2 { margin-top: 22px; font-size: clamp(1.35rem,3vw,1.7rem); letter-spacing: -.035em }
+    p { margin-block: 8px 24px; color: #506052 }
+    .action { margin-top: auto; padding: 16px 0; border-top: 1px solid #e2e8de; font-weight: 700 }
+    .arrow { margin-left: auto; background: #315736; color: white; border-radius: 50%; width: 36px; text-align: center; font: 22px/36px system-ui }
+    a:hover .arrow, a:focus-visible .arrow { background: #e5ba2b; color: #203f2b }
+    @media (max-width: 700px) {
+      .cards { grid-template-columns: 1fr; gap: 18px }
+      .bar { gap: 8px; font-size: .9rem }
+      strong { font-size: 22px; padding-right: 8px }
+    }
+    #journey, #laboratory button { font: inherit; font-weight: 650; color: white; background: #315736; padding: 8px 14px; border: 0; border-radius: 9px; cursor: pointer }
+    #journey { margin-bottom: 16px }
+    #journey + p { margin: 0 0 18px }
+    #classroom { margin-bottom: 18px }
+    #classroom a { color: #315736; font-weight: 650 }
+    #classroom p { margin: 0 0 10px }
+    #laboratory { margin: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; border: none; background: #315736 }
+    #laboratory[open] { display: flex; flex-direction: column }
+    #laboratory button { align-self: flex-start }
+    #laboratory iframe { width: 100%; flex: 1; min-height: 0; border: none; background: white }
+  </style>
+</head>
+<body><div style="background:#ffe5a0;color:#422800;text-align:center;padding:8px;font:600 14px system-ui">PRUEBAS · Usa solo datos ficticios</div>
+  <header><div class="bar"><strong>JMB</strong> Física y Química <span class="course">3.º ESO</span></div></header>
+  <main>
+    <h1>Laboratorios virtuales</h1>
+    <button id="journey">Iniciar jornada de aula</button>
+    <section id="classroom" hidden>
+      <p>Configura el grupo y abre un laboratorio. Usa «Volver al portal» para cambiar de actividad. Guarda cada curso antes de recargar o cerrar esta pestaña. <a href="./modo-aula/Plantilla_alumnado.xlsx" download>Descargar plantilla Excel</a></p>
+      <div id="portalAula"></div>
+    </section>
+    <div class="cards">
+      <a href="./laboratorio-atomico/index.html">
+        <div class="art">
+          <svg aria-hidden="true" viewBox="-180 -105 360 210">
+            <defs>
+              <radialGradient id="green" cx=".32" cy=".25" r=".78">
+                <stop stop-color="#96c6a2"/><stop offset=".5" stop-color="#47865b"/><stop offset="1" stop-color="#183f30"/>
+              </radialGradient>
+              <radialGradient id="gold" cx=".32" cy=".25" r=".78">
+                <stop stop-color="#fff5a8"/><stop offset=".52" stop-color="#f8c844"/><stop offset="1" stop-color="#c4730c"/>
+              </radialGradient>
+              <ellipse id="orbit" rx="100" ry="36"/>
+            </defs>
+            <g fill="none" stroke="#396646" stroke-width="2">
+              <use href="#orbit"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(-60)"/>
+            </g>
+            <g fill="url(#green)">
+              <circle cx="-100" r="9"/><circle cx="50" cy="-86.6" r="9"/><circle cx="50" cy="86.6" r="9"/>
+              <circle cx="-10" cy="-9" r="16"/><circle cx="10" cy="9" r="16"/>
+            </g>
+            <g fill="url(#gold)"><circle cx="12" cy="-11" r="15"/><circle cx="-11" cy="11" r="15"/></g>
+          </svg>
+        </div>
+        <h2>Laboratorio atómico</h2>
+        <p>Construye átomos con protones, neutrones y electrones. Explora los isótopos de cada elemento.</p>
+        <span class="action">Abrir laboratorio <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a href="./laboratorio-enlaces/index.html">
+        <div class="art">
+          <svg aria-hidden="true" viewBox="-180 -105 360 210">
+            <path d="M-91 45 0 -29 91 45" fill="none" stroke="#627056" stroke-width="18"/>
+            <path d="M-91 41 0 -33 91 41" fill="none" stroke="#bfc7a7" stroke-width="6"/>
+            <circle cy="-29" r="48" fill="url(#green)"/>
+            <g fill="url(#gold)"><circle cx="-91" cy="45" r="31"/><circle cx="91" cy="45" r="31"/></g>
+          </svg>
+        </div>
+        <h2>Laboratorio de enlaces</h2>
+        <p>Descubre cómo se unen los átomos y compara los enlaces iónico, covalente y metálico.</p>
+        <span class="action">Abrir laboratorio <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </main>
+  <dialog id="laboratory" aria-label="Laboratorio de la jornada">
+    <button>← Volver al portal</button>
+    <iframe title="Laboratorio" allowfullscreen></iframe>
+  </dialog>
+  <script src="./modo-aula/modo-aula.js"></script>
+  <script src="./modo-aula/jornada.js"></script>
+</body>
+</html>

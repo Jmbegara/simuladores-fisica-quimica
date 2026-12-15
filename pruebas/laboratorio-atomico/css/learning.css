@@ -1,0 +1,45 @@
+.familyCell{border:2px solid var(--family)!important;border-radius:4px}.familyLegend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.familyLegend span{font-size:.82rem;border:1px solid var(--family);border-left:5px solid var(--family);border-radius:5px;padding:4px 7px}.familyLegend small{width:100%}.electronLevel.outerLevel{border:2px solid #b79632;background:#f8edbf;color:#253d24}.filling{margin-top:12px;border:1px solid #aebda0;border-radius:9px;padding:10px}.fillOrder{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:7px}.fillOrb{display:grid;gap:3px;border:1px solid #bbc5b5;border-radius:7px;padding:8px;text-align:center}.fillOrb.occupied{background:#e5eed8;color:#253d24;border-color:#75925d}.fillOrb small{font-size:.7rem}.fillOrb b{font-size:1.2rem}body[data-info=basic] #electronicPanel,body[data-info=basic] .tabs [data-tab=iso],body[data-info=basic] .challenge,body[data-info=basic] #familyLegend{display:none!important}.worksheetPaper{padding:24px;margin-top:20px;border:1px solid #b5c3a7;border-radius:12px;background:white;color:#243124}.worksheetPaper li{margin:0 0 18px;break-inside:avoid}.worksheetPaper .answer{background:#edf4e5;padding:8px;margin:6px 0}.worksheetTopics{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}.sheetLine{border-bottom:1px dotted #a7afa1;height:24px}.worksheetPaper h2{margin-top:0}@media print{body.printingSheet>*{display:none!important}body.printingSheet #printSheetRoot{display:block!important;position:static;color:black;background:white}#printSheetRoot .worksheetPaper{border:0;padding:0;margin:0}#printSheetRoot .answer{background:none;color:black} @page{size:A4;margin:16mm}}
+
+.discoveryTabs{display:flex;gap:6px;padding:5px;background:rgba(120,140,100,.10);border:1px solid #aebda0;border-radius:10px;margin-bottom:12px}.discoveryTabs button{flex:1;font-weight:650;border:1px solid transparent;line-height:1.25}.discoveryTabs button[aria-selected=true]{background:var(--green,#365633);color:white;border-color:transparent}.discoveryTabs button:focus-visible{outline:2px solid #c6a13d;outline-offset:2px}.discoveryTabs button[hidden]{display:none!important}
+
+/* 5.3: tarjeta de identidad y exploración contextual. Ambos modos conservan las pestañas. */
+.identity.identityCard{background:linear-gradient(155deg,#fff 10%,#f7f9f1 100%);border:1px solid #b9c9a8;border-radius:16px;padding:12px 14px 10px;margin:0 0 12px;box-shadow:0 3px 9px #29452716,inset 0 1px 0 #fff;overflow-wrap:anywhere;}
+.identityCard .symbol{margin-top:0;gap:4px}.identityCard .symbol .el{color:var(--green,#416638)}.identityCard .hint{max-width:38ch;margin:auto}.identityCard .tag{margin:6px 0}
+body[data-style=classic] .identity.identityCard{border-color:#aabda0;box-shadow:0 3px 8px #243d2915,inset 0 1px 0 #fff}
+.natureIsotope{font-size:1.04rem;font-weight:700;color:var(--ink)}.natureExplore{margin-top:10px;font-weight:600}.ablist .isochoice[aria-pressed=true]{outline:2px solid var(--green,#416638);outline-offset:-2px}
+body[data-info=basic] #naturePane .half{display:none!important}
+body[data-info=basic] #naturePane .abheadline{font-size:1.25rem}
+@media(max-width:420px){.identity.identityCard{padding:10px}.identityCard .symbol .el{font-size:70px}.discoveryTabs button{padding:8px 5px;font-size:.86rem}}
+
+/* 5.4: menos separación vertical, sin reducir el tamaño del texto ni los controles. */
+main{padding-top:12px;padding-bottom:12px}
+.tabs{margin-bottom:10px}
+#buildView .layout{gap:12px}
+#buildView .periodic,#buildView .challenge{margin-top:12px}
+@media(max-width:850px){main{padding-top:8px;padding-bottom:8px}.tabs{margin-bottom:8px}#buildView .layout{gap:8px}#buildView .periodic,#buildView .challenge{margin-top:8px}}
+
+.axis {
+  align-self: center;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 700;
+  border-radius: 5px;
+}
+.axisName { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+.axis.current, mark.valence {
+  background: #fae9a1;
+  color: #233d24;
+  box-shadow: inset 0 -2px #987415;
+}
+mark.valence { padding: 1px 3px; border-radius: 4px; white-space: nowrap }
+.axis { position: relative }
+.gameFeedback span:is(.correct,.wrong) { padding: 0; border-radius: 0 }
+.layout > *, .gameSplit > *, .basket { min-width: 0 }
+@media (max-width: 520px), (min-width: 801px) and (max-width: 940px) {
+  .basket, body[data-style=classic] .basket { padding: 5px 1px; font-size: clamp(12px,3.3vw,15px) }
+  .controls { gap: 2px }
+  .controls button { padding: 6px 4px; flex: 1 }
+  .controls input { min-width: 0; width: 43px; padding: 5px 1px; appearance: textfield }
+  .controls input::-webkit-inner-spin-button { appearance: none }
+}
+#aulaMount { margin-bottom: 10px; --aula-green: #365633; --aula-gold: #e5c353 }
