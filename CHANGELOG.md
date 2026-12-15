@@ -2,7 +2,8 @@
 
 ## Atómico 5.6 y Enlaces 2.7 · Pendiente de publicación
 
-- Se externaliza Modo aula 1.1.1 con licencia MIT. Los dos adaptadores usan la misma coordinación de turnos, independiente del banco de preguntas.
+- Se incorpora una jornada opcional en memoria con grupos independientes, Excel maestro, alias, exclusiones temporales, parada manual, tres velocidades y asignación directa.
+- Se externaliza Modo aula 1.2.0 con licencia MIT. Los dos adaptadores usan la misma coordinación de turnos, independiente del banco de preguntas.
 - Se añade Modo aula a Jugar y se conserva la integración de Ponte a prueba. Se bloquean respuestas durante la ruleta y se invalidan los turnos de ausentes.
 - Se generan ambos HTML portátiles desde las entradas web y se prueban los flujos de aula con identificadores ficticios.
 

@@ -30,7 +30,7 @@ def exercise(browser, lab, portable):
     page.goto(url)
     js, click, loc = page.evaluate, page.click, page.locator
     js('window.testAula=' + ('atomQuiz.aula' if atom else 'aulaEnlaces'))
-    assert js("ModoAula.version==='1.1.1' && !testAula.state.enabled")
+    assert js("ModoAula.version==='1.2.0' && !testAula.state.enabled")
     assert loc('#aulaMount').count() == 1
     click('[data-tab=game]' if atom else '[data-tab=practicar]')
     start = '[data-mode=iso]' if atom else '#quizStart'

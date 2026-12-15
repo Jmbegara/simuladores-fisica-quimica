@@ -1,6 +1,6 @@
 ## 5.6 · Pendiente de publicación
 
-- Jugar se conecta al módulo compartido Modo aula 1.1.1. Una pregunta omitida no suma puntos. Las fichas y la lógica científica se mantienen.
+- Jugar se conecta al módulo compartido Modo aula 1.2.0. Una pregunta omitida no suma puntos. Las fichas y la lógica científica se mantienen.
 - Se genera el portátil con el adaptador y la licencia del módulo.
 
 ## 5.5
