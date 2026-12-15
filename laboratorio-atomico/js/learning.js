@@ -1,7 +1,7 @@
 // Shared educational rules, question generation and explicit source notes. JMB, 2026.
 const families={1:'Alcalinos',2:'Alcalinotérreos',13:'Familia del boro',14:'Carbonoideos',15:'Nitrogenoideos',16:'Calcógenos (anfígenos)',17:'Halógenos',18:'Gases nobles'};
 const familyColors={1:'#bd783a',2:'#9271a8',13:'#3a8b8b',14:'#6d8d45',15:'#697ac0',16:'#b15e78',17:'#a78a28',18:'#4c799a'};
-function decorateFamilies(){for(const b of document.querySelectorAll('#ptable .cell')){const z=+b.dataset.z,g=elementPosition(z).group;if(z===1||!families[g])continue;b.classList.add('familyCell');b.style.setProperty('--family',familyColors[g]);b.title+=` · Grupo ${g}: ${families[g]}`;} $('familyLegend').innerHTML=Object.entries(families).map(([g,name])=>`<span style="--family:${familyColors[g]}"><b>${g}</b> ${name}</span>`).join('')+'<small>H: grupo 1, no es un metal alcalino.</small>';}
+function decorateFamilies(grid,legend){for(const b of grid.querySelectorAll('.cell')){const z=+b.dataset.z,g=elementPosition(z).group;if(z===1||!families[g])continue;b.classList.add('familyCell');b.style.setProperty('--family',familyColors[g]);b.title+=` · Grupo ${g}: ${families[g]}`;} legend.innerHTML=Object.entries(families).map(([g,name])=>`<span style="--family:${familyColors[g]}"><b>${g}</b> ${name}</span>`).join('')+'<small>H: grupo 1, no es un metal alcalino.</small>';}
 const traceNuclides={'6-14':{note:'Carbono-14: natural y radiactivo, presente en trazas. Su proporción depende de la muestra y de su edad; no se incluye en el reparto representativo de C-12 y C-13.',source:'https://ciaaw.org/carbon.htm'},'1-3':{note:'Tritio: existe en trazas naturales; la proporción depende de la muestra.',source:'https://ciaaw.org/hydrogen.htm'}};
 function naturalLabel(z,a,known=true){const v=D[z]?.ab[a];return v>0?pct(v):traceNuclides[z+'-'+a]?'Presente en trazas':!known?'No consta en el catálogo':'Presencia natural no determinada · sin porcentaje registrado';}
 function fillingHelp(occ,analysis){const order=Object.keys(electronConfig(0));return `<details id="fillingDetails" class="filling"><summary>¿Cómo se llenan los niveles?</summary><p class="hint">Orden habitual de Aufbau (regla de las diagonales). Los números indican electrones ocupados / capacidad del subnivel. No es una escala de energías ni una secuencia temporal real.</p><div class="fillOrder">${order.map((orb,i)=>{const cap={s:2,p:6,d:10,f:14}[orb[1]],v=occ[orb]||0;return `<div class="fillOrb ${v?'occupied':''}"><small>${i+1} · nivel ${orb[0]}</small><b>${formatOrbital(orb,null,analysis)}</b><span>${v}/${cap}</span></div>`}).join('')}</div><p class="hint">El 4s aparece antes del 3d en la regla habitual. Las ocupaciones muestran la configuración calculada, incluidas las excepciones contempladas por el modelo; el orden no predice todas las configuraciones ni los iones.</p><a href="https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations" target="_blank" rel="noopener">Fuente: OpenStax</a></details>`}
@@ -52,4 +52,42 @@ function highlightAxes(z) {
   for (const axis of $('ptable').querySelectorAll('.axis')) {
     axis.classList.toggle('current', +axis.dataset.group === group || +axis.dataset.period === period);
   }
+}
+
+// El constructor, el selector de respuesta y la consulta comparten las posiciones.
+function periodicGrid(use) {
+  const nonmetals = [1,6,7,8,9,15,16,17,34,35,53];
+  const noble = [2,10,18,36,54,86,118];
+  const metalloids = [5,14,32,33,51,52];
+  return tableAxes() + rows.flatMap((row,i) => row.map((z,j) => {
+    if (!z) return '';
+    const {name,s} = D[z];
+    const style = `grid-row:${i+2};grid-column:${j+2}`;
+    const content = `<small>${z}</small>${s}`;
+    if (use === 'answer')
+      return `<button class="cell" style="${style}" data-answer="${z}" aria-label="${name}">${content}</button>`;
+    const kind = nonmetals.includes(z) ? 'nonmetal' : noble.includes(z) ? 'noble' :
+      metalloids.includes(z) ? 'metalloid' : '';
+    const attrs = `class="cell ${kind}" style="${style}" data-z="${z}" title="${name}"`;
+    return use === 'reference'
+      ? `<div ${attrs}>${content}<span>${name}</span></div>`
+      : `<button ${attrs}>${content}</button>`;
+  })).join('');
+}
+
+function buildPrompt(t,help) {
+  const chargeText = t.q ? 'con carga '+charge(t.q) : 'neutro';
+  return `Construye ${D[t.z].name}-${t.a} ${chargeText}.` + (help === 'guided' ? ` Número atómico: Z = ${t.z}.` : '');
+}
+
+function particleReasons(t) {
+  const electrons = t.q === 0 ? 'Sin carga, hay tantos electrones como protones.' :
+    t.q > 0 ? 'La carga positiva indica que faltan electrones.' :
+      'La carga negativa indica que hay electrones de más.';
+  const op = t.q < 0 ? '+' : '−';
+  return [
+    ['Protones', `El número atómico Z = ${t.z} indica cuántos protones hay.`],
+    ['Neutrones', `El número másico A cuenta protones y neutrones. A − Z = ${t.a} − ${t.z} = ${t.N}.`],
+    ['Electrones', `${electrons} Z − carga = ${t.z} ${op} ${Math.abs(t.q)} = ${t.E}.`]
+  ];
 }

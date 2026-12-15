@@ -13,7 +13,7 @@ def verify(page, url):
     page.on("requestfailed", lambda request: errors.append(request.url))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(url)
-    assert '5.6' in page.title()
+    assert '5.7' in page.title()
     js = page.evaluate
     loc = page.locator
     click = page.click
@@ -109,7 +109,7 @@ def verify(page, url):
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=which('chromium'))
     for url in [argv[1],
-                'http://localhost/Laboratorio_atomico_5_6_portatil.html']:
+                'http://localhost/Laboratorio_atomico_5_7_portatil.html']:
         page = browser.new_page()
         page.set_default_timeout(4000)
         if url.endswith('_portatil.html'):

@@ -1,4 +1,10 @@
-## 5.6 · Pendiente de publicación
+## 5.7 · En revisión
+
+- Tres opciones de ayuda independientes para juegos y fichas. Consulta de los 118 elementos sin cambiar la selección del constructor ni registrar respuestas.
+- Arquitecto explica el cálculo de las tres partículas, incluida la carga con signo. Las fichas conservan las instrucciones al mostrar o imprimir su solucionario.
+- Pruebas de Chromium para los dos estilos, dos tamaños de pantalla y partidas con y sin Modo aula. Portátil regenerado.
+
+## 5.6
 
 - Jugar se conecta al módulo compartido Modo aula 1.2.0. Una pregunta omitida no suma puntos. Las fichas y la lógica científica se mantienen.
 - Se genera el portátil con el adaptador y la licencia del módulo.

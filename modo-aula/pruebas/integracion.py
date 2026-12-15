@@ -22,7 +22,7 @@ def exercise(browser, lab, portable):
     page.on('requestfailed', lambda req: errors.append(req.url))
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
     if portable:
-        path = root / folder / ('Laboratorio_atomico_5_6_portatil.html' if atom else
+        path = root / folder / ('Laboratorio_atomico_5_7_portatil.html' if atom else
                                 'Laboratorio_enlaces_2_7_portatil.html')
         url += path.name
         page.route(url, lambda route: route.fulfill(path=path))

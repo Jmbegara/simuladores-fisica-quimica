@@ -7,6 +7,7 @@ const atomQuiz = (() => {
       $('gameBody').querySelectorAll('button,input').forEach(el => el.disabled = blocked);
       $('checkGame').disabled = blocked;
       $('quitGame').disabled = drawing;
+      $('openReference').disabled = drawing;
     },
     clearDraft() {
       game.choice = null;
