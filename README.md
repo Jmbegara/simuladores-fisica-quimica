@@ -5,7 +5,7 @@ Aplicaciones educativas de JMB para 3.º de ESO. El [portal](./index.html) reún
 | Aplicación | Ruta en GitHub Pages | Versión incluida |
 | --- | --- | --- |
 | [Laboratorio atómico](./laboratorio-atomico/index.html) | `./laboratorio-atomico/` | 5.3 |
-| [Laboratorio de enlaces](./laboratorio-enlaces/index.html) | `./laboratorio-enlaces/` | 2.4 |
+| [Laboratorio de enlaces](./laboratorio-enlaces/index.html) | `./laboratorio-enlaces/` | 2.6 |
 
 ## Uso local
 
