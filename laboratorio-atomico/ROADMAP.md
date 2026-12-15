@@ -10,5 +10,6 @@ Base: proyecto modular 5.4 suministrado. Primero compara con la versión publica
 - [x] Resaltar gráficamente los subniveles de valencia pertinentes, no solo la última capa. Mantener ayuda desplegable y niveles numerados.
 - [x] Añadir pruebas científicas y de interfaz para B, He, K, Sc, Ga, Cl−, Pd y selección de familias; comprobar ambos estilos, ambos modos, juegos y fichas.
 
-## Fuera de alcance inmediato
-Modo aula: módulo compartido independiente; integración posterior, sin datos de alumnos en el repositorio. Laboratorio de enlaces: migración separada; no cambiar su lógica en esta tarea.
+## 5.6
+
+- [x] Integrar el módulo común de aula en Jugar y verificar sesiones locales con datos ficticios.

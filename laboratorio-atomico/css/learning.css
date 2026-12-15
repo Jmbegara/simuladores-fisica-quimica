@@ -42,3 +42,4 @@ mark.valence { padding: 1px 3px; border-radius: 4px; white-space: nowrap }
   .controls input { min-width: 0; width: 43px; padding: 5px 1px; appearance: textfield }
   .controls input::-webkit-inner-spin-button { appearance: none }
 }
+#aulaMount { margin-bottom: 10px; --aula-green: #365633; --aula-gold: #e5c353 }

@@ -3,7 +3,7 @@
 - Trabaja en una rama independiente y solicita revisión mediante pull request. La raíz de main alimenta GitHub Pages.
 - Conserva a JMB como autor, así como las fuentes, créditos, licencias y versiones internas. Evita cambios científicos o en los juegos durante tareas de estructura.
 - Usa rutas relativas. Mantén cada entrada en laboratorio-*/index.html y conserva los dos archivos de redirección. Guarda futuros módulos y recursos específicos dentro de la carpeta de su aplicación.
-- No incluyas datos identificativos de alumnos, tampoco en pruebas ni ejemplos. Mantén modo-aula reservado hasta que se solicite su desarrollo.
+- No incluyas datos identificativos de alumnos, tampoco en pruebas ni ejemplos. Mantén Modo aula en modo-aula/modo-aula.js. Regenera los portátiles con `python3 tools/build_portables.py` y ejecuta las pruebas indicadas en modo-aula/README.md.
 
 ## Validación antes de entregar
 

@@ -1,0 +1,46 @@
+header.labHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  padding: 10px 4%;
+  box-shadow: 0 4px 16px #243d2926;
+}
+.labHeader .brand { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.labHeader .brand img { width: 52px; height: 52px; object-fit: contain; flex: none }
+.labHeader .brand h1 { margin: 0; font-size: clamp(20px,2.4vw,28px); line-height: 1.2; letter-spacing: -.5px }
+.labHeader .brand .eyebrow { font-size: 11px; color: #ffdf78; letter-spacing: .12em; text-transform: uppercase }
+.labHeader .brand .version { display: inline-block; margin-left: 8px; padding: 3px 7px; font-size: 12px; letter-spacing: normal }
+.labHeader .brand div { overflow-wrap: anywhere }
+.labControls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap }
+.labControls > :is(a,button) {
+  padding: 8px 12px;
+  font: 650 14px/1.3 system-ui,sans-serif;
+  text-decoration: none;
+  border: 1px solid #fff9;
+  border-radius: 9px;
+  background: white;
+  color: #213d29;
+  cursor: pointer;
+}
+.labControls > :first-child { background: #ffda65; border-color: #ffda65 }
+.labControls > :is(a,button):hover { background: #fff3c2 }
+.labControls > :focus-visible { outline: 3px solid white; outline-offset: 2px }
+@media (max-width: 850px) {
+  header.labHeader { padding: 7px 10px; gap: 6px }
+  .labHeader .brand { gap: 8px }
+  .labHeader .brand img { width: 36px; height: 36px }
+  .labHeader .brand h1 { font-size: 18px }
+  .labHeader .brand .eyebrow { font-size: 9px }
+  .labHeader .brand small { display: none }
+  .labControls { gap: 5px }
+  .labControls > :is(a,button) { padding: 6px 8px; font-size: 12px; min-height: 32px }
+}
+@media (max-width: 430px) {
+  .labControls { width: 100%; flex-wrap: nowrap }
+  .labControls > :is(a,button) { text-align: center; padding-inline: 4px; flex: 1 1 0; align-self: stretch }
+}
