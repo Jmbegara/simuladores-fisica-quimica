@@ -55,6 +55,12 @@ def verify(page, url):
     page.fill('#answerG','3')
     page.fill('#answerR','2')
     click('#checkGame')
+    # El fondo de cada resultado debe quedar dentro de su línea.
+    fields = loc('#gameFeedback span:is(.correct,.wrong)')
+    assert fields.count() == 2
+    assert fields.evaluate_all('''fields => fields.every((field, i) =>
+        !i || fields[i-1].getBoundingClientRect().bottom <= field.getBoundingClientRect().top
+    )''')
     feedback = loc('#gameFeedback').inner_text()
     for text in ['Grupo: error','3 + 10 = 13','Período: acierto','n = 2']:
         assert text in feedback, feedback

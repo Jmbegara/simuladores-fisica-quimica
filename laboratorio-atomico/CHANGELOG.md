@@ -1,5 +1,6 @@
 ## 5.7 · En revisión
 
+- Se corrige el solapamiento de las explicaciones al mostrar varios aciertos o errores en un mismo reto.
 - Tres opciones de ayuda independientes para juegos y fichas. Consulta de los 118 elementos sin cambiar la selección del constructor ni registrar respuestas.
 - Arquitecto explica el cálculo de las tres partículas, incluida la carga con signo. Las fichas conservan las instrucciones al mostrar o imprimir su solucionario.
 - Pruebas de Chromium para los dos estilos, dos tamaños de pantalla y partidas con y sin Modo aula. Portátil regenerado.
