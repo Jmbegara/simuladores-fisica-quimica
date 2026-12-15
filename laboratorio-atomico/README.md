@@ -1,9 +1,9 @@
-# Laboratorio atómico 5.5 — JMB
+# Laboratorio atómico 5.6 — JMB
 Recurso docente de Física y Química. Desarrollo asistido por ChatGPT.
 
 ## Dirección y distribución
 
-La entrada modular es [laboratorio-atomico/](https://jmbegara.github.io/simuladores-fisica-quimica/laboratorio-atomico/). Conserva la carpeta completa bajo la raíz del portal. Para distribuir un único archivo usa `Laboratorio_atomico_5_5_portatil.html`. La actualización de la web requiere revisión y fusión en la rama que sirve Pages.
+La entrada modular es [laboratorio-atomico/](https://jmbegara.github.io/simuladores-fisica-quimica/laboratorio-atomico/). Conserva la carpeta completa y su carpeta hermana modo-aula/ bajo la raíz del portal. En **Jugar** puedes activar [Modo aula](../modo-aula/README.md). Para distribuir un único archivo usa `Laboratorio_atomico_5_6_portatil.html`. La actualización de la web requiere revisión y fusión en la rama que sirve Pages.
 
 ## Lectura de la configuración electrónica
 

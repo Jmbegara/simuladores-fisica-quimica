@@ -1,6 +1,12 @@
 # Historial de cambios
 
-## Pendiente de publicación
+## Atómico 5.6 y Enlaces 2.7 · Pendiente de publicación
+
+- Se externaliza Modo aula 1.1.1 con licencia MIT. Los dos adaptadores usan la misma coordinación de turnos, independiente del banco de preguntas.
+- Se añade Modo aula a Jugar y se conserva la integración de Ponte a prueba. Se bloquean respuestas durante la ruleta y se invalidan los turnos de ausentes.
+- Se generan ambos HTML portátiles desde las entradas web y se prueban los flujos de aula con identificadores ficticios.
+
+## Portal inicial
 
 - Se añade el portal adaptable de JMB con dos tarjetas e ilustraciones SVG integradas.
 - Laboratorio atómico 5.3 y Laboratorio de enlaces 2.4 pasan a sus respectivas carpetas como index.html. Ambos coinciden byte a byte con los originales de `be39b6a`.
