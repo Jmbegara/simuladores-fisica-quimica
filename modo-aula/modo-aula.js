@@ -380,6 +380,11 @@
           window.parent.jmbJourney?.attach(window, aula, close);
       } catch { /* An unrelated embedding page has no access to the session. */ }
     }
+    window.addEventListener('jmb:volver', event => {
+      if (aula.isDrawing() || ((aula.state.students.length || aula.groups.size) &&
+          !confirm('Al volver se cerrará la sesión local. ¿Has guardado los datos que quieres conservar?')))
+        event.preventDefault();
+    });
     aula.mount(mount);
     sync();
     return {aula, question, answer, close, canAnswer: () => !!pending && (!active() || !!turn())};

@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     frame.wait_for_function('!a.isDrawing()')
     assert frame.evaluate("a.state.currentStudentId!==a.state.events[0].studentId")
     frame.click('#aulaSkip')
-    p.click('#laboratory button')
+    f.get_by_role('button', name='Volver al índice').click()
     p.select_option('#course',label='G2')
     p.click('a[href="./laboratorio-enlaces/index.html"]')
     f.locator('[data-tab=practicar]').click()
@@ -72,7 +72,8 @@ with sync_playwright() as pw:
     frame.click('#settingsOpen')
     frame.click('#newSession')
     assert frame.evaluate('!a.state.students[2].present && !a.state.students[2].override')
-    p.click('#laboratory button')
+    frame.click('#settingsClose')
+    f.get_by_role('button', name='Volver al índice').click()
     p.click('#journey')
     assert p.locator('#classroom').is_hidden()
     assert not errors,errors
