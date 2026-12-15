@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de enlaces 2.6 · 3.º ESO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4e9;color:#263d28;font:16px system-ui,sans-serif}
+header{background:linear-gradient(112deg,#24442c,#547438);padding:18px 4%;border-bottom:5px solid #e5ba2b;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+main{max-width:1450px;margin:auto;padding:20px}
+h1{margin:0;font-size:clamp(23px,3vw,34px);letter-spacing:-.7px}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid #cdd8bc;background:#fff;color:#29452b;border-radius:8px;padding:8px 12px;font-weight:600;transition:background .15s,transform .15s}
+button:hover{background:#edf4da;transform:translateY(-1px)}
+button.primary{background:#426b36;color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c99b16;outline-offset:2px}
+[hidden],.hide{display:none!important}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:76px;height:76px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#f2d666,#c8e07a);color:#264127;font-size:38px;box-shadow:0 3px 7px #0003}
+.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:800;color:#f2d666;text-transform:uppercase}
+header small{color:#eaf1d9}
+.version{font-size:12px;vertical-align:middle;background:#e8c641;color:#253b27;border-radius:20px;padding:4px 8px;margin-left:10px}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:110px;padding:13px;font-size:16px}
+.tabs .active{background:#365633;color:white;border-color:#365633;box-shadow:inset 0 -4px #e6bf3b}
+.intro{background:linear-gradient(110deg,#fffdf0,#e6edd4);border:1px solid #d5dec5;border-radius:20px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.intro h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.7px;margin:5px 0}
+.intro p{margin:0;color:#586948}
+.introsteps{display:flex;gap:8px;flex-wrap:wrap}
+.introsteps span{font-size:12px;font-weight:700;background:white;border:1px solid #dbe3c9;border-radius:20px;padding:8px 12px}
+.layout{display:grid;grid-template-columns:minmax(390px,1.35fr) minmax(310px,1fr);gap:16px}
+.panel{background:#fff;border:1px solid #d7dfca;box-shadow:0 6px 24px #334a2510;border-radius:20px;padding:18px}
+.panel h2{font-size:20px;margin:0 0 12px}
+.step{display:inline-grid;place-items:center;background:#e9c43d;border-radius:9px;color:#29452b;width:33px;height:33px;font-size:15px;margin-right:8px}
+.stage{background:radial-gradient(circle,#fff 5%,#f8faed 65%,#e4ecd5);border:1px solid #e0e8ce;border-radius:12px;position:relative;overflow:hidden;min-height:420px}
+.stage:after{content:'MODELO ESQUEMÁTICO';position:absolute;top:10px;left:12px;font-size:10px;font-weight:800;color:#6b7b57;letter-spacing:1px;pointer-events:none}
+svg{display:block;width:100%;height:auto;max-height:450px}
+.hint{font-size:13px;color:#5d6e55;line-height:1.5}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.example{padding:10px 12px;border-radius:12px;text-align:left;min-width:108px;background:#fbfcf5}
+.example b{display:block;font-size:18px}
+.example span{display:block;font-size:12px;font-weight:500;color:#5a6753}
+.example.selected{background:#e7bf35;outline:3px solid #395e31;outline-offset:-2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#f2f6e8;padding:10px;border-radius:9px;text-align:center}
+.stat b{display:block;font-size:25px;color:#456638}
+.stat small{font-size:12px}
+.info{padding:12px;background:#f2f6e8;border-radius:9px;margin:8px 0}
+.switches{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+.pill{display:inline-block;padding:7px 12px;border-radius:20px;background:#dcecd0;color:#305a2b;font-size:12px;font-weight:800;letter-spacing:.4px}
+.pill.ion{background:#fdeab8;color:#694e0d}
+.pill.met{background:#dce7f6;color:#284a72}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#fbfcf5;border:1px solid #dbe3ca;padding:15px;border-radius:14px}
+.card h3{margin:4px 0 10px;font-size:19px;color:#395e31}
+.card ul{margin:10px 0 0 18px;padding:0}
+.card li{margin:6px 0}
+.challenge{margin-top:16px}
+.quizBox{background:#fbfcf5;border:1px solid #dbe3ca;border-radius:16px;padding:18px}
+#progress{font-weight:800;color:#456638}
+.answer{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:12px}
+.answer.good{background:#dcecd0;border-color:#86aa6d}
+.answer.bad{background:#fde1d6;border-color:#d38f74}
+.periodic{margin-top:16px}
+.tablewrap{overflow-x:auto}
+.ptable{display:grid;grid-template-columns:repeat(18,minmax(34px,1fr));gap:5px;min-width:720px}
+.cell{padding:3px 1px;border-radius:5px;min-height:43px;background:#ecf0e2;border:1px solid #d6dfc7;font-weight:700}
+.cell small{display:block;font-size:10px;font-weight:400}
+.cell.nonmetal{background:#e2efd2}
+.cell.noble{background:#e7e0f2}
+.cell.metalloid{background:#f9e6aa}
+.cell.selected{background:#e7bf35;outline:3px solid #395e31;outline-offset:-2px}
+.cell:hover{background:#fff1b1}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px;background:#fbfcf5;border:1px solid #dbe3ca;border-radius:999px;padding:6px 10px}
+.swatch{width:12px;height:12px;border-radius:50%}
+.familyBox{margin-top:12px;padding:14px;border:1px solid #dbe3ca;border-radius:14px;background:#fbfcf5}
+.familyBox h3{margin:0 0 8px;font-size:18px;color:#395e31}
+.familyBox p{margin:6px 0}
+.foot{font-size:12px;color:#526348;margin:18px 0;line-height:1.5}
+.svgtext{font-family:system-ui,sans-serif;font-weight:700}
+@keyframes drift{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.moving{animation:drift 2s ease-in-out infinite alternate}
+@media(max-width:850px){main{padding:10px}.layout{grid-template-columns:1fr}.panel{padding:12px}.logo{width:58px;height:58px;font-size:31px}.intro{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.brand img{width:58px;height:58px}.stage{min-height:0}.tabs button{min-width:130px}.matrix{width:100%;border-collapse:collapse;min-width:690px}.matrix th,.matrix td{padding:10px;border-bottom:1px solid #d5dfca;text-align:left;vertical-align:top}.matrix th{background:#e8efd9}.warn{background:#fff1cf;border-left:4px solid #d7b243}.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.mini .card{text-align:center}.mini svg{max-height:160px}.big{font-size:clamp(18px,2vw,25px)}.reveal{margin-top:12px}.cell.metal{background:#dcebf4}.cell.nonmetal{background:#ffefb9}.cell.metalloid{background:#cce9d5}.cell.noble{background:#e7d9f6}.cell.selected{outline:3px solid #ac791d;background:#f6d766}.stage svg{max-height:400px}.stat b{font-size:clamp(16px,2vw,22px)}.familyBox{line-height:1.55}.groupbar{display:flex;gap:8px;flex-wrap:wrap}.groupbar .active{background:#365633;color:white}.printnote{font-size:13px;color:#526348}header{position:sticky;top:0;z-index:5;padding:10px 4%;box-shadow:0 4px 12px #243d2926} @media(max-width:850px){.brand img{width:40px;height:40px}}
+
+.bondnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.bondnav button{font-size:clamp(17px,2.2vw,25px);padding:14px 8px;border:1px solid #aebda0;box-shadow:0 2px 6px #263d2818;border-radius:12px}.bondnav small{display:block;font-size:12px;font-weight:500;margin-top:3px}.bondnav button.active,#covNav button.active{background:#365633;color:white;border-color:#365633;box-shadow:inset 0 -4px #e6bf3b}.compactIntro{padding:10px 18px;margin-bottom:12px}.compactIntro h2{margin:2px 0;font-size:24px}.stage{min-height:0}.bondnav button:focus-visible{outline:3px solid #c99b16}.familyBox p{line-height:1.45}#localProps p{margin:7px 0}@media(max-width:600px){.bondnav{gap:5px}.bondnav button{font-size:16px;padding:10px 3px}.bondnav small{font-size:10px}} 
+.quizDiagram{max-height:230px;max-width:620px;margin:12px auto;background:#fff;border:1px solid #d5dfca;border-radius:12px}.quizVisual{max-width:650px;margin:auto}.quizVisual svg{max-height:140px}#feedback p{line-height:1.55}.groupbar button{flex:1;min-width:100px}.journeyTabs{margin:10px 0 12px}.journeyTabs button{background:#fff}.journeyTabs button.active{background:#365633;color:#fff;border-color:#365633}.journeyGraphic{background:#fff;padding:10px;overflow:auto}.journeyGraphic svg{display:block;max-width:100%;height:auto;margin:auto}.journeyNote{font-size:14px;color:#526348;line-height:1.55}.journeyNote b{color:#365633}</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img id="brandLogo" alt="Logotipo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMzY1NjMzIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWZkMDViIiBzdHJva2Utd2lkdGg9IjIiPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjUwIiByeD0iMzkiIHJ5PSIxNyIvPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjUwIiByeD0iMzkiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgNTAgNTApIi8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNTAiIHJ4PSIzOSIgcnk9IjE3IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjAgNTAgNTApIi8+PC9nPjxnIGZpbGw9IiNmNGY0ZGIiPjxjaXJjbGUgY3g9Ijg5IiBjeT0iNTAiIHI9IjUiLz48Y2lyY2xlIGN4PSIzMC41IiBjeT0iMTYuMiIgcj0iNSIvPjxjaXJjbGUgY3g9IjMwLjUiIGN5PSI4My44IiByPSI1Ii8+PC9nPjxjaXJjbGUgY3g9IjQ1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiNlMWJkMzUiLz48Y2lyY2xlIGN4PSI1NiIgY3k9IjU0IiByPSI4IiBmaWxsPSIjZjNmNWRjIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSI1NyIgcj0iNyIgZmlsbD0iIzkzYjQ2NSIvPjwvc3ZnPg==">
+    <div>
+      <div class="eyebrow">Física y Química · 3.º ESO</div>
+      <h1>Laboratorio de enlaces <span class="version">v2.6</span></h1>
+      <small>Simulador interactivo de enlace iónico, covalente y metálico</small>
+    </div>
+  </div>
+<button id="full">Pantalla completa</button></header>
+<main>
+  <div class="tabs" role="tablist" aria-label="Secciones del simulador">
+    <button data-tab="explorar" class="active" aria-selected="true">Tipos de enlace</button>
+    <button data-tab="familias">Familias y valencia</button><button data-tab="comparar" aria-selected="false">Comparar los tres tipos</button>
+    <button data-tab="propiedades">Propiedades</button><button data-tab="practicar" aria-selected="false">Ponte a prueba</button>
+  </div>
+
+  <section id="explorar">
+    <div class="bondnav" aria-label="Tipo de enlace">
+      <button data-bond="ionic">Iónico <small>Transferencia y atracción</small></button>
+      <button data-bond="covalent">Covalente <small>Compartición</small></button>
+      <button data-bond="metallic">Metálico <small>Deslocalización</small></button>
+    </div>
+    <div id="covNav" class="tools" hidden><button data-structure="covalent">Moléculas</button><button data-structure="network">Cristales covalentes</button></div>
+    <div class="intro compactIntro"><div><div class="eyebrow" style="color:#71854b">EXPLORACIÓN GUIADA</div><h2 id="bondHeading"></h2><p id="bondLead"></p></div></div>
+    <div class="layout">
+      <section class="panel">
+        <h2><span class="step">1</span>Escenario del enlace</h2>
+        <div id="stage" class="stage"></div>
+        <div class="hint" style="margin-top:10px">Puntos de colores: electrones de valencia · Círculos grandes: átomos o iones · El dibujo es una representación didáctica, no a escala.</div>
+        <h3>Ejemplos de este tipo de enlace</h3>
+        <div id="examples" class="tools"></div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="step">2</span>Interpretación</h2>
+        <div id="compoundName" style="font-size:27px;font-weight:800;color:#395e31">Cloruro de sodio</div>
+        <div id="formula" style="font-size:18px;margin:4px 0 8px">NaCl</div>
+        <div id="kindPill" class="pill ion">ENLACE IÓNICO</div>
+        <div class="stats">
+          <div class="stat"><small>¿Qué hacen los electrones?</small><b id="modeAction">→</b></div>
+          <div class="stat"><small>Partículas del esquema</small><b id="modeAtoms">2</b></div>
+          <div class="stat"><small>¿Qué se forma?</small><b id="modeResult">Red</b></div>
+        </div>
+        <div class="info"><b>Antes / después</b><br><span id="introText">Observa los átomos y pulsa «Mostrar cómo se forma».</span></div>
+        <div class="tools">
+          <button id="animateBtn" class="primary">▶ Mostrar cómo se forma</button>
+          <button id="resetBtn">↺ Volver al inicio</button>
+        </div>
+        <div class="switches">
+          <label><input type="checkbox" id="labelsToggle" checked> Mostrar explicaciones en el dibujo</label>
+          <label><input type="checkbox" id="electronsToggle" checked> Mostrar electrones de valencia</label>
+        </div>
+        <div class="info"><b id="howTitle">Transferencia de electrones</b><br><span id="how"></span></div>
+        <div class="info"><b id="resultTitle">Red iónica</b><br><span id="result"></span></div>
+        <div class="info"><span id="caution"></span></div>
+
+        <div class="familyBox" id="electronJourney" hidden>
+          <h3>¿A dónde va el electrón?</h3>
+          <p class="hint">En el enlace iónico, el electrón cedido por un átomo es captado por otro. No desaparece ni se queda “pululando” por ahí.</p>
+          <div id="journeyTabs" class="groupbar journeyTabs"></div>
+          <div id="journeyGraphic" class="journeyGraphic"></div>
+          <div id="journeyText" class="info journeyNote"></div>
+        </div>
+
+        <div class="familyBox" id="metalJourney" hidden>
+<h3>¿Por qué se deslocalizan los electrones?</h3><div class="groupbar journeyTabs" id="metalSteps"><button data-metal-step="0">Átomos aislados</button><button data-metal-step="1">Aproximación</button><button data-metal-step="2">Red metálica</button></div><div class="journeyGraphic" id="metalGraphic"></div><div class="info journeyNote" id="metalText" aria-live="polite"></div><details><summary>¿Es lo mismo que compartir electrones?</summary><p>En el modelo covalente sencillo se comparten pares entre átomos concretos. En el metálico los electrones se extienden por muchos átomos: podemos hablar de una compartición colectiva, pero no de pares localizados entre dos átomos.</p></details><p class="hint">Modelo de sodio: un electrón externo por átomo. Los puntos representan electrones de forma simbólica, no trayectorias reales. Para hierro, cobre o aluminio la estructura electrónica es más compleja.</p></div>
+<div class="familyBox" id="bondSummary"></div>
+        <div class="familyBox"><h3>Propiedades del ejemplo</h3><button id="localReveal">Mostrar propiedades</button><div id="localProps" hidden></div></div>
+      </section>
+    </div>
+
+    <section class="panel periodic">
+      <h2>Relación con la tabla periódica</h2>
+      <div class="hint">Como en el simulador atómico, la clasificación de los elementos ayuda a anticipar el tipo de enlace. Esta tabla usa la clasificación escolar del solucionario; las fronteras de semimetales y elementos superpesados pueden variar según la fuente.</div>
+      <div class="tablewrap"><div id="ptable" class="ptable"></div></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#ffefb9"></i>No metales</span>
+        <span><i class="swatch" style="background:#e7d9f6"></i>Gases nobles</span>
+        <span><i class="swatch" style="background:#cce9d5"></i>Semimetales</span>
+        <span><i class="swatch" style="background:#dcebf4"></i>Metales y otros</span>
+        <span><i class="swatch" style="background:#e7bf35"></i>Ejemplo seleccionado</span>
+      </div>
+      <div id="familyInfo" class="familyBox">
+        <h3>Qué mirar aquí</h3>
+        <p>Si un ejemplo combina un metal de la izquierda con un no metal de la derecha, normalmente lo usamos como modelo de <b>enlace iónico</b>. Si son no metales, solemos usar <b>enlace covalente</b>. Si es un metal puro, hablamos de <b>enlace metálico</b>.</p>
+      </div>
+    </section>
+  </section>
+
+<section id="familias" hidden><div class="intro"><div><div class="eyebrow" style="color:#71854b">Antes de enlazarse</div><h2>¿Qué nos dice la última capa?</h2><p>18 grupos (columnas) y 7 períodos (filas). En los grupos principales, los elementos de una familia tienen una configuración externa semejante; los de un período tienen el mismo número de niveles ocupados en el modelo escolar.</p></div></div><div class="panel"><p class="hint">Los grupos 1, 2, 17 y 18 (★) son los de la ficha de repaso. Los demás completan el patrón de valencia.</p><div id="groupbar" class="groupbar"></div><h2 id="groupTitle" style="margin-top:16px"></h2><div id="groupText" class="info big"></div><div id="groupAtoms" class="mini"></div><div class="tools"><button id="groupIon" class="primary">Mostrar tendencia al formar iones</button></div><p class="hint">Regla del octeto: muchos átomos tienden a adquirir una configuración externa estable de 8 electrones; el helio completa su primera capa con 2. Es una regla orientativa, no universal. Los no metales también pueden compartir electrones.</p></div><div class="panel periodic"><h2>Metales frente a no metales</h2><div class="tablewrap"><table class="matrix"><tr><th>Propiedad</th><th>Metales</th><th>No metales</th></tr><tr><td>Situación</td><td>Izquierda y centro</td><td>Principalmente derecha (H a la izquierda)</td></tr><tr><td>Estado a 20 °C</td><td>Generalmente sólidos; Hg líquido</td><td>Sólidos (S), líquidos (Br₂), gases (O₂)</td></tr><tr><td>Conductividad térmica y eléctrica</td><td>Generalmente buena</td><td>Generalmente baja; grafito conduce electricidad</td></tr><tr><td>Al formar iones</td><td>Pierden e⁻ → cationes (+)</td><td>Ganan e⁻ → aniones (−)</td></tr><tr><td>Ejemplos</td><td>Fe, Cu, Na</td><td>O, S, Cl</td></tr></table></div><p>Los semimetales (p. ej., B y Si) tienen propiedades intermedias. Los gases nobles son no metales, destacados como familia propia.</p></div></section>
+<section id="propiedades" hidden><div class="intro"><div><div class="eyebrow" style="color:#71854b">Del enlace a la sustancia</div><h2>¿Por qué unas sustancias conducen y otras no?</h2><p>Predice las propiedades a partir de la estructura, y comprueba las excepciones.</p></div></div><section class="panel"><h2>Laboratorio de conductividad</h2><div class="tools"><select id="testSub" aria-label="Sustancia"></select><select id="testState" aria-label="Estado"><option value="solid">Sólido</option><option value="liquid">Fundido</option><option value="water">En agua</option></select><button id="testRun" class="primary">Comprobar</button></div><div id="testDiagram" class="stage"></div><div id="testResult" class="info big" aria-live="polite"></div><p class="hint">Prueba virtual conceptual; no es una práctica real de laboratorio. No se simulan temperaturas, voltajes ni concentraciones.</p></section><section class="panel periodic"><h2>Cuatro estructuras, tres tipos de enlace</h2><div class="tablewrap"><table class="matrix"><tr><th>Tipo</th><th>Estado habitual / fusión</th><th>Conductividad</th><th>Agua / otras propiedades</th></tr><tr><td>Metálico</td><td>Generalmente sólido; puntos de fusión y ebullición a menudo altos</td><td>Buena, térmica y eléctrica</td><td>Generalmente no soluble como metal; brillo, opacidad, ductilidad (hilos), maleabilidad (láminas)</td></tr><tr><td>Iónico</td><td>Sólidos cristalinos; fusión alta</td><td>No en sólido; sí fundido o si hay iones móviles en disolución (electrolito)</td><td>Duros y frágiles; muchas sales solubles, no todas</td></tr><tr><td>Covalente molecular</td><td>Gases, líquidos o sólidos; fusión y ebullición generalmente bajas</td><td>Generalmente no; algunas sustancias producen iones en agua</td><td>Solubilidad variable: agua y alcohol se mezclan; benceno y yodo muy poco solubles</td></tr><tr><td>Covalente en red</td><td>Sólidos; fusión generalmente muy alta</td><td>Generalmente no; grafito es excepción</td><td>Insolubles habitualmente; diamante y cuarzo duros, grafito blando</td></tr></table></div></section><section class="panel periodic"><h2>Fichas de sustancias</h2><div class="tools"><label>Elige <select id="subPick"></select></label><button id="subReveal" class="primary">Mostrar propiedades</button></div><div id="subCard" class="info big"></div><div class="info warn"><b>Recuerda:</b> identificar el enlace orienta, pero no permite conocer con certeza todas las propiedades concretas. Hay que considerar la estructura y la sustancia.</div></section></section>
+  <section id="comparar" hidden>
+    <div class="intro">
+      <div>
+        <div class="eyebrow" style="color:#71854b">Comparación</div>
+        <h2>Los tres modelos, de un vistazo</h2>
+        <p>Compara qué ocurre con los electrones, qué partículas intervienen y qué tipo de estructura resulta.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="pill ion">ENLACE IÓNICO</div>
+        <h3>Metal + no metal</h3>
+        <ul>
+          <li>Un átomo cede electrones y otro los gana.</li>
+          <li>Se forman <b>cationes</b> y <b>aniones</b>.</li>
+          <li>La unión se debe a la atracción eléctrica entre cargas opuestas.</li>
+          <li>En estado sólido forman una <b>red cristalina</b>.</li>
+          <li>Ejemplos: NaCl, MgO.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="pill">ENLACE COVALENTE</div>
+        <h3>No metal + no metal</h3>
+        <ul>
+          <li>Los átomos <b>comparten</b> electrones.</li>
+          <li>Pueden aparecer enlaces simples, dobles o triples.</li>
+          <li>Pueden dar lugar a <b>moléculas o redes covalentes</b>.</li>
+          <li>El modelo de Lewis ayuda a representarlos.</li>
+          <li>Ejemplos: H₂, O₂, N₂, H₂O, CH₄.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="pill met">ENLACE METÁLICO</div>
+        <h3>Metal + metal (o un metal puro)</h3>
+        <ul>
+          <li>Los electrones de valencia están <b>deslocalizados</b>.</li>
+          <li>Los restos atómicos positivos forman una red.</li>
+          <li>El modelo explica la conductividad y la maleabilidad.</li>
+          <li>No hay moléculas aisladas.</li>
+          <li>Ejemplos: Fe, Cu.</li>
+        </ul>
+      </article>
+<article class="card"><div class="pill">COVALENTE EN RED</div><h3>Una estructura continua</h3><p>Los átomos comparten electrones con sus vecinos formando un cristal, no moléculas independientes.</p><p>Ejemplos: diamante (C), grafito (C), cuarzo (SiO₂).</p><p>El diamante es duro y aislante; el grafito es blando y conduce por sus electrones deslocalizados en capas.</p></article></div>
+    <section class="panel challenge">
+      <h2>Cómo decidir, de forma muy simplificada</h2>
+      <div class="info">
+        <b>Pista 1.</b> Mira qué tipo de elementos intervienen.<br>
+        <b>Pista 2.</b> Pregúntate qué pasa con los electrones: ¿se transfieren, se comparten o quedan deslocalizados?<br>
+        <b>Pista 3.</b> Relaciona eso con lo que se forma: ¿una red iónica, una molécula, una red covalente o una red metálica?
+      </div>
+    </section>
+  </section>
+
+  <section id="practicar" hidden>
+    <div class="intro">
+      <div>
+        <div class="eyebrow" style="color:#71854b">Autoevaluación</div>
+        <h2>Ponte a prueba</h2>
+        <p>Responde a las preguntas y comprueba si distingues correctamente los tres tipos de enlace.</p>
+      </div>
+    </div>
+    <section class="panel">
+      <div id="aulaMount" style="margin-bottom:10px;--aula-green:#365633;--aula-gold:#e5c353"></div>
+      <div class="quizBox" id="quizSetup">
+        <h2>Configura tu partida</h2><p id="bankInfo" class="hint"></p>
+        <div class="tools"><label>Temática <select id="quizTopic"><option value="all">Todas (modo mixto)</option><option value="familias">Familias y valencia</option><option value="ionico">Enlace iónico</option><option value="covalente">Enlace covalente</option><option value="metalico">Enlace metálico</option><option value="propiedades">Propiedades</option></select></label><label>Número de preguntas <input id="quizCount" type="number" min="1" value="15" style="width:90px;padding:8px;border:1px solid #cdd8bc;border-radius:8px"></label><button id="quizAll">Todas las disponibles</button></div>
+        <p id="quizAvailable" class="hint" aria-live="polite"></p><button id="quizStart" class="primary">Iniciar partida</button>
+      </div>
+      <div class="quizBox" id="quizPlay" hidden>
+        <div id="progress">Pregunta 1 de 8</div>
+        <h2 id="question" style="margin-top:10px">Pregunta</h2>
+        <div id="aulaStatus" class="hint" role="status" hidden></div>
+        <div id="answers"></div>
+        <div id="feedback" class="info hide"></div>
+        <div class="tools" style="margin-top:14px">
+          <button id="aulaSkip" hidden>Sin responder →</button><button id="nextBtn" disabled>Siguiente →</button>
+          <button id="againBtn">↺ Nueva partida</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <p class="foot">Material de repaso basado en la ficha de enlaces y el solucionario docente. Nota didáctica: este simulador emplea un modelo introductorio y simplificado, adecuado para 3.º de ESO. No pretende describir todos los matices de la química real.</p>
+</main>
+
+<script>
+const data=[
+{id:'nacl',formula:'NaCl',name:'Cloruro de sodio',type:'ionic',short:'Sal común',species:['Na','Cl'],val:[1,7],transfer:1,how:'El sodio cede un electrón de valencia y el cloro lo gana. Así se forman un catión Na⁺ y un anión Cl⁻.',result:'En el sólido no hay moléculas aisladas: se forma una red iónica de iones positivos y negativos.',caution:'En una muestra real hay muchísimos iones ordenados; aquí solo representamos la idea básica.',atomsCount:2,resultWord:'Red'},
+{id:'mgo',formula:'MgO',name:'Óxido de magnesio',type:'ionic',short:'Iónico 2+/2−',species:['Mg','O'],val:[2,6],transfer:2,how:'El magnesio cede dos electrones y el oxígeno los gana. Se forman Mg²⁺ y O²⁻.',result:'La atracción electrostática entre ambos tipos de iones origina una red iónica.',caution:'El modelo muestra solo un par de iones, aunque el sólido real es una red extensa.',atomsCount:2,resultWord:'Red'},
+{id:'h2',formula:'H₂',name:'Dihidrógeno',type:'covalent',short:'Enlace simple',atoms:['H','H'],pairs:[[0,1,1]],how:'Cada átomo de hidrógeno aporta un electrón y ambos comparten un par.',result:'Se forma una molécula H₂ con un enlace covalente simple.',caution:'La línea representa un par de electrones compartidos.',atomsCount:2,resultWord:'Molécula'},
+{id:'o2',formula:'O₂',name:'Dioxígeno',type:'covalent',short:'Enlace doble',atoms:['O','O'],pairs:[[0,1,2]],how:'Cada átomo de oxígeno comparte dos electrones con el otro: en total hay dos pares compartidos.',result:'Se forma una molécula O₂ con un enlace covalente doble.',caution:'Además de los pares compartidos, quedan pares no enlazantes en cada oxígeno.',atomsCount:2,resultWord:'Molécula'},
+{id:'n2',formula:'N₂',name:'Dinitrógeno',type:'covalent',short:'Enlace triple',atoms:['N','N'],pairs:[[0,1,3]],how:'Cada nitrógeno comparte tres electrones. En conjunto aparecen tres pares compartidos.',result:'Se forma una molécula N₂ con un enlace covalente triple.',caution:'El enlace triple se representa de forma simplificada.',atomsCount:2,resultWord:'Molécula'},
+{id:'h2o',formula:'H₂O',name:'Agua',type:'covalent',short:'Molécula angular',atoms:['O','H','H'],pairs:[[0,1,1],[0,2,1]],how:'El oxígeno comparte un par de electrones con cada hidrógeno. Así se forman dos enlaces covalentes O–H.',result:'Se forma una molécula de agua. En el dibujo aparece con forma angular simplificada.',caution:'No representamos todas las propiedades de polaridad, solo el modelo de enlace.',atomsCount:3,resultWord:'Molécula'},
+{id:'ch4',formula:'CH₄',name:'Metano',type:'covalent',short:'Cuatro enlaces C–H',atoms:['C','H','H','H','H'],pairs:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],how:'El carbono comparte un par de electrones con cada hidrógeno y completa cuatro enlaces covalentes simples.',result:'Se forma una molécula CH₄.',caution:'La geometría espacial real es tetraédrica; aquí usamos una representación plana.',atomsCount:5,resultWord:'Molécula'},
+{id:'fe',formula:'Fe',name:'Hierro',type:'metallic',short:'Metal',species:['Fe'],how:'En el modelo escolar, los átomos metálicos aportan electrones de valencia que quedan deslocalizados por la red.',result:'Se obtiene una red metálica en la que los electrones pueden desplazarse entre muchos cationes metálicos.',caution:'El modelo del “mar de electrones” es una simplificación útil para este nivel.',atomsCount:'Muchos',resultWord:'Red'},
+{id:'cu',formula:'Cu',name:'Cobre',type:'metallic',short:'Buen conductor',species:['Cu'],how:'Los electrones de valencia se consideran deslocalizados en el conjunto del metal.',result:'Se forma una red metálica; este modelo ayuda a explicar su buena conductividad eléctrica.',caution:'La estructura electrónica de un metal real es más compleja que el esquema dibujado.',atomsCount:'Muchos',resultWord:'Red'}
+];
+data.push(
+{id:'caf2',formula:'CaF₂',name:'Fluoruro de calcio',type:'ionic',short:'Proporción 1:2',species:['Ca','F'],val:[2,7],transfer:2,how:'Un Ca pierde 2 electrones; dos F ganan uno cada uno. Ca²⁺ + 2 F⁻: carga total cero.',result:'Red iónica, con proporción Ca:F de 1:2. Sólido muy poco soluble en agua.',caution:'No es una molécula aislada; la fórmula expresa una proporción.',atomsCount:3,resultWord:'Red'},
+{id:'ccl4',formula:'CCl₄',name:'Tetracloruro de carbono',type:'covalent',short:'Cuatro enlaces C–Cl',atoms:['C','Cl','Cl','Cl','Cl'],pairs:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],how:'El C comparte un par con cada uno de cuatro Cl. Cada Cl conserva tres pares no enlazantes.',result:'Moléculas covalentes; líquido a temperatura ambiente, no conductor, prácticamente insoluble en agua.',caution:'Geometría tetraédrica, dibujo plano. Sustancia tóxica: solo ejemplo teórico.',atomsCount:5,resultWord:'Molécula'},
+{id:'sio2',formula:'SiO₂',name:'Cuarzo · dióxido de silicio',type:'network',short:'Red covalente',species:['Si','O'],how:'Cada Si se une a cuatro O; cada O conecta dos Si. La proporción es 1:2.',result:'Red tridimensional continua, sólida, insoluble y aislante en condiciones normales.',caution:'El dibujo es una proyección esquemática de conectividad, no geometría real del cuarzo.',atomsCount:'Muchos',resultWord:'Red'},
+{id:'diamond',formula:'C',name:'Diamante',type:'network',short:'Red de carbono',species:['C'],how:'Cada carbono se enlaza covalentemente con cuatro carbonos vecinos.',result:'Red tridimensional muy dura, insoluble y aislante eléctrico en condiciones normales.',caution:'Misma composición que el grafito, distinta estructura.',atomsCount:'Muchos',resultWord:'Red'},
+{id:'graphite',formula:'C',name:'Grafito',type:'network',short:'Capas de carbono',species:['C'],how:'Cada carbono se enlaza con tres vecinos en láminas; otros electrones están deslocalizados en ellas.',result:'Sólido blando, insoluble y conductor eléctrico especialmente a lo largo de las capas.',caution:'Las láminas pueden deslizarse. No es enlace metálico: los enlaces dentro de cada lámina son covalentes.',atomsCount:'Muchos',resultWord:'Red'},
+{id:'al',formula:'Al',name:'Aluminio',type:'metallic',short:'Metal',species:['Al'],how:'Restos atómicos positivos atraen a los electrones deslocalizados.',result:'Red metálica conductora, dúctil y maleable.',caution:'Esquema simplificado.',atomsCount:'Muchos',resultWord:'Red'});
+let selected='nacl' ,formed=false,labels=true,electrons=true;
+const $=id=>document.getElementById(id);
+const tag=(x,y,text,size=18,color='#fff')=>`<text class="svgtext" x="${x}" y="${y}" text-anchor="middle" style="font-size:${size}px;fill:${color}">${text}</text>`;
+const circle=(x,y,r,fill,stroke='#7ddbc6')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+const dot=(x,y,r=5,color='#ffcf74',extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" ${extra}/>`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function shellDots(x,y,n,r=63,offset=0){let s='';for(let i=0;i<n;i++){let a=2*Math.PI*i/n-Math.PI/2+offset;s+=dot(x+r*Math.cos(a),y+r*Math.sin(a),5)}return s}
+function calcium(d){let s='',pts=[[380,175],[180,175],[580,175]];pts.forEach(([x,y],i)=>{s+=circle(x,y,42,i?'#56697b':'#345e4f')+tag(x,y+8,i?(formed?'F⁻':'F'):(formed?'Ca²⁺':'Ca'),25);if(electrons)s+=shellDots(x,y,i?(formed?8:7):(formed?0:2),65)});if(!formed)s+=`<path d="M300 175H255m205 0h45" stroke="#b68c23" stroke-width="3" stroke-dasharray="5 5"/>`;if(labels)s+=tag(380,310,formed?'(+2) + (−1) + (−1) = 0':'Ca cede un electrón a cada F',20,'#365633')+tag(380,345,formed?'Proporción de una red iónica: 1 Ca : 2 F':'Dos electrones transferidos en total',15,'#526348');return s}
+function network(d){let s='',nodes=[],links=[];if(d.id==='graphite'){for(let layer=0;layer<2;layer++){let base=75+layer*170;for(let i=0;i<3;i++){let cx=235+i*98,cy=base+55;let ids=[];for(let j=0;j<6;j++){let a=Math.PI*j/3;let x=cx+56*Math.cos(a),y=cy+56*Math.sin(a)*.65;let idx=nodes.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)<4);if(idx<0){idx=nodes.length;nodes.push([x,y,'C'])}ids.push(idx)}for(let j=0;j<6;j++)links.push([ids[j],ids[(j+1)%6]])}}}else{for(let r=0;r<3;r++)for(let c=0;c<5;c++)nodes.push([155+c*110+(r%2)*30,75+r*110,d.id==='sio2'?'Si':'C']);for(let r=0;r<3;r++)for(let c=0;c<5;c++){let i=r*5+c;if(c<4)links.push([i,i+1]);if(r<2)links.push([i,i+5]);}}if(formed)for(let [i,j] of links){let [x,y]=nodes[i],[a,b]=nodes[j];s+=`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="#70885b" stroke-width="4"/>`;if(d.id==='sio2')s+=circle((x+a)/2,(y+b)/2,15,'#aa6549','#fff')+tag((x+a)/2,(y+b)/2+5,'O',13);else if(electrons)s+=dot((x+a)/2-4,(y+b)/2,3,'#d7a01d')+dot((x+a)/2+4,(y+b)/2,3,'#d7a01d')}for(let [x,y,a] of nodes)s+=circle(x,y,20,'#456638','#a8c68b')+tag(x,y+6,a,16);if(labels)s+=tag(380,365,formed?'Fragmento de una estructura extensa':'Átomos que se enlazan con sus vecinos',17,'#365633');return s}
+function ionic(d){let [a,b]=d.species,[va,vb]=d.val,s='';let left=198,right=562,cy=173;
+ s+=`<circle cx="${left}" cy="${cy}" r="82" fill="none" stroke="#6e8062" stroke-dasharray="5 8"/><circle cx="${right}" cy="${cy}" r="82" fill="none" stroke="#6e8062" stroke-dasharray="5 8"/>`;
+ s+=circle(left,cy,45,'#345e4f','#91d6b3')+circle(right,cy,45,'#56697b','#a8d2cf');
+ s+=tag(left,cy+8,a+(formed?(d.transfer===1?'⁺':'²⁺'):''),30)+tag(right,cy+8,b+(formed?(d.transfer===1?'⁻':'²⁻'):''),30);
+ if(electrons){s+=shellDots(left,cy,formed?0:va)+shellDots(right,cy,formed?8:vb,63,.15);if(formed){for(let i=0;i<d.transfer;i++)s+=`<path d="M ${left+90} ${140+i*19} Q 380 ${60+i*25} ${right-91} ${140+i*19}" fill="none" stroke="#ffbb88" stroke-width="2" stroke-dasharray="4 8"/>`;}}
+ if(!formed){s+=`<path d="M 294 175 L 464 175" stroke="#8aa072" stroke-width="2" stroke-dasharray="6 7"/><path d="M 450 167 L 464 175 L 450 183" stroke="#8aa072" fill="none" stroke-width="2"/>`;if(labels)s+=tag(380,140,d.transfer===1?'Posible cesión de 1 e⁻':'Posible cesión de 2 e⁻',14,'#715713')}else{ s+=`<path d="M 290 173 Q 380 234 472 173" stroke="#d8b75c" fill="none" stroke-width="3" stroke-dasharray="8 6"/>`;if(labels)s+=tag(380,258,'Atracción entre cargas opuestas',15,'#715713')}
+ if(labels){s+=tag(left,294,formed?'Catión':'Metal',16,'#365633')+tag(right,294,formed?'Anión':'No metal',16,'#365633');s+=tag(380,337,formed?'En el sólido: muchos iones forman una red':'Modelo de electrones de valencia',14,'#5f6e55')}
+ return s;
+}
+function covalent(d){let pos;if(d.id==='h2o')pos=[[380,117],[264,234],[496,234]];else if(['ch4','ccl4'].includes(d.id))pos=[[380,180],[380,66],[508,180],[380,298],[252,180]];else pos=[[290,176],[470,176]];let s='';
+ for(const [i,j,n] of d.pairs){let [x1,y1]=pos[i],[x2,y2]=pos[j],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len; if(formed){for(let k=0;k<n;k++){let off=(k-(n-1)/2)*10;s+=`<path d="M ${x1+dx/len*43+nx*off} ${y1+dy/len*43+ny*off} L ${x2-dx/len*43+nx*off} ${y2-dy/len*43+ny*off}" stroke="#d7b243" stroke-width="5" stroke-linecap="round"/>`}}else{s+=`<path d="M ${x1+dx/len*48} ${y1+dy/len*48} L ${x2-dx/len*48} ${y2-dy/len*48}" stroke="#889d74" stroke-width="2" stroke-dasharray="5 8"/>`}
+ if(electrons&&formed){let mx=(x1+x2)/2,my=(y1+y2)/2;for(let k=0;k<n;k++){let shift=(k-(n-1)/2)*12;s+=dot(mx+nx*shift-4,my+ny*shift,3.8,'#ffdf9a')+dot(mx+nx*shift+4,my+ny*shift,3.8,'#f3a89c')}}}
+ pos.forEach(([x,y],i)=>{let a=d.atoms[i];s+=circle(x,y,39,a==='H'?'#57739d':a==='O'?'#4f6f57':a==='N'?'#56697b':'#6a5a87','#a2d4c8')+tag(x,y+9,a,27)});
+ if(electrons&&!formed){pos.forEach(([x,y],i)=>{let n={H:1,O:6,N:5,C:4,Cl:7}[d.atoms[i]];s+=shellDots(x,y,n,51,i*.2)})}
+ if(electrons&&formed){if(d.id==='ccl4'){for(let i=1;i<5;i++){let [x,y]=pos[i],a=Math.atan2(y-180,x-380);for(let j of [-1,0,1])for(let k of [-.12,.12])s+=dot(x+48*Math.cos(a+j*1.35+k),y+48*Math.sin(a+j*1.35+k),4,'#c38b18')}}else if(d.id==='h2o'){s+=dot(355,67)+dot(371,63)+dot(403,63)+dot(419,67)}else if(d.id==='o2'){s+=dot(279,116)+dot(301,116)+dot(279,236)+dot(301,236)+dot(459,116)+dot(481,116)+dot(459,236)+dot(481,236)}else if(d.id==='n2'){s+=dot(231,168)+dot(231,184)+dot(529,168)+dot(529,184)}}
+ if(labels){s+=tag(380,['ch4','ccl4'].includes(d.id)?353:325,formed?({h2:'1 par compartido',o2:'2 pares compartidos',n2:'3 pares compartidos',h2o:'Dos enlaces O–H',ch4:'Cuatro enlaces C–H',ccl4:'Cuatro enlaces C–Cl'}[d.id]):'Átomos antes de compartir electrones',16,'#715713');if(d.id==='h2o')s+=tag(380,356,'Dibujo angular simplificado',13,'#5f6e55')}
+ return s;
+}
+function metallic(d){let s='',sy=d.species[0];for(let row=0;row<3;row++)for(let col=0;col<5;col++){let x=160+col*112+(row%2)*18,y=95+row*107;s+=circle(x,y,30,'#3d6653','#95d0be')+tag(x,y+6,sy,19);if(formed)s+=tag(x+22,y-20,'+',17,'#305a2b')}
+ if(electrons){for(let k=0;k<34;k++){let x=123+(k*71)%552,y=60+((k*107)%270);s+=dot(x,y,4.2,formed?'#ddb754':'#9c9fa5',formed?'class="moving"':'')}}
+ if(labels){s+=tag(380,375,formed?'Electrones deslocalizados por toda la red':'Átomos de un elemento metálico',17,'#715713')}
+ return s
+}
+function draw(){
+ let d=data.find(x=>x.id===selected),label={ionic:'Iónico',covalent:'Covalente',metallic:'Metálico',network:'Covalente en red'}[d.type];
+ $('compoundName').textContent=d.name;
+ $('formula').textContent=d.formula;
+ $('kindPill').textContent='ENLACE '+label.toUpperCase();
+ $('kindPill').className='pill '+({ionic:'ion',metallic:'met'}[d.type]||'');
+ $('introText').textContent=formed?'Modelo del enlace formado. Fíjate en el papel de los electrones y en el tipo de estructura final.':'Observa los átomos y pulsa «Mostrar cómo se forma». Mientras tanto, aparecen antes de enlazarse.';
+ $('howTitle').textContent={ionic:'Transferencia',covalent:'Compartición',metallic:'Deslocalización',network:'Compartición'}[d.type]+' de electrones';
+ $('how').textContent=d.how;
+ $('resultTitle').textContent=d.type==='ionic'?'Red iónica':d.type==='metallic'?'Red metálica':d.type==='network'?'Red covalente':'Enlaces en una molécula';
+ $('result').textContent=d.result;
+ $('caution').textContent='💡 '+d.caution;
+ $('animateBtn').textContent=formed?'✓ Enlace mostrado':'▶ Mostrar cómo se forma';
+ $('modeAction').textContent={ionic:'cede / gana',covalent:'comparte',metallic:'deslocaliza',network:'comparte'}[d.type];
+ $('modeAtoms').textContent=d.atomsCount;
+ $('modeResult').textContent=d.resultWord;
+ $('stage').innerHTML=`<svg viewBox="0 0 760 395" role="img" aria-label="Representación esquemática de ${esc(d.name)}"><defs><filter id="glow"><feGaussianBlur stdDeviation="3"/></filter></defs>${d.id==='caf2'?calcium(d):d.type==='network'?network(d):d.type==='ionic'?ionic(d):d.type==='covalent'?covalent(d):metallic(d)}</svg>`;
+ document.querySelectorAll('.example').forEach(el=>{el.classList.toggle('selected',el.dataset.id===selected);el.setAttribute('aria-pressed',el.dataset.id===selected)});
+ updatePeriodicHighlight(d);
+ syncBond(d);
+ renderJourney(d);
+ renderMetal(d);
+}
+
+let metalStep=0;
+function renderMetal(d){
+ $('metalJourney').hidden=d.type!=='metallic'; if(d.type!=='metallic')return;
+ const texts=['Cada átomo de sodio aislado tiene un electrón externo (2–8–1), atraído por su núcleo. No lo pierde espontáneamente: arrancarlo requiere energía.','Al acercarse muchos átomos, sus regiones electrónicas externas se solapan. Los electrones pueden ocupar estados extendidos por varios átomos. Esta reorganización puede disminuir la energía del conjunto, favoreciendo la unión.','Los electrones externos están deslocalizados por la red. Siguen atraídos por los centros positivos: no se escapan del metal sin recibir energía. Esa atracción mantiene unido el sólido, que sigue siendo neutro. Los electrones móviles permiten conducir electricidad.'];
+ document.querySelectorAll('[data-metal-step]').forEach(b=>{let active=+b.dataset.metalStep===metalStep;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.onclick=()=>{metalStep=+b.dataset.metalStep;renderMetal(d)}});
+ let art='', spacing=metalStep===0?135:metalStep===1?98:85, radius=metalStep===0?49:60;
+ if(metalStep===2)art+='<rect x="55" y="18" width="450" height="220" rx="20" fill="#dcebf4" stroke="#7eaac4" stroke-dasharray="5 4"/>';
+ const points=Array.from({length:6},(_,i)=>[280+(i%3-1)*spacing,70+Math.floor(i/3)*130]);
+ if(metalStep!==2)for(const [x,y] of points)art+=`<circle cx="${x}" cy="${y}" r="${radius}" fill="#dcebf4" fill-opacity=".4" stroke="#849d9a"/>`;
+ for(const [x,y] of points){art+=circle(x,y,26,'#456638','#71894c')+tag(x,y+6,metalStep===2?'Na⁺':'Na',17);}
+ for(let i=0;i<6;i++){let [x,y]=points[i]; if(metalStep===0)art+=dot(x,y-radius,6,'#b9860c');else if(metalStep===1)art+=dot(x+38,y-30,6,'#b9860c');else art+=dot(160+(i%3)*120, i<3?115:238-12,6,'#287ed2','class="moving"');}
+ art+=tag(280,270,metalStep===0?'6 átomos · 6 electrones externos':metalStep===1?'Solapamiento de regiones externas':'6 centros positivos · 6 electrones deslocalizados',15,'#263d28');
+ $('metalGraphic').innerHTML=`<svg viewBox="0 0 560 285" role="img" aria-label="Modelo de deslocalización en sodio">${art}</svg>`;
+ $('metalText').innerHTML='<b>Modelo: sodio metálico.</b> '+texts[metalStep];
+}
+let ionicStep='before';
+function chargeSup(n){return n===1?'⁺':n===2?'²⁺':n===-1?'⁻':n===-2?'²⁻':''}
+const shellMap={H:[1],He:[2],Li:[2,1],Na:[2,8,1],K:[2,8,8,1],Mg:[2,8,2],Ca:[2,8,8,2],O:[2,6],Cl:[2,8,7],F:[2,7]};
+function bohrBlock(x,y,sym,levels,color,charge=''){
+ let s='';
+ levels.forEach((n,i)=>{let r=38+i*24;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#9aa195" stroke-width="${i===levels.length-1?2:1.4}"/>`;
+   if(n>0){for(let k=0;k<n;k++){let a=-Math.PI/2 + k*2*Math.PI/n; s+=dot(x+r*Math.cos(a),y+r*Math.sin(a),5,i===levels.length-1?'#2f7ec1':'#4d89be')}}
+ });
+ s+=circle(x,y,31,color,'#9ac2b0')+tag(x,y+10,sym+charge,26,'#fff');
+ s+=tag(x,y+levels.length*27+64,levels.join(' – '),15,'#263d28');
+ return s;
+}
+function journeyDiagram(d,step){
+ if(d.id==='caf2'){
+   let s='', caBefore=shellMap.Ca, fBefore=shellMap.F, caAfter=[2,8,8], fAfter=[2,8];
+   const pts=[[380,92],[190,205],[570,205]];
+   if(step==='before'){
+     s+=bohrBlock(pts[0][0],pts[0][1],'Ca',caBefore,'#456638');
+     s+=bohrBlock(pts[1][0],pts[1][1],'F',fBefore,'#4776a7');
+     s+=bohrBlock(pts[2][0],pts[2][1],'F',fBefore,'#4776a7');
+     s+=tag(380,287,'Átomos neutros: Ca tiene 2 electrones externos; cada F tiene 7.',16,'#263d28');
+   } else if(step==='transfer'){
+     s+=bohrBlock(pts[0][0],pts[0][1],'Ca',caAfter,'#456638','²⁺');
+     s+=bohrBlock(pts[1][0],pts[1][1],'F',fBefore,'#4776a7');
+     s+=bohrBlock(pts[2][0],pts[2][1],'F',fBefore,'#4776a7');
+     s+=dot(316,123,6,'#d1a62a')+dot(444,123,6,'#d1a62a');
+     s+=`<path d="M 334 124 Q 275 137 226 169" fill="none" stroke="#c9a130" stroke-width="3" stroke-dasharray="7 7"/>`;
+     s+=`<path d="M 426 124 Q 485 137 534 169" fill="none" stroke="#c9a130" stroke-width="3" stroke-dasharray="7 7"/>`;
+     s+=tag(380,287,'Cada electrón sale del Ca y es captado por un F.',16,'#263d28');
+   } else {
+     s+=bohrBlock(pts[0][0],pts[0][1],'Ca',caAfter,'#456638','²⁺');
+     s+=bohrBlock(pts[1][0],pts[1][1],'F',fAfter,'#4776a7','⁻');
+     s+=bohrBlock(pts[2][0],pts[2][1],'F',fAfter,'#4776a7','⁻');
+     s+=`<path d="M 344 131 Q 281 156 231 186" fill="none" stroke="#c9a130" stroke-width="3" stroke-dasharray="7 7"/>`;
+     s+=`<path d="M 416 131 Q 479 156 529 186" fill="none" stroke="#c9a130" stroke-width="3" stroke-dasharray="7 7"/>`;
+     s+=tag(380,287,'Se forman iones de cargas opuestas: Ca²⁺ y 2 F⁻.',16,'#263d28');
+   }
+   return `<svg viewBox="0 0 760 315" role="img" aria-label="Proceso de transferencia de electrones en ${d.formula}">${s}</svg>`;
+ }
+ const left=d.species[0], right=d.species[1], beforeL=shellMap[left]||[d.val?.[0]||1], beforeR=shellMap[right]||[d.val?.[1]||7];
+ const afterL=beforeL.slice(0,-1).concat(beforeL.slice(-1)[0]-d.transfer).filter(n=>n>0);
+ const afterR=beforeR.slice(); afterR[afterR.length-1]+=d.transfer;
+ let s='';
+ if(step==='before'){
+   s+=bohrBlock(190,145,left,beforeL,'#456638');
+   s+=bohrBlock(570,145,right,beforeR,'#4776a7');
+   s+=tag(380,275,'Átomos neutros antes de interaccionar',16,'#263d28');
+ } else if(step==='transfer'){
+   s+=bohrBlock(190,145,left,afterL,'#456638',chargeSup(d.transfer));
+   s+=bohrBlock(570,145,right,beforeR,'#4776a7');
+   for(let i=0;i<d.transfer;i++){ let yy=142+i*22-(d.transfer-1)*11; s+=dot(380,yy,6,'#d1a62a'); s+=`<path d="M 277 ${yy} Q 380 ${yy-66} 483 ${yy}" fill="none" stroke="#c9a130" stroke-width="3" stroke-dasharray="7 7"/>`; }
+   s+=tag(380,275,d.transfer===1?'El electrón pasa del metal al no metal':'Los electrones pasan del metal al no metal',16,'#263d28');
+ } else {
+   s+=bohrBlock(190,145,left,afterL,'#456638',chargeSup(d.transfer));
+   s+=bohrBlock(570,145,right,afterR,'#4776a7',chargeSup(-d.transfer));
+   s+=`<path d="M 282 145 H 478" fill="none" stroke="#c9a130" stroke-width="3" stroke-dasharray="7 7"/>`;
+   s+=tag(380,123,'Atracción',19,'#263d28');
+   s+=tag(380,275,'Después: dos iones de cargas opuestas',16,'#263d28');
+ }
+ return `<svg viewBox="0 0 760 315" role="img" aria-label="Proceso de transferencia de electrones en ${d.formula}">${s}</svg>`;
+}
+function renderJourney(d){
+ const box=$('electronJourney');
+ if(d.type!=='ionic'){box.hidden=true; return;}
+ box.hidden=false;
+ const labels={before:'Antes',transfer:'Transferencia',after:'Después'};
+ $('journeyTabs').innerHTML=['before','transfer','after'].map(k=>`<button data-step="${k}" class="${ionicStep===k?'active':''}">${labels[k]}</button>`).join('');
+ document.querySelectorAll('#journeyTabs [data-step]').forEach(b=>b.onclick=()=>{ionicStep=b.dataset.step;renderJourney(d)});
+ $('journeyGraphic').innerHTML=journeyDiagram(d, ionicStep);
+ const donor=d.id==='caf2'?'El calcio':'El '+(leftNameMap[d.species[0]]||d.species[0].toLowerCase());
+ let txt='';
+ if(ionicStep==='before'){
+   txt=d.id==='caf2'
+    ? '<b>Antes:</b> tenemos átomos neutros. El calcio tiene 2 electrones de valencia y cada flúor tiene 7. Quitar electrones a un átomo aislado requiere energía; la transferencia se entiende cuando varios átomos interactúan.'
+    : `<b>Antes:</b> tenemos átomos neutros. ${nameMap[d.species[0]]} tiene ${d.transfer===1?'1 electrón':'2 electrones'} de valencia y ${nameMap[d.species[1]]} tiene ${d.val[1]}. Todavía no hay iones.`;
+ } else if(ionicStep==='transfer'){
+   txt=d.id==='caf2'
+    ? '<b>Transferencia:</b> el calcio cede sus 2 electrones externos. Cada uno es captado por un átomo de flúor. Los electrones <b>no desaparecen</b>: pasan de un átomo a otro.'
+    : `<b>Transferencia:</b> ${nameMap[d.species[0]]} cede ${d.transfer===1?'un electrón':'dos electrones'} y ${nameMap[d.species[1]]} ${d.transfer===1?'lo capta':'los capta'}. Los electrones <b>no se quedan flotando</b>; cambian de átomo.`;
+ } else {
+   txt=d.id==='caf2'
+    ? '<b>Después:</b> se forman un catión <b>Ca²⁺</b> y dos aniones <b>F⁻</b>. Como tienen cargas opuestas, se atraen y pueden formar una red iónica. En un compuesto iónico, los electrones transferidos quedan asociados a los aniones, no sueltos por el material.'
+    : `<b>Después:</b> se forman un catión <b>${d.species[0]}${chargeSup(d.transfer)}</b> y un anión <b>${d.species[1]}${chargeSup(-d.transfer)}</b>. Las cargas opuestas se atraen. En los compuestos iónicos no quedan electrones “pululando”; eso es propio del modelo del enlace metálico, donde sí hablamos de electrones deslocalizados.`;
+ }
+ $('journeyText').innerHTML=txt;
+}
+const nameMap={Na:'El sodio',Cl:'el cloro',Mg:'El magnesio',O:'el oxígeno',Ca:'El calcio',F:'el flúor'};
+const leftNameMap={Na:'sodio',Mg:'magnesio',Ca:'calcio'};
+const bondInfo={ionic:['Enlace iónico','Un metal cede electrones y un no metal los gana.','Generalmente metal + no metal.','Atracción electrostática entre cationes y aniones.','Red cristalina iónica.','Sólidos, duros y frágiles; puntos de fusión altos. No conducen sólidos, sí fundidos o cuando hay suficientes iones disueltos. Muchos son solubles en agua, no todos.'],covalent:['Enlace covalente · moléculas','Los átomos comparten pares de electrones.','Habitualmente no metales.','Compartición de electrones.','Moléculas independientes.','Gases, líquidos o sólidos; puntos de fusión y ebullición generalmente bajos. Normalmente no conductores. Solubilidad variable; algunas sustancias forman iones en agua.'],network:['Enlace covalente · cristales','Los enlaces se extienden por toda la estructura.','No metales o semimetales con no metales.','Compartición de electrones entre átomos vecinos.','Red covalente extensa.','Sólidos, generalmente duros, insolubles y malos conductores; el grafito es blando y conduce.'],metallic:['Enlace metálico','Los electrones están deslocalizados por toda la red.','Átomos de elementos metálicos.','Atracción entre restos atómicos positivos y electrones deslocalizados.','Red cristalina metálica en estado sólido.','Buenos conductores térmicos y eléctricos, dúctiles, maleables, opacos y con brillo. Generalmente sólidos (excepto Hg), con puntos de fusión y ebullición a menudo altos.']};
+let localRevealed=false,lastExample=null;
+function syncBond(d){let type=d.type, main=type==='network'?'covalent':type, info=bondInfo[type];document.querySelectorAll('[data-bond]').forEach(b=>{let active=b.dataset.bond===main;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});$('covNav').hidden=main!=='covalent';document.querySelectorAll('[data-structure]').forEach(b=>{let active=b.dataset.structure===type;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});$('bondHeading').textContent=info[0];$('bondLead').textContent=info[1];$('bondSummary').innerHTML='<h3>Resumen del tipo de enlace</h3>'+['Se da entre','Se basa en','Da lugar a','Propiedades generales'].map((t,i)=>`<p><b>${t}:</b> ${info[i+2]}</p>`).join('');$('examples').innerHTML=data.filter(x=>x.type===type).map(x=>`<button class="example ${x.id===selected?'selected':''}" data-id="${x.id}" aria-pressed="${x.id===selected}"><b>${x.formula}</b><span>${x.short}</span></button>`).join('');document.querySelectorAll('#examples button').forEach(b=>b.onclick=()=>chooseExample(b.dataset.id));if(lastExample!==d.id){localRevealed=false;lastExample=d.id}drawLocalProps(d);}
+function chooseExample(id){selected=id;formed=false;ionicStep="before";metalStep=0;draw()}
+function chooseType(type){let d=data.find(x=>x.type===type);if(d)chooseExample(d.id)}
+document.querySelectorAll('[data-bond]').forEach(b=>b.onclick=()=>chooseType(b.dataset.bond));document.querySelectorAll('[data-structure]').forEach(b=>b.onclick=()=>chooseType(b.dataset.structure));
+function drawLocalProps(d){let alias={diamond:'Diamante (C)',graphite:'Grafito (C)',sio2:'SiO₂ (cuarzo)'};let x=substances.find(x=>x[0]===(alias[d.id]||d.formula));$('localProps').hidden=!localRevealed;$('localReveal').textContent=localRevealed?'Ocultar propiedades':'Mostrar propiedades';$('localProps').innerHTML=x?['Estado a ≈20 °C','Conductividad eléctrica','Solubilidad en agua'].map((t,i)=>`<p><b>${t}:</b> ${x[i+2]}</p>`).join(''):'<p>'+d.result+'</p>'}
+$('localReveal').onclick=()=>{localRevealed=!localRevealed;drawLocalProps(data.find(x=>x.id===selected))};
+$('animateBtn').onclick=()=>{formed=true;draw()};
+$('resetBtn').onclick=()=>{formed=false;draw()};
+$('labelsToggle').onchange=e=>{labels=e.target.checked;draw()};
+$('electronsToggle').onchange=e=>{electrons=e.target.checked;draw()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-selected',String(t===b));}); for(const tab of ['explorar','familias','comparar','propiedades','practicar'])$(tab).hidden=tab!==b.dataset.tab;});
+const quiz=[
+['¿Qué sucede con los electrones en un enlace covalente?',['Se comparten','Se destruyen','Siempre se transfieren a un metal'],0,'Los átomos comparten uno o varios pares de electrones.'],
+['¿Qué partículas se atraen en un sólido iónico?',['Moléculas neutras','Iones positivos y negativos','Solo electrones'],1,'La atracción eléctrica entre iones de cargas opuestas mantiene unida la red.'],
+['¿Cuál es un ejemplo de enlace metálico?',['Cu sólido','H₂O','NaCl'],0,'En el cobre sólido existe una estructura metálica con electrones deslocalizados.'],
+['¿Cuántos pares se comparten en un doble enlace?',['Uno','Dos','Tres'],1,'El doble enlace se representa con dos líneas: dos pares de electrones.'],
+['¿La sal sólida contiene moléculas aisladas de NaCl?',['Sí','No, es una red de iones','Solo si está caliente'],1,'La proporción de iones Na⁺ y Cl⁻ es 1:1 en una red cristalina.'],
+['¿Cuál de estos suele ser un enlace covalente?',['Entre dos no metales','Entre dos metales','Entre un metal y un metal'],0,'En el nivel introductorio, los no metales suelen compartir electrones.'],
+['En el enlace metálico, los electrones de valencia…',['Están deslocalizados','Se convierten en protones','Son todos transferidos a un no metal'],0,'El modelo escolar considera electrones que se extienden por la red metálica.'],
+['¿Cuántos electrones caben en la primera capa del H?',['8','2','18'],1,'La primera capa admite un máximo de dos electrones.']
+];
+quiz.push(['¿Qué tienen en común Li, Na y K?',['Un electrón externo','Dos electrones externos','El mismo número de capas'],0,'Son alcalinos del grupo 1.'],['¿Qué ion suele formar el calcio?',['Ca⁻','Ca²⁺','Ca²⁻'],1,'Pierde dos electrones.'],['¿Qué diferencia al diamante del grafito?',['El elemento','La organización de los átomos','El número atómico'],1,'Ambos son carbono; cambia su estructura.'],['¿Todas las sales se disuelven bien en agua?',['Sí','No'],1,'Por ejemplo, el carbonato de calcio es poco soluble.'],['¿Por qué conduce la sal fundida?',['Se mueven los iones','Se destruyen los iones','Se forman metales'],0,'Los iones tienen movilidad.'],['¿Qué significa SiO₂ en el cuarzo?',['Moléculas aisladas','Proporción Si:O de 1:2 en una red','Dos moléculas de oxígeno'],1,'Es una red covalente.'],['¿Cuántos electrones externos tiene el helio?',['2','8','1'],0,'La primera capa está completa con dos.'],['¿Qué propiedad explica que se pueda convertir un metal en láminas?',['Fragilidad','Maleabilidad','Solubilidad'],1,'La maleabilidad permite formar láminas.'],['¿En qué grupo están los halógenos?',['1','17','18'],1,'Tienen siete electrones de valencia en el modelo escolar.'],['¿Una sustancia molecular soluble siempre conduce en agua?',['Sí','No'],1,'La sacarosa se disuelve como moléculas neutras.']);let qi=0,score=0,answered=false;
+
+const quizWhy=[
+'Los átomos no metálicos pueden alcanzar una configuración más estable compartiendo electrones. Por ejemplo, cada H aporta un electrón y ambos comparten un par: cada uno cuenta con dos electrones en su primera capa.',
+'Al perder electrones se forma un catión positivo; al ganarlos, un anión negativo. Las cargas opuestas se atraen eléctricamente. Esa atracción, extendida a muchos iones, mantiene unido el sólido.',
+'El cobre es un metal. Sus electrones de valencia están deslocalizados por la red y pueden desplazarse. Por eso conduce la electricidad sin necesidad de fundirlo ni disolverlo.',
+'Cada enlace covalente representa un par de electrones compartidos. En O₂ hay dos pares, es decir, cuatro electrones compartidos entre ambos oxígenos.',
+'En la sal sólida, cada ion está rodeado de otros de carga opuesta. NaCl indica la proporción de un sodio por cada cloro, no una molécula individual.',
+'Los no metales suelen compartir electrones entre sí, en lugar de transferirlos completamente. Así pueden formar moléculas, como H₂O, o redes covalentes, como el diamante.',
+'En un metal los electrones deslocalizados no pertenecen exclusivamente a un átomo ni a una pareja de átomos. La atracción entre esos electrones y los centros positivos mantiene unida la red.',
+'La primera capa admite dos electrones. Un H neutro tiene uno; al compartir un par en H₂ puede contar con dos. No necesita ocho.',
+'Li, Na y K tienen distinto número de capas, pero todos tienen un electrón en la última. Por eso pertenecen al grupo 1 y suelen perder ese electrón formando cationes +1.',
+'El calcio neutro tiene 20 protones y 20 electrones, distribuidos 2–8–8–2. Si pierde los dos externos conserva sus 20 protones y queda con 18 electrones: carga +2.',
+'El diamante y el grafito están hechos de carbono. En el diamante cada carbono se enlaza con cuatro vecinos en una red tridimensional; en el grafito forma capas que pueden deslizarse. Por eso sus propiedades son diferentes.',
+'Para disolver una sal, el agua debe separar sus iones de la red. No siempre resulta favorable: el carbonato de calcio y el fluoruro de calcio son poco solubles. La solubilidad no se deduce únicamente del tipo de enlace.',
+'En el sólido los iones están ligados a posiciones de la red y no pueden transportar carga a través del material. Al fundirse pueden desplazarse y transportar carga eléctrica.',
+'En el cuarzo los átomos de Si y O forman una red continua. Cada Si se une a cuatro O y cada O conecta dos Si. La proporción total es 1:2, sin moléculas aisladas de SiO₂.',
+'El helio tiene dos electrones en total, ambos en la primera capa. Esa capa ya está completa, por lo que es un gas noble aunque no tenga ocho electrones externos.',
+'La maleabilidad es la capacidad de deformarse en láminas sin romperse. La ductilidad, en cambio, permite formar hilos. En los metales las capas pueden deslizarse manteniendo la unión metálica.',
+'Los halógenos del grupo 17 tienen siete electrones de valencia. En el modelo escolar pueden ganar uno para formar un anión −1, o compartir electrones con otros no metales.',
+'Para conducir una corriente hacen falta cargas móviles. La sacarosa se disuelve en agua como moléculas neutras, sin generar iones: disolverse no implica necesariamente conducir.'
+];
+function quizVisual(i){
+ const atoms=(items)=>`<div class="mini quizVisual">${items.map(([sym,l,caption])=>`<div class="card">${atomSVG(sym,l,0)}<b>${caption}</b></div>`).join('')}</div>`;
+ if(i===7||i===14)return atoms([['H',[1],'H · 1 electrón'],['He',[2],'He · capa completa']]);
+ if(i===8)return atoms([['Li',[2,1],'Li · 2–1'],['Na',[2,8,1],'Na · 2–8–1'],['K',[2,8,8,1],'K · 2–8–8–1']]);
+ if(i===9)return atoms([['Ca',[2,8,8,2],'Antes · 20 e⁻'],['Ca²⁺',[2,8,8],'Después · 18 e⁻']]);
+ if(i===16)return atoms([['F',[2,7],'F · 7 externos'],['F⁻',[2,8],'F⁻ · 8 externos']]);
+ if([0,3,5].includes(i)){let n=i===3?2:1, sym=i===3?'O':'H';return `<svg class="quizDiagram" viewBox="0 0 360 125" role="img" aria-label="Pares compartidos"><circle cx="145" cy="53" r="47" fill="#dcebf4" fill-opacity=".7" stroke="#688cae"/><circle cx="215" cy="53" r="47" fill="#e2efd2" fill-opacity=".7" stroke="#71894c"/>${tag(125,60,sym,20,'#263d28')+tag(235,60,sym,20,'#263d28')}${Array.from({length:n},(_,k)=>dot(176,53+(k-(n-1)/2)*20,4,'#287ed2')+dot(184,53+(k-(n-1)/2)*20,4,'#b9860c')).join('')}${tag(180,118,n===2?'2 pares compartidos':'1 par compartido',13,'#263d28')}</svg>`;}
+ if([1,4,12].includes(i)){let lattice=(offset,mobile)=>Array.from({length:12},(_,k)=>{let x=offset+25+(k%4)*36+(mobile?(k%3-1)*7:0),y=30+Math.floor(k/4)*34+(mobile?(k%2)*8:0),pos=(k+Math.floor(k/4))%2===0;return circle(x,y,13,pos?'#dcebf4':'#e2efd2','#71894c')+tag(x,y+5,pos?'+':'−',15,'#263d28')}).join('');return `<svg class="quizDiagram" viewBox="0 0 360 145" role="img" aria-label="Red iónica">${lattice(4,false)}${i===12?lattice(190,true)+tag(270,135,'Fundido: iones móviles',12,'#263d28'):''}${tag(90,135,'Sólido: red de iones',12,'#263d28')}</svg>`;}
+ if([2,6].includes(i)){let d=data.find(x=>x.id==='cu'),old=formed;formed=true;let result=metallic(d);formed=old;return `<svg class="quizDiagram" viewBox="0 0 760 395" role="img" aria-label="Red metálica esquemática">${result}</svg>`;}
+ return '';
+}
+
+// Banco estable e independiente de Modo aula. IDs persistentes para futuras estadísticas.
+const oldTopics=['covalente','ionico','metalico','covalente','ionico','covalente','metalico','familias','familias','ionico','covalente','propiedades','propiedades','covalente','familias','propiedades','familias','propiedades'];
+const questionBank=quiz.map((q,i)=>({id:'E'+String(i+1).padStart(3,'0'),topic:oldTopics[i],question:q[0],options:q[1],correct:q[2],explanation:quizWhy[i],visual:i})).concat([{"id": "E019", "topic": "familias", "question": "¿Qué indica el número de grupo de un elemento en la tabla periódica?", "options": ["Su columna", "Su fila", "Su número de protones"], "correct": 0, "explanation": "Los grupos son las 18 columnas de la tabla periódica.", "visual": null}, {"id": "E020", "topic": "familias", "question": "¿Qué indica el período de un átomo neutro en su estado fundamental, según el modelo por capas?", "options": ["El número de capas ocupadas", "El número de electrones externos", "El número de neutrones"], "correct": 0, "explanation": "Los períodos corresponden al número de niveles electrónicos ocupados.", "visual": null}, {"id": "E021", "topic": "familias", "question": "Un átomo tiene configuración 2–8–7. ¿En qué grupo principal está?", "options": ["17", "7", "18"], "correct": 0, "explanation": "Tiene siete electrones de valencia; corresponde a los halógenos.", "visual": null}, {"id": "E022", "topic": "familias", "question": "Un átomo tiene configuración 2–8–2. ¿En qué período está?", "options": ["3", "2", "12"], "correct": 0, "explanation": "Tiene tres capas ocupadas.", "visual": null}, {"id": "E023", "topic": "familias", "question": "¿Cuál es un alcalinotérreo?", "options": ["Mg", "Na", "Cl"], "correct": 0, "explanation": "El magnesio pertenece al grupo 2.", "visual": null}, {"id": "E024", "topic": "familias", "question": "¿Cuál es un halógeno?", "options": ["Br", "Ar", "Ba"], "correct": 0, "explanation": "El bromo está en el grupo 17.", "visual": null}, {"id": "E025", "topic": "familias", "question": "¿Cuál es un gas noble?", "options": ["Ne", "N", "Na"], "correct": 0, "explanation": "El neón pertenece al grupo 18 y tiene completa su capa externa.", "visual": null}, {"id": "E026", "topic": "familias", "question": "¿Cuál es la configuración por capas del neón neutro?", "options": ["2–8", "2–7", "2–8–1"], "correct": 0, "explanation": "El neón tiene diez electrones y completa la segunda capa.", "visual": null}, {"id": "E027", "topic": "familias", "question": "¿Qué tienen en común Mg y Ca?", "options": ["Dos electrones de valencia", "Tres capas ocupadas", "El mismo número atómico"], "correct": 0, "explanation": "Ambos pertenecen al grupo 2, aunque están en períodos diferentes.", "visual": null}, {"id": "E028", "topic": "familias", "question": "¿Qué distingue a He de los demás gases nobles del modelo escolar?", "options": ["Completa su capa externa con dos electrones", "Tiene ocho electrones externos", "Es un metal"], "correct": 0, "explanation": "La primera capa admite solo dos electrones.", "visual": null}, {"id": "E029", "topic": "familias", "question": "¿Dónde se encuentran principalmente los metales?", "options": ["A la izquierda y en el centro", "En la última columna", "Solo en la primera fila"], "correct": 0, "explanation": "La región izquierda y central contiene la mayoría de los metales.", "visual": null}, {"id": "E030", "topic": "familias", "question": "¿Cuál es un semimetal habitual en la clasificación escolar?", "options": ["Si", "Cu", "Cl"], "correct": 0, "explanation": "El silicio presenta propiedades intermedias entre metales y no metales.", "visual": null}, {"id": "E031", "topic": "familias", "question": "¿Cuántos electrones de valencia tiene el carbono neutro?", "options": ["4", "2", "6"], "correct": 0, "explanation": "El carbono tiene configuración 2–4 y pertenece al grupo 14.", "visual": null}, {"id": "E032", "topic": "familias", "question": "¿Qué predice normalmente la regla del octeto para el oxígeno al formar enlaces?", "options": ["Puede ganar o compartir electrones hasta completar su capa externa", "Debe perder seis electrones siempre", "Debe convertirse en un metal"], "correct": 0, "explanation": "El oxígeno tiene seis electrones externos; puede ganar dos en el modelo iónico o compartir pares en el covalente.", "visual": null}, {"id": "E033", "topic": "familias", "question": "¿Es universal la regla del octeto?", "options": ["No, es una regla orientativa", "Sí, sin excepción", "Solo se aplica a los metales"], "correct": 0, "explanation": "Hay excepciones, como el dueto del hidrógeno y del helio.", "visual": null}, {"id": "E034", "topic": "ionico", "question": "¿Qué sucede con el número de protones cuando Na forma Na⁺?", "options": ["Se mantiene", "Aumenta en uno", "Disminuye en uno"], "correct": 0, "explanation": "La ionización modifica los electrones, no el núcleo.", "visual": null}, {"id": "E035", "topic": "ionico", "question": "¿Cuántos electrones tiene Na⁺ si Z = 11?", "options": ["10", "11", "12"], "correct": 0, "explanation": "Pierde un electrón respecto al átomo neutro.", "visual": null}, {"id": "E036", "topic": "ionico", "question": "¿Cuántos electrones tiene Cl⁻ si Z = 17?", "options": ["18", "16", "17"], "correct": 0, "explanation": "El anión cloruro tiene un electrón más que el átomo neutro.", "visual": null}, {"id": "E037", "topic": "ionico", "question": "¿Cuál es la configuración por capas de Mg²⁺?", "options": ["2–8", "2–8–2", "2–8–4"], "correct": 0, "explanation": "El magnesio pierde los dos electrones de su tercera capa.", "visual": null}, {"id": "E038", "topic": "ionico", "question": "¿Qué carga adquiere un átomo neutro que gana dos electrones?", "options": ["−2", "+2", "0"], "correct": 0, "explanation": "Cada electrón añadido aporta una carga negativa elemental.", "visual": null}, {"id": "E039", "topic": "ionico", "question": "¿Qué carga adquiere un átomo neutro que pierde un electrón?", "options": ["+1", "−1", "0"], "correct": 0, "explanation": "Queda un protón más que electrones.", "visual": null}, {"id": "E040", "topic": "ionico", "question": "En MgO, ¿cuántos electrones se transfieren por cada Mg en el modelo escolar?", "options": ["2", "1", "4"], "correct": 0, "explanation": "Mg forma Mg²⁺ y O forma O²⁻.", "visual": null}, {"id": "E041", "topic": "ionico", "question": "¿Qué proporción de Mg²⁺ y Cl⁻ mantiene la neutralidad?", "options": ["1:2", "2:1", "1:1"], "correct": 0, "explanation": "Un catión +2 compensa dos aniones −1.", "visual": null}, {"id": "E042", "topic": "ionico", "question": "¿Qué fórmula corresponde a Ca²⁺ y F⁻?", "options": ["CaF₂", "Ca₂F", "CaF"], "correct": 0, "explanation": "La carga +2 del calcio se compensa con dos fluoruros −1.", "visual": null}, {"id": "E043", "topic": "ionico", "question": "¿Qué fórmula corresponde a K⁺ y O²⁻?", "options": ["K₂O", "KO₂", "KO"], "correct": 0, "explanation": "Se necesitan dos iones K⁺ por cada O²⁻.", "visual": null}, {"id": "E044", "topic": "ionico", "question": "¿Qué ocurre con el electrón cedido por Na en el modelo de NaCl?", "options": ["Queda asociado al anión cloruro", "Desaparece", "Permanece libre por la red"], "correct": 0, "explanation": "El cloro capta ese electrón y forma Cl⁻.", "visual": null}, {"id": "E045", "topic": "ionico", "question": "¿Qué se necesita para arrancar un electrón de un átomo de sodio aislado?", "options": ["Aportar energía", "Nada, siempre ocurre solo", "Añadir un protón"], "correct": 0, "explanation": "Separar un electrón ligado al átomo requiere energía de ionización.", "visual": null}, {"id": "E046", "topic": "ionico", "question": "¿Por qué puede resultar favorable la formación de una red iónica?", "options": ["La atracción entre iones estabiliza la estructura y libera energía", "Los electrones dejan de tener carga", "Los núcleos se fusionan"], "correct": 0, "explanation": "La energía liberada en la formación de la red contribuye al balance energético global.", "visual": null}, {"id": "E047", "topic": "ionico", "question": "¿Qué ocurre entre dos cationes próximos?", "options": ["Se repelen eléctricamente", "Se atraen por tener igual carga", "Se neutralizan sin electrones"], "correct": 0, "explanation": "Dos cargas del mismo signo se repelen.", "visual": null}, {"id": "E048", "topic": "ionico", "question": "¿Cuál es la carga total de Ca²⁺ y dos F⁻ juntos?", "options": ["0", "+1", "−2"], "correct": 0, "explanation": "La suma de cargas es +2−1−1=0.", "visual": null}, {"id": "E049", "topic": "ionico", "question": "¿Qué representa la fórmula MgO en el cristal?", "options": ["Una proporción 1:1 de iones", "Una molécula independiente", "Dos átomos metálicos"], "correct": 0, "explanation": "En una red iónica la fórmula indica la proporción mínima de los iones.", "visual": null}, {"id": "E050", "topic": "covalente", "question": "¿Cuántos electrones forman un par compartido?", "options": ["2", "1", "4"], "correct": 0, "explanation": "Un enlace covalente sencillo corresponde a dos electrones compartidos.", "visual": null}, {"id": "E051", "topic": "covalente", "question": "¿Cuántos pares enlazantes hay entre los átomos de N₂?", "options": ["3", "2", "1"], "correct": 0, "explanation": "El nitrógeno molecular presenta un triple enlace.", "visual": null}, {"id": "E052", "topic": "covalente", "question": "¿Cuántos electrones compartidos hay en el doble enlace de O₂?", "options": ["4", "2", "6"], "correct": 0, "explanation": "Dos pares contienen cuatro electrones.", "visual": null}, {"id": "E053", "topic": "covalente", "question": "¿Cuántos enlaces O–H tiene una molécula de agua?", "options": ["2", "1", "3"], "correct": 0, "explanation": "El oxígeno comparte un par con cada uno de los dos hidrógenos.", "visual": null}, {"id": "E054", "topic": "covalente", "question": "¿Cuántos enlaces C–H hay en CH₄?", "options": ["4", "2", "3"], "correct": 0, "explanation": "El carbono forma cuatro enlaces sencillos con cuatro hidrógenos.", "visual": null}, {"id": "E055", "topic": "covalente", "question": "¿Cuál es una sustancia covalente molecular?", "options": ["H₂O", "NaCl", "Cu"], "correct": 0, "explanation": "El agua está formada por moléculas con enlaces covalentes.", "visual": null}, {"id": "E056", "topic": "covalente", "question": "¿Cuál presenta una red covalente?", "options": ["Diamante", "Metano", "Dioxígeno"], "correct": 0, "explanation": "El diamante es una red tridimensional de átomos de carbono enlazados.", "visual": null}, {"id": "E057", "topic": "covalente", "question": "¿Qué diferencia una red covalente de una sustancia molecular?", "options": ["Los enlaces se extienden por toda la red", "Siempre está formada por iones", "No tiene enlaces entre átomos"], "correct": 0, "explanation": "En la red covalente no existen moléculas independientes como unidades estructurales.", "visual": null}, {"id": "E058", "topic": "covalente", "question": "¿Qué indica CCl₄ en una molécula de tetracloruro de carbono?", "options": ["Un C y cuatro Cl", "Cuatro C y un Cl", "Cuatro iones Cl⁻ y un ion C⁴⁺"], "correct": 0, "explanation": "La fórmula molecular indica el número de átomos de cada elemento.", "visual": null}, {"id": "E059", "topic": "covalente", "question": "En H₂, ¿cuántos electrones aporta cada átomo al par compartido?", "options": ["1", "2", "0"], "correct": 0, "explanation": "Cada H aporta un electrón; juntos forman un par.", "visual": null}, {"id": "E060", "topic": "covalente", "question": "¿Qué representa una línea entre dos símbolos en una fórmula de Lewis sencilla?", "options": ["Un par de electrones compartidos", "Un electrón perdido", "Un núcleo común"], "correct": 0, "explanation": "Una línea representa un enlace covalente sencillo.", "visual": null}, {"id": "E061", "topic": "covalente", "question": "¿Qué elemento forma tanto grafito como diamante?", "options": ["Carbono", "Silicio", "Oxígeno"], "correct": 0, "explanation": "Son dos formas estructurales distintas del carbono.", "visual": null}, {"id": "E062", "topic": "covalente", "question": "¿Por qué no se debe representar el cuarzo como moléculas aisladas SiO₂?", "options": ["Sus átomos forman una red continua", "Es una mezcla de gases", "Está constituido solo por iones Si⁴⁺"], "correct": 0, "explanation": "El cuarzo es una red covalente; SiO₂ expresa su proporción global.", "visual": null}, {"id": "E063", "topic": "covalente", "question": "¿Todos los electrones de valencia del oxígeno en H₂O forman enlaces?", "options": ["No, quedan pares no enlazantes", "Sí, los seis forman enlaces", "No, se transfieren al hidrógeno"], "correct": 0, "explanation": "El O tiene dos pares enlazantes y dos pares no enlazantes.", "visual": null}, {"id": "E064", "topic": "covalente", "question": "¿Cuál es el enlace entre los átomos de Cl₂?", "options": ["Covalente sencillo", "Iónico", "Metálico"], "correct": 0, "explanation": "Dos átomos de cloro comparten un par de electrones.", "visual": null}, {"id": "E065", "topic": "metalico", "question": "¿Qué tipo de elementos forman un enlace metálico?", "options": ["Metales", "Gases nobles únicamente", "No metales únicamente"], "correct": 0, "explanation": "El modelo metálico describe la unión de átomos metálicos.", "visual": null}, {"id": "E066", "topic": "metalico", "question": "¿Qué significa que un electrón esté deslocalizado en un metal?", "options": ["No está asociado exclusivamente a un átomo", "Ha salido del metal", "Ha perdido su carga"], "correct": 0, "explanation": "Los estados electrónicos se extienden por la estructura metálica.", "visual": null}, {"id": "E067", "topic": "metalico", "question": "¿Qué sucede con las regiones electrónicas externas cuando los átomos metálicos se acercan?", "options": ["Se solapan", "Se convierten en núcleos", "Dejan de existir"], "correct": 0, "explanation": "El solapamiento permite estados electrónicos extendidos por varios átomos.", "visual": null}, {"id": "E068", "topic": "metalico", "question": "¿Qué mantiene los electrones deslocalizados dentro del metal?", "options": ["La atracción de los centros positivos", "La repulsión de los centros positivos", "La ausencia de carga eléctrica"], "correct": 0, "explanation": "Los electrones negativos siguen atraídos por los centros positivos.", "visual": null}, {"id": "E069", "topic": "metalico", "question": "¿Qué carga global tiene un metal neutro tras formar su red?", "options": ["Cero", "Positiva", "Negativa"], "correct": 0, "explanation": "No pierde electrones hacia el exterior al formarse el enlace metálico.", "visual": null}, {"id": "E070", "topic": "metalico", "question": "¿Qué diferencia al enlace metálico del iónico en el destino de los electrones?", "options": ["En el metálico se deslocalizan por la red", "En ambos quedan asociados a aniones", "En el metálico desaparecen"], "correct": 0, "explanation": "En el modelo iónico se transfieren a otros átomos; en el metálico forman parte del conjunto.", "visual": null}, {"id": "E071", "topic": "metalico", "question": "¿Qué diferencia al enlace metálico de un enlace covalente sencillo localizado?", "options": ["Los electrones metálicos se extienden por muchos átomos", "El metálico carece de electrones", "El covalente solo contiene cationes"], "correct": 0, "explanation": "Un par covalente sencillo se asocia a dos átomos; la deslocalización metálica es colectiva.", "visual": null}, {"id": "E072", "topic": "metalico", "question": "¿Qué partículas transportan principalmente la corriente en un hilo de cobre?", "options": ["Electrones móviles", "Iones de cobre que recorren el hilo", "Protones libres"], "correct": 0, "explanation": "Los electrones de conducción responden al campo eléctrico.", "visual": null}, {"id": "E073", "topic": "metalico", "question": "¿Qué ocurre al aplicar una diferencia de potencial a un metal conductor?", "options": ["Los electrones adquieren un desplazamiento neto dirigido", "Todos los núcleos salen del metal", "Los electrones pierden su carga"], "correct": 0, "explanation": "El campo eléctrico produce un movimiento neto de los electrones.", "visual": null}, {"id": "E074", "topic": "metalico", "question": "¿Qué propiedad permite fabricar hilos de cobre?", "options": ["Ductilidad", "Fragilidad", "Solubilidad"], "correct": 0, "explanation": "La ductilidad permite deformar un material en hilos.", "visual": null}, {"id": "E075", "topic": "metalico", "question": "¿Por qué pueden deformarse muchos metales sin romperse inmediatamente?", "options": ["Sus capas pueden deslizarse manteniendo la unión metálica", "Sus átomos desaparecen", "Se forman moléculas de agua"], "correct": 0, "explanation": "La atracción colectiva puede mantenerse aunque cambien las posiciones de los centros positivos.", "visual": null}, {"id": "E076", "topic": "metalico", "question": "¿Cuál es líquido a temperatura ambiente ordinaria?", "options": ["Hg", "Fe", "Al"], "correct": 0, "explanation": "El mercurio es una excepción al estado sólido habitual de los metales.", "visual": null}, {"id": "E077", "topic": "metalico", "question": "¿Qué contribuye al transporte de calor en los metales?", "options": ["Los electrones móviles y las vibraciones de la red", "La pérdida continua de protones", "La disolución de los núcleos"], "correct": 0, "explanation": "Los electrones y las vibraciones pueden transportar energía térmica.", "visual": null}, {"id": "E078", "topic": "metalico", "question": "¿Qué material contiene enlace metálico en estado sólido?", "options": ["Aluminio", "Cuarzo", "Sacarosa"], "correct": 0, "explanation": "El aluminio forma una estructura metálica.", "visual": null}, {"id": "E079", "topic": "propiedades", "question": "¿Por qué el NaCl sólido no conduce apreciablemente?", "options": ["Sus iones no pueden desplazarse libremente por la red", "No contiene cargas", "No tiene electrones"], "correct": 0, "explanation": "Existen cargas, pero están ligadas a sus posiciones en el cristal.", "visual": null}, {"id": "E080", "topic": "propiedades", "question": "¿Qué transporta la corriente en una disolución acuosa de NaCl?", "options": ["Iones móviles", "Moléculas neutras de sal", "Protones del núcleo de sodio"], "correct": 0, "explanation": "Los iones Na⁺ y Cl⁻ disueltos pueden desplazarse.", "visual": null}, {"id": "E081", "topic": "propiedades", "question": "¿Qué sustancia disuelta en agua no genera iones en condiciones ordinarias?", "options": ["Sacarosa", "NaCl", "KCl"], "correct": 0, "explanation": "La sacarosa se disuelve como moléculas neutras.", "visual": null}, {"id": "E082", "topic": "propiedades", "question": "¿Cuál es una excepción a la baja conductividad habitual de las redes covalentes?", "options": ["Grafito", "Diamante", "Cuarzo"], "correct": 0, "explanation": "El grafito posee electrones deslocalizados que facilitan la conducción a lo largo de las capas.", "visual": null}, {"id": "E083", "topic": "propiedades", "question": "¿Cuál es especialmente duro por su red covalente tridimensional?", "options": ["Diamante", "Grafito", "Mercurio"], "correct": 0, "explanation": "La estructura del diamante está unida por fuertes enlaces covalentes.", "visual": null}, {"id": "E084", "topic": "propiedades", "question": "¿Por qué el grafito es relativamente blando?", "options": ["Sus capas pueden deslizarse", "No contiene enlaces covalentes", "Es un líquido a temperatura ambiente"], "correct": 0, "explanation": "Las interacciones entre capas son más débiles que los enlaces dentro de ellas.", "visual": null}, {"id": "E085", "topic": "propiedades", "question": "¿Qué propiedad es típica de muchos cristales iónicos?", "options": ["Dureza y fragilidad", "Ductilidad elevada", "Conductividad eléctrica elevada en sólido"], "correct": 0, "explanation": "Los cristales iónicos suelen ser duros y quebradizos.", "visual": null}, {"id": "E086", "topic": "propiedades", "question": "¿Por qué puede romperse un cristal iónico al desplazar sus capas?", "options": ["Pueden enfrentarse iones del mismo signo y repelerse", "Los electrones desaparecen", "Los iones se vuelven neutros automáticamente"], "correct": 0, "explanation": "El desplazamiento puede enfrentar cargas iguales y provocar repulsión.", "visual": null}, {"id": "E087", "topic": "propiedades", "question": "¿Cuál es muy poco soluble en agua?", "options": ["CaF₂", "NaCl", "KCl"], "correct": 0, "explanation": "El fluoruro de calcio es una sal poco soluble.", "visual": null}, {"id": "E088", "topic": "propiedades", "question": "¿Qué estado tiene CCl₄ a temperatura ambiente ordinaria?", "options": ["Líquido", "Gas", "Sólido"], "correct": 0, "explanation": "El tetracloruro de carbono es una sustancia molecular líquida a unos 20 °C.", "visual": null}, {"id": "E089", "topic": "propiedades", "question": "¿Cuál es una sustancia molecular sólida a temperatura ambiente?", "options": ["Sacarosa", "O₂", "CH₄"], "correct": 0, "explanation": "La sacarosa forma un sólido molecular.", "visual": null}, {"id": "E090", "topic": "propiedades", "question": "¿Cuál es una sustancia molecular gaseosa a temperatura ambiente?", "options": ["N₂", "Etanol", "Yodo"], "correct": 0, "explanation": "El nitrógeno molecular es un gas en condiciones ambientales ordinarias.", "visual": null}, {"id": "E091", "topic": "propiedades", "question": "¿Qué suele ocurrir al fundir un sólido molecular sin descomponerlo?", "options": ["Se vencen interacciones entre moléculas", "Se rompen necesariamente todos los enlaces internos", "Se forman siempre iones metálicos"], "correct": 0, "explanation": "La fusión molecular cambia la organización de las moléculas sin romper necesariamente sus enlaces internos.", "visual": null}, {"id": "E092", "topic": "propiedades", "question": "¿Por qué suelen tener puntos de fusión altos muchos sólidos iónicos?", "options": ["Por la fuerte atracción entre los iones de la red", "Porque carecen de cargas eléctricas", "Porque sus moléculas son siempre pequeñas"], "correct": 0, "explanation": "Separar los iones de sus posiciones en la red requiere energía.", "visual": null}, {"id": "E093", "topic": "propiedades", "question": "¿Qué sustancia conduce en sólido y también fundida?", "options": ["Cu", "NaCl", "Diamante"], "correct": 0, "explanation": "El cobre tiene electrones móviles tanto en estado sólido como líquido.", "visual": null}, {"id": "E094", "topic": "propiedades", "question": "¿Puede un no metal ser conductor eléctrico?", "options": ["Sí, el grafito es un ejemplo", "No, nunca", "Solo si se convierte en metal"], "correct": 0, "explanation": "El grafito es carbono y conduce gracias a electrones deslocalizados.", "visual": null}, {"id": "E095", "topic": "propiedades", "question": "¿Se puede deducir con certeza la solubilidad solo por el tipo de enlace?", "options": ["No, depende también de la sustancia y el disolvente", "Sí, todos los iónicos son solubles", "Sí, todos los covalentes son insolubles"], "correct": 0, "explanation": "La solubilidad depende de las interacciones y de la estructura concreta.", "visual": null}, {"id": "E096", "topic": "propiedades", "question": "¿Qué sustancia se mezcla con agua sin formar necesariamente iones?", "options": ["Etanol", "NaCl", "KCl"], "correct": 0, "explanation": "El etanol es molecular y miscible con agua.", "visual": null}, {"id": "E097", "topic": "propiedades", "question": "¿Por qué una disolución de HCl puede conducir aunque HCl sea molecular?", "options": ["Porque al reaccionar con agua se forman iones", "Porque HCl se convierte en cobre", "Porque toda molécula neutra conduce"], "correct": 0, "explanation": "El HCl en agua genera iones que transportan carga.", "visual": null}, {"id": "E098", "topic": "propiedades", "question": "¿Qué material elegirías para un cable que deba conducir electricidad y poder estirarse?", "options": ["Cobre", "Cuarzo", "Cloruro de sodio sólido"], "correct": 0, "explanation": "El cobre combina conductividad y ductilidad.", "visual": null}, {"id": "E099", "topic": "familias", "question": "¿Qué grupo principal tiene habitualmente tres electrones de valencia?", "options": ["13", "3", "17"], "correct": 0, "explanation": "Los elementos del grupo 13 tienen tres electrones externos en el modelo escolar.", "visual": null}, {"id": "E100", "topic": "propiedades", "question": "¿Qué distingue a la conductividad de una sal fundida de la de un metal sólido?", "options": ["En la sal se mueven iones y en el metal electrones", "En ambos se mueven solo protones", "En ambos se mueven solo iones positivos"], "correct": 0, "explanation": "Los portadores de carga son diferentes en ambos materiales.", "visual": null}]);
+const topicNames={familias:'Familias y valencia',ionico:'Enlace iónico',covalente:'Enlace covalente',metalico:'Enlace metálico',propiedades:'Propiedades'};
+let session=[],sessionId=null,results=[],finished=false;
+function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function available(){return questionBank.filter(q=>$('quizTopic').value==='all'||q.topic===$('quizTopic').value)}
+function updateQuizSetup(){let n=available().length;$('quizCount').max=n;let count=Math.trunc(Number($('quizCount').value)||1);$('quizCount').value=Math.max(1,Math.min(n,count));$('quizAvailable').textContent=`${n} preguntas disponibles en esta temática. Selección aleatoria sin repetición.`;$('bankInfo').textContent=`Banco total: ${questionBank.length} preguntas. Las opciones de respuesta también se mezclan.`}
+function emitQuiz(name,detail){document.dispatchEvent(new CustomEvent('enlaces:quiz:'+name,{detail:JSON.parse(JSON.stringify(detail))}))}
+function currentQuestion(){let q=session[qi];return q?{id:q.id,topic:q.topic,topicName:topicNames[q.topic],question:q.question,options:q.order.map(i=>q.options[i]),number:qi+1,total:session.length,sessionId}:null}
+function startQuiz(){updateQuizSetup();session=shuffle(available()).slice(0,+$('quizCount').value).map(q=>({...q,order:shuffle(q.options.map((_,i)=>i))}));qi=0;score=0;answered=false;finished=false;results=[];sessionId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);$('quizSetup').hidden=true;$('quizPlay').hidden=false;emitQuiz('start',{sessionId,total:session.length,topic:$('quizTopic').value});renderQuiz()}
+function renderQuiz(){let q=session[qi];$('progress').textContent=`Pregunta ${qi+1} de ${session.length} · Aciertos: ${score} · ${topicNames[q.topic]}`;$('question').textContent=q.question;$('answers').replaceChildren();$('feedback').classList.add('hide');$('nextBtn').disabled=true;$('nextBtn').textContent=qi===session.length-1?'Ver resultado':'Siguiente →';answered=false;for(const i of q.order){let b=document.createElement('button');b.className='answer';b.dataset.answer=i;b.textContent=q.options[i];b.onclick=()=>answerQuiz(i);$('answers').append(b)}emitQuiz('question',currentQuestion())}
+function answerQuiz(i){if(answered||finished||!session[qi]||!session[qi].order.includes(i))return false;answered=true;let q=session[qi],ok=i===q.correct;if(ok)score++;document.querySelectorAll('#answers .answer').forEach(x=>{x.disabled=true;if(+x.dataset.answer===q.correct)x.classList.add('good');else if(+x.dataset.answer===i)x.classList.add('bad')});$('feedback').replaceChildren();let strong=document.createElement('strong');strong.textContent=ok?'✓ ¡Correcto!':'No exactamente. Respuesta correcta: '+q.options[q.correct];let p=document.createElement('p');p.textContent=q.explanation;$('feedback').append(strong,p);if(q.visual!==null)$('feedback').insertAdjacentHTML('beforeend',quizVisual(q.visual));$('feedback').classList.remove('hide');$('progress').textContent=`Pregunta ${qi+1} de ${session.length} · Aciertos: ${score} · ${topicNames[q.topic]}`;$('nextBtn').disabled=false;let r={...currentQuestion(),selectedAnswer:q.options[i],correctAnswer:q.options[q.correct],correct:ok,score};results.push(r);emitQuiz('answer',r);return true}
+function finishQuiz(reason='completed'){if(finished||!session.length)return;finished=true;$('question').textContent=`Resultado: ${score} de ${results.length} respuestas correctas`;$('answers').replaceChildren();$('feedback').textContent=results.length?`Aciertos: ${Math.round(100*score/results.length)} %. Preguntas respondidas: ${results.length} de ${session.length}.`:'No se han respondido preguntas.';$('feedback').classList.remove('hide');$('nextBtn').disabled=true;emitQuiz('end',{sessionId,reason,total:session.length,answered:results.length,score,results})}
+$('quizTopic').onchange=updateQuizSetup;$('quizCount').onchange=updateQuizSetup;$('quizAll').onclick=()=>{$('quizCount').value=available().length;updateQuizSetup()};$('quizStart').onclick=startQuiz;
+$('nextBtn').onclick=()=>{if(!answered||finished)return;if(qi===session.length-1)finishQuiz();else{qi++;renderQuiz()}};
+$('againBtn').onclick=()=>{if(!finished&&session.length){if(!confirm('¿Finalizar esta partida y volver a la configuración?'))return;finishQuiz('abandoned')}$('quizPlay').hidden=true;$('quizSetup').hidden=false;updateQuizSetup()};
+// API pública sin dependencias: el módulo externo puede escuchar los eventos anteriores.
+window.LaboratorioEnlacesQuiz=Object.freeze({version:'1.0',getCurrentQuestion:()=>finished?null:currentQuestion(),getResults:()=>JSON.parse(JSON.stringify(results)),finish:()=>finishQuiz('manual'),skip:()=>{if(answered||finished||!session[qi])return;if(qi===session.length-1)finishQuiz();else{qi++;renderQuiz()}}});
+const elementExamples={14:['sio2'],20:['caf2'],9:['caf2'],13:['al'],1:['h2','h2o','ch4'],6:['ch4','diamond','graphite','ccl4'],7:['n2'],8:['o2','h2o','mgo'],11:['nacl'],12:['mgo'],17:['nacl','ccl4'],26:['fe'],29:['cu']};
+const periodicRows=[[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2],[3,4,0,0,0,0,0,0,0,0,0,0,5,6,7,8,9,10],[11,12,0,0,0,0,0,0,0,0,0,0,13,14,15,16,17,18],[19,20,...Array.from({length:16},(_,i)=>21+i)],[37,38,...Array.from({length:16},(_,i)=>39+i)],[55,56,0,...Array.from({length:15},(_,i)=>72+i)],[87,88,0,...Array.from({length:15},(_,i)=>104+i)],[0,0,...Array.from({length:15},(_,i)=>57+i),0],[0,0,...Array.from({length:15},(_,i)=>89+i),0]];
+const names={"1": ["H", "Hidrógeno"], "2": ["He", "Helio"], "3": ["Li", "Litio"], "4": ["Be", "Berilio"], "5": ["B", "Boro"], "6": ["C", "Carbono"], "7": ["N", "Nitrógeno"], "8": ["O", "Oxígeno"], "9": ["F", "Flúor"], "10": ["Ne", "Neón"], "11": ["Na", "Sodio"], "12": ["Mg", "Magnesio"], "13": ["Al", "Aluminio"], "14": ["Si", "Silicio"], "15": ["P", "Fósforo"], "16": ["S", "Azufre"], "17": ["Cl", "Cloro"], "18": ["Ar", "Argón"], "19": ["K", "Potasio"], "20": ["Ca", "Calcio"], "21": ["Sc", "Escandio"], "22": ["Ti", "Titanio"], "23": ["V", "Vanadio"], "24": ["Cr", "Cromo"], "25": ["Mn", "Manganeso"], "26": ["Fe", "Hierro"], "27": ["Co", "Cobalto"], "28": ["Ni", "Níquel"], "29": ["Cu", "Cobre"], "30": ["Zn", "Zinc"], "31": ["Ga", "Galio"], "32": ["Ge", "Germanio"], "33": ["As", "Arsénico"], "34": ["Se", "Selenio"], "35": ["Br", "Bromo"], "36": ["Kr", "Kriptón"], "37": ["Rb", "Rubidio"], "38": ["Sr", "Estroncio"], "39": ["Y", "Itrio"], "40": ["Zr", "Circonio"], "41": ["Nb", "Niobio"], "42": ["Mo", "Molibdeno"], "43": ["Tc", "Tecnecio"], "44": ["Ru", "Rutenio"], "45": ["Rh", "Rodio"], "46": ["Pd", "Paladio"], "47": ["Ag", "Plata"], "48": ["Cd", "Cadmio"], "49": ["In", "Indio"], "50": ["Sn", "Estaño"], "51": ["Sb", "Antimonio"], "52": ["Te", "Telurio"], "53": ["I", "Yodo"], "54": ["Xe", "Xenón"], "55": ["Cs", "Cesio"], "56": ["Ba", "Bario"], "57": ["La", "Lantano"], "58": ["Ce", "Cerio"], "59": ["Pr", "Praseodimio"], "60": ["Nd", "Neodimio"], "61": ["Pm", "Prometio"], "62": ["Sm", "Samario"], "63": ["Eu", "Europio"], "64": ["Gd", "Gadolinio"], "65": ["Tb", "Terbio"], "66": ["Dy", "Disprosio"], "67": ["Ho", "Holmio"], "68": ["Er", "Erbio"], "69": ["Tm", "Tulio"], "70": ["Yb", "Iterbio"], "71": ["Lu", "Lutecio"], "72": ["Hf", "Hafnio"], "73": ["Ta", "Tántalo"], "74": ["W", "Wolframio"], "75": ["Re", "Renio"], "76": ["Os", "Osmio"], "77": ["Ir", "Iridio"], "78": ["Pt", "Platino"], "79": ["Au", "Oro"], "80": ["Hg", "Mercurio"], "81": ["Tl", "Talio"], "82": ["Pb", "Plomo"], "83": ["Bi", "Bismuto"], "84": ["Po", "Polonio"], "85": ["At", "Astato"], "86": ["Rn", "Radón"], "87": ["Fr", "Francio"], "88": ["Ra", "Radio"], "89": ["Ac", "Actinio"], "90": ["Th", "Torio"], "91": ["Pa", "Protactinio"], "92": ["U", "Uranio"], "93": ["Np", "Neptunio"], "94": ["Pu", "Plutonio"], "95": ["Am", "Americio"], "96": ["Cm", "Curio"], "97": ["Bk", "Berkelio"], "98": ["Cf", "Californio"], "99": ["Es", "Einstenio"], "100": ["Fm", "Fermio"], "101": ["Md", "Mendelevio"], "102": ["No", "Nobelio"], "103": ["Lr", "Lawrencio"], "104": ["Rf", "Rutherfordio"], "105": ["Db", "Dubnio"], "106": ["Sg", "Seaborgio"], "107": ["Bh", "Bohrio"], "108": ["Hs", "Hassio"], "109": ["Mt", "Meitnerio"], "110": ["Ds", "Darmstatio"], "111": ["Rg", "Roentgenio"], "112": ["Cn", "Copernicio"], "113": ["Nh", "Nihonio"], "114": ["Fl", "Flerovio"], "115": ["Mc", "Moscovio"], "116": ["Lv", "Livermorio"], "117": ["Ts", "Teneso"], "118": ["Og", "Oganesón"]};
+const non=[1,6,7,8,9,15,16,17,34,35,53], noble=[2,10,18,36,54,86,118], met=[5,14,32,33,51,52,85];
+$('ptable').innerHTML=Array.from({length:18},(_,i)=>`<span style="grid-row:1;grid-column:${i+1};text-align:center;font-size:12px">${i+1}</span>`).join('')+periodicRows.flatMap((r,i)=>r.map((z,j)=>z?`<button class="cell ${non.includes(z)?'nonmetal':noble.includes(z)?'noble':met.includes(z)?'metalloid':'metal'}" style="grid-row:${i+2};grid-column:${j+1}" data-z="${z}" title="${(names[z]?.[1])||('Elemento '+z)}"><small>${z}</small>${(names[z]?.[0])||''}</button>`:'')).join('');
+document.querySelectorAll('#ptable .cell').forEach(b=>b.onclick=()=>{let z=Number(b.dataset.z), ex=elementExamples[z]; $('familyInfo').innerHTML=`<h3>${names[z]?.[1]||'Elemento'} (${names[z]?.[0]||''})</h3><p>${non.includes(z)?'Se clasifica aquí como <b>no metal</b>.':noble.includes(z)?'Se clasifica aquí como <b>gas noble</b>.':met.includes(z)?'Se clasifica aquí como <b>semimetal</b>.':'Se clasifica aquí como <b>metal</b> o como otro elemento fuera de los casos destacados.'}</p><p>${ex?`Ejemplos disponibles relacionados: ${ex.map(id=>data.find(d=>d.id===id).formula).join(', ')}.`:'No hay ejemplos de enlace vinculados a este elemento en esta versión.'}</p>`; if(ex&&ex[0]){selected=ex[0]; formed=false; draw(); window.scrollTo({top:0,behavior:'smooth'});} });
+function updatePeriodicHighlight(d){
+ const ids=new Set();
+ (d.species||[]).forEach(s=>{for(const [z,[sym]] of Object.entries(names)) if(sym===s) ids.add(Number(z));});
+ (d.atoms||[]).forEach(s=>{for(const [z,[sym]] of Object.entries(names)) if(sym===s) ids.add(Number(z));});
+ document.querySelectorAll('#ptable .cell').forEach(c=>c.classList.toggle('selected',ids.has(Number(c.dataset.z))));
+}
+
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+const groups={1:['Alcalinos (excepto H)','1 electrón externo; tienden a perderlo → catión +1',[[3,[2,1]],[11,[2,8,1]],[19,[2,8,8,1]]],1],2:['Alcalinotérreos','2 electrones externos; tienden a perderlos → catión +2',[[4,[2,2]],[12,[2,8,2]],[20,[2,8,8,2]]],2],13:['Familia del boro (térreos)','3 electrones externos. El aluminio forma Al³⁺ con frecuencia; el boro suele formar enlaces covalentes.',[[5,[2,3]],[13,[2,8,3]],[31,[2,8,18,3]]],0],14:['Familia del carbono (carbonoideos)','4 electrones externos. El carbono y el silicio suelen compartir electrones; no se presupone que formen iones de carga ±4.',[[6,[2,4]],[14,[2,8,4]],[32,[2,8,18,4]]],0],15:['Familia del nitrógeno (nitrogenoideos)','5 electrones externos. N y P suelen compartir electrones; el nitrógeno puede formar N³⁻ en algunos nitruros.',[[7,[2,5]],[15,[2,8,5]],[33,[2,8,18,5]]],0],16:['Calcógenos (anfígenos)','6 electrones externos. O y S pueden ganar dos electrones en compuestos iónicos o compartirlos en enlaces covalentes.',[[8,[2,6]],[16,[2,8,6]],[34,[2,8,18,6]]],-2],17:['Halógenos','7 electrones externos; tienden a ganar 1 → anión −1',[[9,[2,7]],[17,[2,8,7]],[35,[2,8,18,7]]],-1],18:['Gases nobles','Capa externa completa: 8 electrones, salvo He (2). Habitualmente átomos aislados; no suelen ganar, perder ni compartir electrones.',[[2,[2]],[10,[2,8]],[18,[2,8,8]]],0]};let g=1,ion=false;
+function atomSVG(sym,levels,q){let s=circle(100,100,16,'#456638','#365633')+tag(100,105,sym,15);levels.forEach((n,i)=>{let r=27+i*19;s+=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${i===levels.length-1?'#b68c23':'#a8b7a0'}" stroke-width="${i===levels.length-1?2:1}"/>`;for(let k=0;k<n;k++){let a=k*2*Math.PI/n;s+=dot(100+r*Math.cos(a),100+r*Math.sin(a),3,i===levels.length-1?'#b9860c':'#287ed2')}});return `<svg viewBox="0 0 200 200" aria-label="Capas de ${sym}">${s}</svg>`}
+function groupDraw(){let [title,txt,atoms,q]=groups[g];$('groupbar').innerHTML=Object.keys(groups).map(x=>`<button data-g="${x}" class="${+x===g?'active':''}">Grupo ${x}${[1,2,17,18].includes(+x)?" ★":""}</button>`).join('');document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=+b.dataset.g;ion=false;groupDraw()});$('groupTitle').textContent='Grupo '+g+' · '+title;$('groupText').textContent=txt;$('groupAtoms').innerHTML=atoms.map(([z,lev])=>{let l=[...lev];if(ion&&q>0)l.pop();if(ion&&q<0)l[l.length-1]-=q;let sym=names[z][0]+(ion&&q? q===1?'⁺':q===2?'²⁺':q===-2?'²⁻':'⁻':'');return `<div class="card"><b>${names[z][1]} · Z = ${z}</b>${atomSVG(sym,l,q)}<b>${l.join(' – ')}</b><p>${ion&&q?'Ion · '+(z-q)+' electrones':'Átomo neutro · '+z+' electrones'}</p></div>`}).join('');$('groupIon').textContent=ion?'Volver a átomos neutros':'Mostrar tendencia al formar iones';$('groupIon').hidden=!q;}$('groupIon').onclick=()=>{ion=!ion;groupDraw()};groupDraw();
+const substances=[['NaCl','Iónico','Sólido','No sólido; sí fundido o disuelto','Soluble'],['MgO','Iónico','Sólido','No sólido; sí fundido','Muy poco soluble; reacciona lentamente con agua'],['CaF₂','Iónico','Sólido','No sólido; sí fundido','Muy poco soluble'],['CaCO₃','Iónico entre Ca²⁺ y CO₃²⁻; covalente dentro del carbonato','Sólido','No sólido','Muy poco soluble'],['KCl','Iónico','Sólido','No sólido; sí fundido o disuelto','Soluble'],['O₂','Covalente molecular','Gas','No','Poco soluble'],['H₂O','Covalente molecular','Líquido','Agua pura: muy baja','Es el disolvente'],['HCl','Covalente molecular','Gas','Puro: muy baja; en agua conduce por ionización','Muy soluble'],['NH₃','Covalente molecular','Gas','En agua conduce débilmente por formación de iones','Muy soluble'],['CCl₄','Covalente molecular','Líquido','No','Prácticamente insoluble'],['CH₄','Covalente molecular','Gas','No','Muy poco soluble'],['Etanol','Covalente molecular','Líquido','Generalmente no','Miscible'],['Benceno','Covalente molecular','Líquido','No','Muy poco soluble'],['Br₂','Covalente molecular','Líquido','No','Poco soluble'],['Sacarosa','Covalente molecular','Sólido','No, tampoco en agua','Soluble'],['I₂','Covalente molecular','Sólido','No','Muy poco soluble'],['SiO₂ (cuarzo)','Covalente en red','Sólido','No en condiciones ordinarias','Insoluble'],['Diamante (C)','Covalente en red','Sólido','No en condiciones ordinarias','Insoluble'],['Grafito (C)','Covalente en red','Sólido','Sí, especialmente a lo largo de las capas','Insoluble'],['Fe','Metálico','Sólido','Sí','No se disuelve como metal en agua pura'],['Al','Metálico','Sólido','Sí','No se disuelve como metal en agua pura'],['Cu','Metálico','Sólido','Sí','No se disuelve como metal en agua pura'],['Hg','Metálico','Líquido','Sí','Muy poco soluble'],['Fr','Metálico (grupo 1)','No establecido experimentalmente en muestra macroscópica','Propiedades metálicas esperadas','No se dispone de muestra macroscópica; radiactivo']];
+$('subPick').innerHTML=substances.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');let revealed=false;function subDraw(){let x=substances[+$('subPick').value];$('subCard').innerHTML=`<b>${x[0]}</b><p>${revealed?'Enlace: '+x[1]+'<br>Estado a ≈20 °C: '+x[2]+'<br>Conductividad: '+x[3]+'<br>En agua: '+x[4]:'Antes de revelar: ¿qué enlace presenta? ¿Qué estado, conductividad y solubilidad esperas?'}</p>`;$('subReveal').textContent=revealed?'Ocultar propiedades':'Mostrar propiedades'}$('subPick').onchange=()=>{revealed=false;subDraw()};$('subReveal').onclick=()=>{revealed=!revealed;subDraw()};subDraw();
+const testData={'NaCl':[[0,'Los iones ocupan posiciones fijas.'],[1,'Los iones pueden desplazarse.'],[1,'Los iones disueltos se desplazan.']],'CaF₂':[[0,'Los iones están fijos.'],[1,'Los iones se pueden mover.'],[2,'Muy poco soluble: hay pocos iones disueltos y la conductividad es mucho menor.']],'Cu':[[1,'Electrones deslocalizados móviles.'],[1,'El metal líquido también conduce.'],[3,'No forma una disolución de cobre metálico en agua.']],'Sacarosa':[[0,'Moléculas neutras.'],[3,'Se descompone al calentar; no modelamos su fusión.'],[0,'Se disuelve en moléculas neutras, sin generar iones.']],'Grafito':[[1,'Electrones deslocalizados a lo largo de las capas.'],[3,'No se modela la fusión a presión ordinaria.'],[3,'No se disuelve; el grafito sólido sí conduce.']],'SiO₂':[[0,'No tiene portadores móviles suficientes en condiciones ordinarias.'],[3,'No se modela la conductividad del fundido a alta temperatura.'],[3,'Insoluble en agua.']]};$('testSub').innerHTML=Object.keys(testData).map(x=>`<option>${x}</option>`).join('');function testDraw(run){let [v,reason]=testData[$('testSub').value][['solid','liquid','water'].indexOf($('testState').value)];let on=run&&v===1,weak=run&&v===2;let color=on?'#e7bd30':weak?'#dbc98b':'#d9dfd0';$('testDiagram').innerHTML=`<svg viewBox="0 0 700 260" aria-label="Circuito esquemático"><path d="M100 185V55H280M420 55H600V185H450M250 185H100" fill="none" stroke="#456638" stroke-width="5"/><rect x="250" y="150" width="200" height="70" rx="12" fill="#dcebd4" stroke="#69835a" stroke-width="2"/><text x="350" y="180" text-anchor="middle" font-size="20" fill="#263d28">${$('testSub').value}</text><text x="350" y="205" text-anchor="middle" font-size="15" fill="#263d28">${$('testState').selectedOptions[0].text}</text><circle cx="350" cy="55" r="38" fill="${color}" stroke="#63774c" stroke-width="4"/><path d="M330 35L370 75M370 35L330 75" stroke="#63774c" stroke-width="4"/><rect x="85" y="100" width="30" height="38" fill="#fff" stroke="#456638"/><text x="100" y="95" text-anchor="middle" font-size="15">Pila</text>${on?'<text x="350" y="115" text-anchor="middle" fill="#456638" font-weight="bold">Luz encendida</text>':''}</svg>`;$('testResult').textContent=run?(['No conduce apreciablemente.','Conduce.','Conductividad baja.','Caso no modelado.'][v]+' '+reason):'Predice si se encenderá la bombilla y pulsa Comprobar.';}$('testRun').onclick=()=>testDraw(true);$('testSub').onchange=$('testState').onchange=()=>testDraw(false);testDraw(false);
+
+draw();updateQuizSetup();
+</script>
+<script>
+/* Modo aula 1.1.1 | MIT | Sin dependencias ni comunicaciones de red. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.ModoAula = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const VERSION = '1.1.1';
+  const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+  const html = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = s => String(s ?? '').trim().replace(/\s+/g,' ');
+  const date = () => new Date().toISOString();
+  const csvEscape = x => {let v=String(x ?? ''); if (/^[\t\r\n ]*[=+@-]/.test(v) && typeof x !== 'number')v="'"+v; return '"'+v.replace(/"/g,'""')+'"';};
+  const csv = rows => '\ufeff'+rows.map(r => r.map(csvEscape).join(';')).join('\r\n');
+  const safeName = s => norm(s).slice(0,120);
+  function csvRows(s) {
+    s = String(s).replace(/^\ufeff/,'');
+    const first = s.split(/\r?\n/,1)[0];
+    const delim = [';',',','\t'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+    const rows=[]; let row=[], cell='', quote=false;
+    for (let i=0;i<s.length;i++) {let c=s[i]; if (c==='"') { if (quote && s[i+1]==='"'){cell+='"';i++;} else quote=!quote; }
+      else if(c===delim&&!quote){row.push(cell);cell='';} else if((c==='\n'||c==='\r')&&!quote){if(c==='\r'&&s[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell='';}else cell+=c;}
+    row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;
+  }
+  function namesFromRows(rows) {
+    if(!rows.length)return [];
+    const header=rows[0].map(x=>norm(x).toLocaleLowerCase('es'));
+    let idx=header.findIndex(x=>['nombre','alumno','alumna','estudiante','name','nombre y apellidos','apellidos y nombre'].includes(x));
+    if(idx<0)idx=0; else rows=rows.slice(1);
+    return rows.map(r=>safeName(r[idx])).filter(Boolean);
+  }
+  function randomInt(max) {if(max<=1)return 0; if(typeof crypto !== 'undefined'&&crypto.getRandomValues){const a=new Uint32Array(1);const ceiling=Math.floor(4294967296/max)*max;do{crypto.getRandomValues(a)}while(a[0]>=ceiling);return a[0]%max;}return Math.floor(Math.random()*max);}
+  function download(name,data,type){const blob=data instanceof Blob?data:new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+  const te=new TextEncoder(), td=new TextDecoder();
+  function u16(n){return [n&255,(n>>>8)&255]} function u32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
+  function rd16(b,p){return b[p]|b[p+1]<<8;} function rd32(b,p){return (b[p]|b[p+1]<<8|b[p+2]<<16|b[p+3]<<24)>>>0;}
+  const crcTable=(()=>{let a=[];for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;a[i]=c>>>0;}return a})();
+  function crc32(b){let c=0xffffffff;for(let x of b)c=crcTable[(c^x)&255]^(c>>>8);return(c^0xffffffff)>>>0;}
+  function zipStore(files){let locals=[],centers=[],offset=0;for(const [name,value] of Object.entries(files)){const fn=te.encode(name),data=typeof value==='string'?te.encode(value):value,c=crc32(data);const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(c),...u32(data.length),...u32(data.length),...u16(fn.length),...u16(0),...fn]);locals.push(local,data);centers.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(c),...u32(data.length),...u32(data.length),...u16(fn.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...fn]));offset+=local.length+data.length;}
+    const centerSize=centers.reduce((a,b)=>a+b.length,0);const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(centers.length),...u16(centers.length),...u32(centerSize),...u32(offset),...u16(0)]);return new Blob([...locals,...centers,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  async function unzip(buf){const b=new Uint8Array(buf);let p=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(rd32(b,i)===0x06054b50){p=i;break;}if(p<0)throw Error('Archivo ZIP/XLSX no válido');const count=rd16(b,p+10),out={};let at=rd32(b,p+16);
+    for(let i=0;i<count;i++){if(rd32(b,at)!==0x02014b50)throw Error('Directorio ZIP incorrecto');const method=rd16(b,at+10),comp=rd32(b,at+20),n=rd16(b,at+28),extra=rd16(b,at+30),comment=rd16(b,at+32),start=rd32(b,at+42),name=td.decode(b.slice(at+46,at+46+n));const lp=start+30+rd16(b,start+26)+rd16(b,start+28);let bytes=b.slice(lp,lp+comp);if(method===8){if(typeof DecompressionStream==='undefined')throw Error('Este navegador no permite abrir XLSX comprimidos sin conexión. Prueba con Chrome, Edge o Firefox actualizados.');let ds=new DecompressionStream('deflate-raw');bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer());}else if(method!==0)throw Error('Compresión XLSX no compatible');out[name]=bytes;at+=46+n+extra+comment;}
+    return out;
+  }
+  const xmlEscape=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
+  function excelCol(n){let out='';for(n++;n;n=Math.floor((n-1)/26))out=String.fromCharCode(65+(n-1)%26)+out;return out;}
+  function xlsxBlob(sheets){const files={'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>',
+    '_rels/.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+'</Relationships>',
+    'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>`<sheet name="${xmlEscape(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'};
+    sheets.forEach((s,i)=>{const rows=s.rows.map((r,j)=>`<row r="${j+1}">`+r.map((v,k)=>{if(v===null||v===undefined)return '';const pos=excelCol(k)+(j+1);return typeof v==='number'&&Number.isFinite(v)?`<c r="${pos}"><v>${v}</v></c>`:`<c r="${pos}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(v)}</t></is></c>`;}).join('')+'</row>').join('');files[`xl/worksheets/sheet${i+1}.xml`]=`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows}</sheetData></worksheet>`;});return zipStore(files);
+  }
+  async function namesFromXlsx(buffer){const z=await unzip(buffer);const parse=s=>new DOMParser().parseFromString(td.decode(s),'application/xml');const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';const tag=(node,name)=>Array.from(node?.getElementsByTagNameNS(ns,name)||[]);const shared=z['xl/sharedStrings.xml']?tag(parse(z['xl/sharedStrings.xml']),'si').map(si=>tag(si,'t').map(t=>t.textContent).join('')):[];
+    const sheet=Object.keys(z).filter(x=>/^xl\/worksheets\/sheet\d+\.xml$/.test(x)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]))[0];if(!sheet)throw Error('No se encontró una hoja de cálculo');const doc=parse(z[sheet]);const rows=tag(doc,'row').map(row=>{let cells=[];tag(row,'c').forEach(cell=>{const ref=cell.getAttribute('r')||'A1',col=ref.match(/^[A-Z]+/)[0];let k=0;for(let ch of col)k=k*26+ch.charCodeAt(0)-64;k--;let value=cell.getAttribute('t')==='inlineStr'?tag(cell,'t').map(t=>t.textContent).join(''):tag(cell,'v')[0]?.textContent??'';if(cell.getAttribute('t')==='s')value=shared[Number(value)]??'';cells[k]=value;});return cells;});return namesFromRows(rows);
+  }
+  function summarize(state){const active=state.events.filter(e=>!e.void&&!e.nonEvaluable);const students=state.students.map(s=>{const participations=state.events.filter(e=>e.studentId===s.id&&!e.void);const valid=active.filter(e=>e.studentId===s.id);const answered=valid.filter(e=>e.outcome==='correct'||e.outcome==='incorrect');const correct=answered.filter(e=>e.outcome==='correct').length;const incorrect=answered.length-correct;const unanswered=valid.filter(e=>e.outcome==='unanswered').length;const percent=answered.length?100*correct/answered.length:null;const grade=answered.length>=state.config.minForGrade?+(10*correct/answered.length).toFixed(2):null;return {id:s.id,name:s.name,present:s.present,participations:participations.length,evaluable:valid.length,correct,incorrect,unanswered,answered:answered.length,percent,grade};});
+    const topics=[...new Set(active.map(e=>e.topic||'General'))].map(topic=>{const all=active.filter(e=>(e.topic||'General')===topic);const answered=all.filter(e=>e.outcome!=='unanswered');const correct=answered.filter(e=>e.outcome==='correct').length;return {topic,participations:all.length,correct,incorrect:answered.length-correct,unanswered:all.length-answered.length,percent:answered.length?+(100*correct/answered.length).toFixed(1):null};});
+    const allAnswered=active.filter(e=>e.outcome!=='unanswered');return {students,topics,global:{students:students.length,participated:students.filter(x=>x.participations>0).length,participations:state.events.filter(e=>!e.void).length,evaluable:active.length,correct:allAnswered.filter(e=>e.outcome==='correct').length,incorrect:allAnswered.filter(e=>e.outcome==='incorrect').length,unanswered:active.filter(e=>e.outcome==='unanswered').length,percent:allAnswered.length?+(100*allAnswered.filter(e=>e.outcome==='correct').length/allAnswered.length).toFixed(1):null}};
+  }
+  class Aula {
+    constructor(options={}){this.options={autoDraw:false,...options};this.state={version:VERSION,sessionId:uid(),createdAt:date(),endedAt:null,metadata:{group:'',app:'',activity:'',...options.metadata},config:{selection:'round',minForGrade:3,showStatistics:false,sound:false,autoDraw:!!options.autoDraw,...options.config},enabled:false,students:[],roundRemaining:[],currentStudentId:null,question:null,events:[]};this.host=null;this.shadow=null;this._turn=null;this._busy=false;this._animation=Promise.resolve();this.onChange=options.onChange||(()=>{});}
+    emit(event){try{this.onChange({type:event,state:this.snapshot(),summary:this.summary()});}catch(e){console.error(e)}this.render();}
+    snapshot(){return JSON.parse(JSON.stringify(this.state));}
+    summary(){return summarize(this.state);}
+    enable(v=true){this.state.enabled=!!v;this.emit('enabled');return this;}
+    setMetadata(m){for(const k of ['group','app','activity'])if(k in m)this.state.metadata[k]=String(m[k]);this.emit('metadata');return this;}
+    setConfig(c){if(c.selection&& !['round','random'].includes(c.selection))throw Error('Sorteo inválido');if(c.minForGrade!==undefined&&(!Number.isInteger(+c.minForGrade)||+c.minForGrade<1))throw Error('Mínimo inválido');Object.assign(this.state.config,c);this.emit('config');return this;}
+    setStudents(names){if(this.state.events.length)throw Error('No se puede sustituir alumnado tras registrar respuestas; inicia una sesión nueva');let used=new Set();this.state.students=(Array.isArray(names)?names:[]).map(x=>typeof x==='string'?{name:x}:x).map(x=>({id:uid(),name:safeName(x.name),present:x.present!==false})).filter(x=>{const key=x.name.toLocaleLowerCase('es');if(!x.name||used.has(key))return false;used.add(key);return true;});this.resetRound();this.emit('students');return this;}
+    addStudent(name){const n=safeName(name);if(!n)throw Error('Escribe un nombre');if(this.state.students.some(s=>s.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))throw Error('Ese nombre ya existe');this.state.students.push({id:uid(),name:n,present:true});this.resetRound();this.emit('students');return this;}
+    editStudent(id,name){const s=this.state.students.find(s=>s.id===id);if(!s)throw Error('Alumno no encontrado');const n=safeName(name);if(!n||this.state.students.some(x=>x.id!==id&&x.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))throw Error('Nombre vacío o duplicado');s.name=n;this.emit('students');return this;}
+    setPresent(id,present){const s=this.state.students.find(s=>s.id===id);if(!s)throw Error('Alumno no encontrado');s.present=!!present;this.state.roundRemaining=this.state.roundRemaining.filter(x=>x!==id);if(present&&!this.state.roundRemaining.length)this.resetRound();this.emit('attendance');return this;}
+    resetRound(){this.state.roundRemaining=this.state.students.filter(s=>s.present).map(s=>s.id);this.emit('round');return this;}
+    setQuestion(q,{draw=this.options.autoDraw}={}){if(this._busy)throw Error('Espera a que termine el sorteo');this._turn=null;if(this.state.endedAt)throw Error('Sesión finalizada');this.state.question=q?{id:String(q.id||uid()),text:String(q.text||''),topic:String(q.topic||'General')}:null;this.state.currentStudentId=null;this.emit('question');if(draw&&this.state.enabled&&this.state.question)return this.draw();return null;}
+    draw(){if(this._busy)throw Error('Sorteo en curso');if(!this.state.enabled||this.state.endedAt)throw Error('Activa una sesión no finalizada');const ids=this.state.students.filter(s=>s.present).map(s=>s.id);if(!ids.length)throw Error('No hay alumnado presente');let pool=ids;if(this.state.config.selection==='round'){this.state.roundRemaining=this.state.roundRemaining.filter(id=>ids.includes(id));if(!this.state.roundRemaining.length)this.state.roundRemaining=[...ids];pool=this.state.roundRemaining;}const picked=pool[randomInt(pool.length)];if(this.state.config.selection==='round')this.state.roundRemaining=this.state.roundRemaining.filter(id=>id!==picked);this.state.currentStudentId=picked;this._turn={id:uid(),studentId:picked,questionId:this.state.question?.id};this._busy=!!this.shadow;this.emit('draw');this._animation=this.shadow?this.animate(picked):Promise.resolve();return {...this.state.students.find(s=>s.id===picked),turnId:this._turn.id};}
+    currentTurn(){return this._turn?{...this._turn}:null;}
+    isDrawing(){return this._busy;}
+    async sortear(){if(!this.state.enabled||this.state.endedAt)return null;const student=this.draw();await this._animation;return student;}
+    async nuevaPregunta(question,{sortear=this.options.autoDraw}={}){if(this.state.endedAt)return null;this.setQuestion(question,{draw:false});return sortear?this.sortear():null;}
+    registrarResultado({correcto,resultado,turnId,respuesta='',noEvaluable=false}={}){if(!this.state.enabled||this.state.endedAt)return null;if(!turnId||turnId!==this._turn?.id)throw Error('Turno inexistente o desactualizado');return this.record(resultado??(correcto===true?'correct':correcto===false?'incorrect':'unanswered'),{nonEvaluable:noEvaluable,response:respuesta});}
+    mostrarEstadisticas(){this._settingsOpen=true;this.setConfig({showStatistics:true});}
+    record(outcome,{nonEvaluable=false,response=''}={}){if(this._busy)throw Error('Sorteo en curso');if(!this.state.enabled)throw Error('Modo aula desactivado');if(this._turn&&this.state.events.some(e=>e.turnId===this._turn.id&&!e.void))throw Error('Turno ya registrado: rectifica en el historial');if(!['correct','incorrect','unanswered'].includes(outcome))throw Error('Resultado inválido');if(!this.state.currentStudentId||!this.state.question)throw Error('Necesitas una pregunta y un alumno seleccionado');if(this.state.endedAt)throw Error('Sesión finalizada');const event={id:uid(),turnId:this._turn?.id||uid(),response:String(response),timestamp:date(),studentId:this.state.currentStudentId,questionId:this.state.question.id,question:this.state.question.text,topic:this.state.question.topic,outcome,void:false,nonEvaluable:!!nonEvaluable};this.state.events.push(event);this.emit('record');return event;}
+    updateEvent(id,changes){const e=this.state.events.find(e=>e.id===id);if(!e)throw Error('Registro inexistente');if(this.state.endedAt)throw Error('La sesión está finalizada');for(const k of ['outcome','void','nonEvaluable'])if(k in changes){if(k==='outcome'&&!['correct','incorrect','unanswered'].includes(changes[k]))throw Error('Resultado inválido');e[k]=changes[k];}this.emit('correction');return this;}
+    end(){this.options.beforeEnd?.();this.state.endedAt=date();this.emit('end');return this;}
+    newSession({keepStudents=true}={}){const prev=this.state,students=keepStudents?prev.students.map(x=>({name:x.name,present:x.present})):[];this._turn=null;this.state={...prev,sessionId:uid(),createdAt:date(),endedAt:null,students:[],roundRemaining:[],currentStudentId:null,question:null,events:[]};this.setStudents(students);this.emit('newSession');return this;}
+    serialize(){return JSON.stringify(this.state,null,2);}
+    restore(json){const s=typeof json==='string'?JSON.parse(json):json;if(!s||!Array.isArray(s.students)||!Array.isArray(s.events)||!s.config||!s.metadata||!Array.isArray(s.roundRemaining))throw Error('Sesión inválida');if(!['1.0.0','1.1.0',VERSION].includes(s.version))throw Error('Versión de sesión no compatible');this.state=JSON.parse(JSON.stringify(s));this.state.version=VERSION;this._turn=null;this.emit('restore');return this;}
+    exportCSV(){const t=this.tables();return csv(t.individual)+'\r\n\r\n'+csv(t.detail)+'\r\n\r\n'+csv(t.topics)+'\r\n\r\n'+csv(t.global);}
+    tables(){const s=this.summary(),meta=this.state.metadata,common=[this.state.createdAt,meta.group,meta.app,meta.activity];return {
+      individual:[['Fecha inicio','Grupo','Aplicación','Actividad','Alumno','Presente','Participaciones','Evaluables','Aciertos','Errores','Sin responder','Respondidas','Porcentaje de acierto','Nota orientativa (0-10)'],...s.students.map(x=>[...common,x.name,x.present?'Sí':'No',x.participations,x.evaluable,x.correct,x.incorrect,x.unanswered,x.answered,x.percent??'',x.grade??''])],
+      detail:[['Fecha inicio','Grupo','Aplicación','Actividad','Momento respuesta','Alumno','ID pregunta','Pregunta','Temática','Respuesta','Resultado','Anulada','No evaluable'],...this.state.events.map(e=>[...common,e.timestamp,this.state.students.find(s=>s.id===e.studentId)?.name||'(eliminado)',e.questionId,e.question,e.topic,e.response||'',({'correct':'Acierto','incorrect':'Error','unanswered':'Sin responder'})[e.outcome],e.void?'Sí':'No',e.nonEvaluable?'Sí':'No'])],
+      topics:[['Fecha inicio','Grupo','Aplicación','Actividad','Temática','Participaciones evaluables','Aciertos','Errores','Sin responder','Porcentaje'],...s.topics.map(x=>[...common,x.topic,x.participations,x.correct,x.incorrect,x.unanswered,x.percent??''])],
+      global:[['Fecha inicio','Fecha fin','Grupo','Aplicación','Actividad','Alumnos','Alumnos participantes','Participaciones','Evaluables','Aciertos','Errores','Sin responder','Porcentaje'],[this.state.createdAt,this.state.endedAt||'',meta.group,meta.app,meta.activity,s.global.students,s.global.participated,s.global.participations,s.global.evaluable,s.global.correct,s.global.incorrect,s.global.unanswered,s.global.percent??'']]};}
+    exportXLSX(){const t=this.tables();return xlsxBlob([{name:'Resumen individual',rows:t.individual},{name:'Detalle',rows:t.detail},{name:'Por temática',rows:t.topics},{name:'Global',rows:t.global}]);}
+    async importNamesFile(file){const name=(file?.name||'').toLowerCase();if(name.endsWith('.xlsx')){if(typeof DOMParser==='undefined')throw Error('XLSX requiere navegador');this.setStudents(await namesFromXlsx(await file.arrayBuffer()));}else{const txt=await file.text();this.setStudents(name.endsWith('.csv')?namesFromRows(csvRows(txt)):txt.split(/\r?\n/).map(x=>safeName(x)).filter(Boolean));}return this.state.students.length;}
+    mount(target){if(typeof document==='undefined')throw Error('La interfaz requiere navegador');const el=typeof target==='string'?document.querySelector(target):target;if(!el)throw Error('Contenedor no encontrado');this.host=el;this.shadow=el.shadowRoot||el.attachShadow({mode:'open'});this.render();return this;}
+    unmount(){if(this.shadow)this.shadow.innerHTML='';this.host=null;this.shadow=null;}
+    animate(id){return new Promise(resolve=>{const root=this.shadow;if(!root){this._busy=false;resolve();return;}const modal=root.querySelector('.overlay'),track=root.querySelector('.reel');if(!modal||!track){this._busy=false;resolve();return;}const chosen=this.state.students.find(s=>s.id===id);if(!chosen){this._busy=false;resolve();return;}const present=this.state.students.filter(s=>s.present);modal.hidden=false;modal.setAttribute('aria-hidden','false');const entries=[];for(let i=0;i<28;i++)entries.push(present[randomInt(present.length)].name);entries.push(chosen.name);track.innerHTML=entries.map(n=>`<div class="reel-item">${html(n)}</div>`).join('');track.style.transition='none';track.style.transform='translateY(0px)';track.offsetHeight;const h=60;track.style.transition='transform 2.7s cubic-bezier(.12,.75,.19,1)';track.style.transform=`translateY(-${(entries.length-1)*h}px)`;setTimeout(()=>{if(!modal.hidden)modal.querySelector('.hint').textContent='¡'+chosen.name+'!';},2700);const done=()=>{modal.hidden=true;modal.setAttribute('aria-hidden','true');modal.querySelector('.winner').textContent=chosen.name;this._busy=false;this.emit('drawComplete');resolve();};clearTimeout(this._animTimer);this._animTimer=setTimeout(done,3020);if(this.state.config.sound){try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=660;gain.gain.value=.025;osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.085);osc.onended=()=>ctx.close();}catch(e){}}});}
+    render(){if(!this.shadow)return;if(this._busy&&this.shadow.querySelector('.overlay:not([hidden])'))return;const s=this.state,summary=this.summary(),current=s.students.find(x=>x.id===s.currentStudentId),disabled=!s.enabled||!!s.endedAt;
+      const opened=Array.from(this.shadow.querySelectorAll('details')).map(x=>x.open);this.shadow.innerHTML=`<style>
+      :host{display:block;color:var(--aula-text,#eaeedc);font:14px/1.45 system-ui,sans-serif;}*{box-sizing:border-box} .panel{background:var(--aula-green,#153e32);border:1px solid var(--aula-gold,#d6ae59);border-radius:14px;padding:14px;box-shadow:0 6px 20px #0002}h3{margin:0 0 8px;color:var(--aula-gold,#d6ae59);font-size:18px}h4{margin:12px 0 5px;color:var(--aula-gold,#d6ae59)}button,input,select{font:inherit}button{border:1px solid #c6a45e;background:#26594b;color:#fff;border-radius:7px;padding:7px 10px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(1.13)}input,select{max-width:100%;border:1px solid #98a49a;border-radius:6px;padding:6px;background:#fff;color:#152720}input[type=checkbox]{accent-color:#d6ae59}.row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0}.row>label{display:flex;align-items:center;gap:5px}.muted{opacity:.79;font-size:12px}.selected{background:#275b4b;padding:9px;border-radius:8px}.selected strong{color:#ffe09b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.scroll{max-height:220px;overflow:auto}.student{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24;padding:4px 0;gap:8px}.student span{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #ffffff30}th{color:var(--aula-gold,#d6ae59)}.tiny{padding:3px 6px;font-size:12px}.bad{border-color:#b77171} .overlay{position:fixed;inset:0;z-index:2147483640;background:#0009;display:grid;place-items:center}.overlay[hidden]{display:none}.slot{background:#133a2e;border:3px solid var(--aula-gold,#d6ae59);border-radius:18px;padding:22px;text-align:center;width:min(90vw,440px);box-shadow:0 20px 70px #0009}.slot h3{margin-bottom:15px}.window{height:60px;overflow:hidden;border:2px solid #e7c675;border-radius:8px;background:#fff7d4;color:#173b30;font-weight:800;font-size:20px;box-shadow:inset 0 0 12px #0003}.reel-item{height:60px;display:grid;place-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}.hint{margin-top:9px;color:#ffe1a1}details{margin-top:12px}summary{cursor:pointer;color:var(--aula-gold,#d6ae59);font-weight:600}.success{color:#99edb4}.bar{height:1px;background:#ffffff30;margin:13px 0}.notice{font-size:12px;color:#ffdd91} .settings{position:fixed;inset:0;z-index:2147483639;background:#0008;display:grid;place-items:center;padding:12px}.settings[hidden]{display:none}.settings-body{background:var(--aula-green,#153e32);border:1px solid var(--aula-gold,#d6ae59);border-radius:14px;padding:18px;width:min(760px,96vw);max-height:90vh;overflow:auto}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+      ${this.options.compact?'.panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 10px;border-radius:10px}.panel>.row{margin:0}.panel h3{margin:0;font-size:15px}':''}
+      ${this.options.hostEvaluation?'#correct,#incorrect,#unanswered,#nonEvaluable,#nonEvaluable+span{display:none} label:has(#nonEvaluable){display:none}':''}
+      </style><section class="panel"><div class="row" style="justify-content:space-between"><h3>🎓 Modo aula <span class="muted">v${VERSION}</span></h3><label><input id="enabled" type="checkbox" ${s.enabled?'checked':''} ${s.endedAt?'disabled':''}> Activar</label></div>
+      <div class="row"><span aria-live="polite">${s.enabled?(this._busy?'Sorteando…':current?'Responde: <strong>'+html(current.name)+'</strong>':'Alumno por sortear'):'Modo aula desactivado'}</span><button id="quickDraw" ${disabled||this._busy?'disabled':''}>Sortear</button><button id="settingsOpen">Gestionar aula</button></div>
+      <div class="settings" ${this._settingsOpen?'':'hidden'}><div class="settings-body" role="dialog" aria-modal="true" aria-label="Gestionar aula"><div class="row" style="justify-content:space-between"><h3>Gestionar aula</h3><button id="settingsClose">Cerrar</button></div>
+      <div class="row"><label>Grupo <input id="group" value="${html(s.metadata.group)}" placeholder="3.º ESO A" size="12"></label><label>Actividad <input id="activity" value="${html(s.metadata.activity)}" size="16"></label></div>
+      <div class="row"><label>Sorteo <select id="selection"><option value="round" ${s.config.selection==='round'?'selected':''}>Sin repetición por ronda</option><option value="random" ${s.config.selection==='random'?'selected':''}>Aleatorio puro</option></select></label><label><input id="autoDraw" type="checkbox" ${s.config.autoDraw?'checked':''}> Sorteo automático</label><button id="resetRound" class="tiny">Reiniciar ronda</button><label><input type="checkbox" id="sound" ${s.config.sound?'checked':''}> Sonido</label></div>
+      <div class="selected" aria-live="polite">${s.endedAt?'Sesión finalizada':current?'Responde: <strong>'+html(current.name)+'</strong>':'Alumno por sortear'}</div>
+      <div class="row"><button id="draw" ${disabled?'disabled':''}>🎰 ${current?'Volver a sortear':'Sortear alumno'}</button><button id="correct" ${disabled||!current||!s.question?'disabled':''}>✓ Acierto</button><button id="incorrect" ${disabled||!current||!s.question?'disabled':''}>✕ Error</button><button id="unanswered" ${disabled||!current||!s.question?'disabled':''}>— Sin responder</button><label><input id="nonEvaluable" type="checkbox"> No evaluable</label></div>
+      <div class="row"><label><input type="checkbox" id="showStats" ${s.config.showStatistics?'checked':''}> Mostrar estadísticas</label><button id="end" ${s.endedAt?'disabled':''}>Finalizar sesión</button><button id="newSession">Nueva sesión</button></div>
+      ${s.config.showStatistics?`<div class="grid"><div><h4>Estadísticas del grupo</h4><div>${summary.global.participated}/${summary.global.students} alumnos han participado</div><div>Evaluables: ${summary.global.evaluable}; aciertos: ${summary.global.correct}; errores: ${summary.global.incorrect}; sin responder: ${summary.global.unanswered}</div><div>Acierto: ${summary.global.percent===null?'Sin datos':summary.global.percent+' %'}</div></div><div><h4>Calificación orientativa</h4><label>Mínimo de respuestas <input id="minGrade" type="number" min="1" max="100" value="${s.config.minForGrade}" style="width:65px"></label><div class="muted">Porcentaje calculado solo sobre respuestas correctas e incorrectas. Sin nota hasta alcanzar el mínimo.</div></div></div><div class="scroll"><table><thead><tr><th>Alumno</th><th>Part.</th><th>✓</th><th>✕</th><th>—</th><th>%</th><th>Nota</th></tr></thead><tbody>${summary.students.map(x=>`<tr><td>${html(x.name)}</td><td>${x.participations}</td><td>${x.correct}</td><td>${x.incorrect}</td><td>${x.unanswered}</td><td>${x.percent===null?'—':x.percent.toFixed(1)}</td><td>${x.grade===null?'—':x.grade.toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`:''}
+      <details><summary>Alumnado (${s.students.filter(x=>x.present).length} presentes de ${s.students.length})</summary><div class="row"><input id="newName" placeholder="Nombre y apellidos"><button id="add">Añadir</button><label class="tiny">Importar TXT, CSV o XLSX <input id="import" type="file" accept=".txt,.csv,.xlsx" style="max-width:190px"></label></div><div class="scroll">${s.students.map(x=>`<div class="student"><label><input type="checkbox" data-present="${html(x.id)}" ${x.present?'checked':''}> <span>${html(x.name)}</span></label><button class="tiny" data-edit="${html(x.id)}">Editar</button></div>`).join('')}</div><div class="muted">Desmarca a quien esté ausente. Nombres duplicados se omiten al importar.</div></details>
+      <details><summary>Historial y rectificaciones (${s.events.length})</summary><div class="scroll"><table><thead><tr><th>Alumno / tema</th><th>Resultado</th><th>No eval.</th><th>Anular</th></tr></thead><tbody>${s.events.map(e=>`<tr><td>${html(s.students.find(x=>x.id===e.studentId)?.name||'?')}<div class="muted">${html(e.topic)} · ${html(e.questionId)}</div></td><td><select data-outcome="${e.id}" ${s.endedAt?'disabled':''}>${[['correct','Acierto'],['incorrect','Error'],['unanswered','Sin responder']].map(([v,t])=>`<option value="${v}" ${v===e.outcome?'selected':''}>${t}</option>`).join('')}</select></td><td><input data-noneval="${e.id}" type="checkbox" ${e.nonEvaluable?'checked':''} ${s.endedAt?'disabled':''}></td><td><input data-void="${e.id}" type="checkbox" ${e.void?'checked':''} ${s.endedAt?'disabled':''}></td></tr>`).join('')}</tbody></table></div></details>
+      <div class="bar"></div><div class="row"><button id="csv">Exportar CSV</button><button id="xlsx">Exportar Excel</button><button id="save">Guardar sesión JSON</button><label class="tiny">Recuperar sesión <input id="load" type="file" accept=".json" style="max-width:165px"></label></div><div id="message" role="status" class="notice"></div><div class="muted">Todo se procesa en este navegador. No se guarda ni envía automáticamente.</div></div></div></section>
+      <div class="overlay" hidden aria-hidden="true"><div class="slot" role="dialog" aria-modal="true" aria-label="Sorteo de alumnado"><h3>🎰 ¿Quién responde?</h3><div class="window"><div class="reel"></div></div><div class="hint">Sorteando…</div><span class="winner visually-hidden"></span></div></div>`;
+      this.shadow.querySelectorAll('details').forEach((x,i)=>x.open=!!opened[i]);const $=sel=>this.shadow.querySelector(sel),action=(sel,fn)=>$(sel)?.addEventListener('click',()=>{try{fn()}catch(e){this.message(e.message)}}),msg=e=>this.message(e.message);
+      $('#autoDraw').addEventListener('change',e=>this.setConfig({autoDraw:e.target.checked}));$('#enabled').addEventListener('change',e=>this.enable(e.target.checked));$('#group').addEventListener('change',e=>this.setMetadata({group:e.target.value}));$('#activity').addEventListener('change',e=>this.setMetadata({activity:e.target.value}));$('#selection').addEventListener('change',e=>this.setConfig({selection:e.target.value}));$('#sound').addEventListener('change',e=>this.setConfig({sound:e.target.checked}));$('#showStats').addEventListener('change',e=>this.setConfig({showStatistics:e.target.checked}));$('#minGrade')?.addEventListener('change',e=>{try{this.setConfig({minForGrade:+e.target.value})}catch(err){msg(err)}});
+      action('#settingsOpen',()=>{this._settingsOpen=true;this.render()});action('#settingsClose',()=>{this._settingsOpen=false;this.render()});action('#quickDraw',()=>this.draw());action('#resetRound',()=>this.resetRound());action('#draw',()=>this.draw());for(let result of ['correct','incorrect','unanswered'])action('#'+result,()=>this.record(result,{nonEvaluable:$('#nonEvaluable').checked}));
+      action('#add',()=>this.addStudent($('#newName').value));$('#newName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();try{this.addStudent(e.target.value)}catch(err){msg(err)}}});
+      this.shadow.querySelectorAll('[data-present]').forEach(x=>x.addEventListener('change',e=>this.setPresent(x.dataset.present,e.target.checked)));
+      this.shadow.querySelectorAll('[data-edit]').forEach(x=>x.addEventListener('click',()=>{const s=this.state.students.find(a=>a.id===x.dataset.edit);const v=prompt('Editar nombre',s.name);if(v!==null)try{this.editStudent(s.id,v)}catch(e){msg(e)}}));
+      for(const [attr,key] of [['data-outcome','outcome'],['data-noneval','nonEvaluable'],['data-void','void']])this.shadow.querySelectorAll('['+attr+']').forEach(x=>x.addEventListener('change',e=>{try{this.updateEvent(x.getAttribute(attr),{[key]:key==='outcome'?e.target.value:e.target.checked})}catch(err){msg(err)}}));
+      $('#import').addEventListener('change',async e=>{try{if(this.state.events.length&&!confirm('Importar sustituirá el listado. Solo se permite antes de registrar resultados.'))return;await this.importNamesFile(e.target.files[0]);this.message('Alumnado importado')}catch(err){this.message(err.message)}});
+      action('#end',()=>{if(confirm('¿Finalizar sesión? Podrás exportarla, pero no editar más resultados.'))this.end()});action('#newSession',()=>{if(confirm('¿Crear una nueva sesión? Exporta antes la actual si deseas conservarla.'))this.newSession()});
+      action('#csv',()=>download('modo-aula-'+this.state.sessionId+'.csv',this.exportCSV(),'text/csv;charset=utf-8'));
+      action('#xlsx',()=>download('modo-aula-'+this.state.sessionId+'.xlsx',this.exportXLSX()));
+      action('#save',()=>download('modo-aula-sesion-'+this.state.sessionId+'.json',this.serialize(),'application/json'));
+      $('#load').addEventListener('change',async e=>{try{const text=await e.target.files[0].text();if(confirm('¿Sustituir la sesión actual por la guardada?'))this.restore(text)}catch(err){this.message(err.message)}});
+    }
+    message(s){const el=this.shadow?.querySelector('#message');if(el)el.textContent=s;}
+  }
+  return {version:VERSION,create:opts=>new Aula(opts),Aula,utils:{csvRows,namesFromRows,summarize,xlsxBlob,namesFromXlsx}};
+});
+
+</script>
+<script>
+/* Adaptador independiente: Laboratorio de enlaces ↔ Modo aula. */
+(() => {
+  'use strict';
+  const el=id=>document.getElementById(id);
+  let pending=null, done=false, transition=false, aula;
+  const key=q=>q.sessionId+':'+q.id;
+  const active=()=>aula.state.enabled&&!aula.state.endedAt;
+  const turn=()=>{const t=aula.currentTurn();return pending&&t?.questionId===key(pending)&&aula.state.students.some(s=>s.id===t.studentId&&s.present)?t:null;};
+  const status=(s)=>{el('aulaStatus').textContent=s;};
+  function sync(){
+    const busy=aula.isDrawing()||transition, needs=active()&&pending&&!done&&!turn();
+    el('answers').querySelectorAll('button').forEach(b=>b.disabled=done||busy||!!needs);
+    el('aulaSkip').hidden=!(active()&&pending&&!done);
+    el('aulaSkip').disabled=busy||!turn();
+    el('againBtn').disabled=busy;
+    el('aulaStatus').hidden=!active()||!pending||done;
+    if(active()&&pending&&!done)status(busy?'Sorteando alumno…':needs?'Sortea un alumno presente para responder.':'El alumno seleccionado ya puede responder.');
+  }
+  function record(outcome,response=''){
+    const t=turn();if(!active()||!t||done)return;
+    aula.registrarResultado({turnId:t.id,resultado:outcome,respuesta:response});
+  }
+  function closePending(){if(pending&&!done&&!aula.isDrawing()){record('unanswered');done=true;}}
+  async function assign(q,auto){
+    if(!q||!active()||done)return;
+    transition=true;sync();
+    try{await aula.nuevaPregunta({id:key(q),text:q.question,topic:q.topicName},{sortear:auto&&aula.state.students.some(s=>s.present)});}
+    catch(e){status(e.message);console.error(e);}
+    finally{transition=false;sync();}
+  }
+  aula=ModoAula.create({metadata:{app:'Laboratorio de enlaces',activity:'Ponte a prueba'},autoDraw:true,compact:true,hostEvaluation:true,
+    beforeEnd:()=>{closePending();window.LaboratorioEnlacesQuiz.finish();},
+    onChange:({type})=>{
+      if(!aula)return;
+      if(['enabled','restore','newSession'].includes(type)&&active()&&pending&&!done&&!aula.isDrawing())queueMicrotask(()=>assign(pending,aula.state.config.autoDraw));
+      sync();
+    }});
+  aula.mount('#aulaMount');
+  document.addEventListener('enlaces:quiz:start',()=>{pending=null;done=false;sync();});
+  document.addEventListener('enlaces:quiz:question',e=>{pending=e.detail;done=false;if(active())assign(pending,aula.state.config.autoDraw);else sync();});
+  document.addEventListener('enlaces:quiz:answer',e=>{if(pending&&key(e.detail)===key(pending)&&!done){try{record(e.detail.correct?'correct':'incorrect',e.detail.selectedAnswer);}catch(err){console.error(err);alert('No se pudo registrar: '+err.message);}done=true;sync();}});
+  document.addEventListener('enlaces:quiz:end',()=>{closePending();pending=null;done=true;sync();if(active())status('Partida terminada. Abre Gestionar aula para consultar o exportar resultados.');});
+  el('aulaSkip').addEventListener('click',()=>{if(!active()||!turn()||done||aula.isDrawing())return;record('unanswered');done=true;sync();window.LaboratorioEnlacesQuiz.skip();});
+  // Avoid consuming a round before a question or after it has already been answered.
+  const originalDraw=aula.draw.bind(aula);aula.draw=()=>{if(!pending||done||!active())throw Error('Inicia una pregunta sin responder antes de sortear');return originalDraw();};
+  window.aulaEnlaces=aula;
+})();
+
+</script>
+</body>
+</html>

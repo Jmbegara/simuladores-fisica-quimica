@@ -1,0 +1,13 @@
+/* Classic refined style: clear outlines and restrained depth. */
+body[data-style=classic] .basket{background:#f8faf4;border:1px solid #aebda4;border-radius:12px;padding:10px;box-shadow:0 2px 6px #243d2912}
+body[data-style=classic] .pile{height:55px;display:flex;align-items:center;justify-content:center;gap:6px}
+body[data-style=classic] .pile:before,body[data-style=classic] .pile:after{display:none}
+body[data-style=classic] .pile .ball{display:none;position:static;transform:none;width:30px;height:30px;border:1.5px solid #314238;box-shadow:inset 2px 2px 5px #fff6,0 2px 4px #0002}
+body[data-style=classic] .pile .ball:first-child{display:inline-grid}body[data-style=classic] .pile b{position:static;color:var(--ink);font-size:17px}
+body[data-style=classic] .instrument{display:none}body[data-style=classic] .instruments{display:none}
+body[data-style=classic] .stage{background:#f8faf5;border:1px solid #b1bfa6}body[data-style=classic] svg circle[data-remove]{stroke:#33443e;stroke-width:1.1px}
+body[data-style=classic] .panel{border:1px solid #b7c5ad;box-shadow:0 3px 10px #263d2810}
+body[data-style=classic] button{box-shadow:0 1px 3px #263d2815}
+body[data-style=classic] .ball.p{background:radial-gradient(circle at 30% 25%,#ffd1ad,#e29a62 60%,#b76a43)}
+body[data-style=classic] .ball.n{background:radial-gradient(circle at 30% 25%,#e9edf0,#a8b2bc 60%,#73808a)}
+body[data-style=classic] .ball.e{background:radial-gradient(circle at 30% 25%,#c9ddff,#79a5e5 60%,#5277b0)}

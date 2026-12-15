@@ -1,0 +1,7 @@
+/* Branding themes; scientific particle colours stay fixed. */
+body[data-theme=blue]{--ink:#203b56;--green:#315a83;--gold:#8bc9e7;background:#eef4fa}body[data-theme=blue] header{background:linear-gradient(112deg,#18334e,#416c99)}
+body[data-theme=purple]{--ink:#44345b;--green:#694c87;--gold:#d8b8ec;background:#f5eff9}body[data-theme=purple] header{background:linear-gradient(112deg,#3b285b,#785a98)}
+body[data-theme=red]{--ink:#593a36;--green:#8e5047;--gold:#edb879;background:#faf0ec}body[data-theme=red] header{background:linear-gradient(112deg,#653831,#a45c50)}
+body[data-theme=slate]{--ink:#263d43;--green:#3c656a;--gold:#a9d8bd;background:#edf3f3}body[data-theme=slate] header{background:linear-gradient(112deg,#26333e,#426e73)}
+body[data-theme]:not([data-theme=green]) .primary{background:var(--green)}body[data-theme]:not([data-theme=green]) .tabs button.active{background:var(--green);color:white}
+body[data-motion=reduce] *,body[data-motion=reduce] *::before,body[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
