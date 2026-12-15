@@ -1,4 +1,9 @@
-## 5.5 · Pendiente de publicación
+## 5.6 · Pendiente de publicación
+
+- Jugar se conecta al módulo compartido Modo aula 1.2.0. Una pregunta omitida no suma puntos. Las fichas y la lógica científica se mantienen.
+- Se genera el portátil con el adaptador y la licencia del módulo.
+
+## 5.5
 
 - Migración del HTML 5.3 a la base modular 5.4 de JMB. Se conservan la ruta, los datos científicos y los avisos de licencia.
 - Numeración de grupos y períodos. La selección respeta las series separadas y la excepción del hidrógeno en la familia de los alcalinos.
