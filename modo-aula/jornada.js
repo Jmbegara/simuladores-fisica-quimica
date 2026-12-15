@@ -5,6 +5,13 @@
   const panel = document.querySelector('#classroom');
   const dialog = document.querySelector('#laboratory');
   const frame = dialog.querySelector('iframe');
+  if (location.protocol === "file:") {
+    button.hidden = true;
+    const tip = document.createElement("p");
+    tip.textContent = "Modo local · Cada laboratorio tiene su propia sesión. Para compartir la jornada, abre el portal por HTTP o HTTPS.";
+    button.after(tip);
+    return;
+  }
   let session, current;
 
   function transfer(from, to) {

@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     assert p.locator('[data-present]').last.is_disabled()
     p.check('[data-override]')
     p.click('#settingsClose')
-    p.click('a[href="./laboratorio-atomico/"]')
+    p.click('a[href="./laboratorio-atomico/index.html"]')
     f = p.frame_locator('iframe')
     f.locator('[data-tab=game]').first.click()
     f.locator('[data-mode=iso]').click()
@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     frame.click('#aulaSkip')
     p.click('#laboratory button')
     p.select_option('#course',label='G2')
-    p.click('a[href="./laboratorio-enlaces/"]')
+    p.click('a[href="./laboratorio-enlaces/index.html"]')
     f.locator('[data-tab=practicar]').click()
     frame = p.frames[1]
     frame.evaluate('window.a=aulaEnlaces')
