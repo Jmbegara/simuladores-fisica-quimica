@@ -88,9 +88,56 @@ svg{display:block;width:100%;height:auto;max-height:450px}
 
 .bondnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.bondnav button{font-size:clamp(17px,2.2vw,25px);padding:14px 8px;border:1px solid #aebda0;box-shadow:0 2px 6px #263d2818;border-radius:12px}.bondnav small{display:block;font-size:12px;font-weight:500;margin-top:3px}.bondnav button.active,#covNav button.active{background:#365633;color:white;border-color:#365633;box-shadow:inset 0 -4px #e6bf3b}.compactIntro{padding:10px 18px;margin-bottom:12px}.compactIntro h2{margin:2px 0;font-size:24px}.stage{min-height:0}.bondnav button:focus-visible{outline:3px solid #c99b16}.familyBox p{line-height:1.45}#localProps p{margin:7px 0}@media(max-width:600px){.bondnav{gap:5px}.bondnav button{font-size:16px;padding:10px 3px}.bondnav small{font-size:10px}}
 .quizDiagram{max-height:230px;max-width:620px;margin:12px auto;background:#fff;border:1px solid #d5dfca;border-radius:12px}.quizVisual{max-width:650px;margin:auto}.quizVisual svg{max-height:140px}#feedback p{line-height:1.55}.groupbar button{flex:1;min-width:100px}.journeyTabs{margin:10px 0 12px}.journeyTabs button{background:#fff}.journeyTabs button.active{background:#365633;color:#fff;border-color:#365633}.journeyGraphic{background:#fff;padding:10px;overflow:auto}.journeyGraphic svg{display:block;max-width:100%;height:auto;margin:auto}.journeyNote{font-size:14px;color:#526348;line-height:1.55}.journeyNote b{color:#365633}</style>
+<style>header.labHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  padding: 10px 4%;
+  box-shadow: 0 4px 16px #243d2926;
+}
+.labHeader .brand { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.labHeader .brand img { width: 52px; height: 52px; object-fit: contain; flex: none }
+.labHeader .brand h1 { margin: 0; font-size: clamp(20px,2.4vw,28px); line-height: 1.2; letter-spacing: -.5px }
+.labHeader .brand .eyebrow { font-size: 11px; color: #ffdf78; letter-spacing: .12em; text-transform: uppercase }
+.labHeader .brand .version { display: inline-block; margin-left: 8px; padding: 3px 7px; font-size: 12px; letter-spacing: normal }
+.labHeader .brand div { overflow-wrap: anywhere }
+.labControls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap }
+.labControls > :is(a,button) {
+  padding: 8px 12px;
+  font: 650 14px/1.3 system-ui,sans-serif;
+  text-decoration: none;
+  border: 1px solid #fff9;
+  border-radius: 9px;
+  background: white;
+  color: #213d29;
+  cursor: pointer;
+}
+.labControls > :first-child { background: #ffda65; border-color: #ffda65 }
+.labControls > :is(a,button):hover { background: #fff3c2 }
+.labControls > :focus-visible { outline: 3px solid white; outline-offset: 2px }
+@media (max-width: 850px) {
+  header.labHeader { padding: 7px 10px; gap: 6px }
+  .labHeader .brand { gap: 8px }
+  .labHeader .brand img { width: 36px; height: 36px }
+  .labHeader .brand h1 { font-size: 18px }
+  .labHeader .brand .eyebrow { font-size: 9px }
+  .labHeader .brand small { display: none }
+  .labControls { gap: 5px }
+  .labControls > :is(a,button) { padding: 6px 8px; font-size: 12px; min-height: 32px }
+}
+@media (max-width: 430px) {
+  .labControls { width: 100%; flex-wrap: nowrap }
+  .labControls > :is(a,button) { text-align: center; padding-inline: 4px; flex: 1 1 0; align-self: stretch }
+}
+</style>
 </head>
 <body>
-<header>
+<header class="labHeader" data-fullscreen="full">
   <div class="brand">
     <img id="brandLogo" alt="Logotipo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMzY1NjMzIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWZkMDViIiBzdHJva2Utd2lkdGg9IjIiPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjUwIiByeD0iMzkiIHJ5PSIxNyIvPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjUwIiByeD0iMzkiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgNTAgNTApIi8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNTAiIHJ4PSIzOSIgcnk9IjE3IiB0cmFuc2Zvcm09InJvdGF0ZSgxMjAgNTAgNTApIi8+PC9nPjxnIGZpbGw9IiNmNGY0ZGIiPjxjaXJjbGUgY3g9Ijg5IiBjeT0iNTAiIHI9IjUiLz48Y2lyY2xlIGN4PSIzMC41IiBjeT0iMTYuMiIgcj0iNSIvPjxjaXJjbGUgY3g9IjMwLjUiIGN5PSI4My44IiByPSI1Ii8+PC9nPjxjaXJjbGUgY3g9IjQ1IiBjeT0iNDUiIHI9IjgiIGZpbGw9IiNlMWJkMzUiLz48Y2lyY2xlIGN4PSI1NiIgY3k9IjU0IiByPSI4IiBmaWxsPSIjZjNmNWRjIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSI1NyIgcj0iNyIgZmlsbD0iIzkzYjQ2NSIvPjwvc3ZnPg==">
     <div>
@@ -99,7 +146,61 @@ svg{display:block;width:100%;height:auto;max-height:450px}
       <small>Simulador interactivo de enlace iónico, covalente y metálico</small>
     </div>
   </div>
-<button id="full">Pantalla completa</button></header>
+</header>
+<script>
+// Cada laboratorio aporta su identidad y sus acciones específicas.
+(() => {
+  const header = document.querySelector('header.labHeader');
+  const controls = document.createElement('nav');
+  controls.className = 'labControls';
+  controls.setAttribute('aria-label', 'Navegación del laboratorio');
+
+  const home = document.createElement('a');
+  home.href = '../index.html';
+  home.textContent = '← Volver al índice';
+  const full = document.createElement('button');
+  full.type = 'button';
+  full.id = header.dataset.fullscreen;
+  function updateLabel() {
+    full.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
+  }
+  updateLabel();
+  document.addEventListener('fullscreenchange', updateLabel);
+  full.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      alert('Este navegador no permite cambiar a pantalla completa.');
+    }
+  };
+  controls.append(home, ...header.querySelectorAll(':scope > button'), full);
+  header.append(controls);
+
+  // La jornada pertenece al portal. Cerrar el marco conserva el grupo y la ronda.
+  let returnToPortal;
+  if (parent !== window && location.protocol !== 'file:') {
+    try {
+      if (parent.location.origin === location.origin)
+        returnToPortal = parent.jmbJourney?.navigation(window);
+    } catch { /* En un marco ajeno se mantiene el enlace normal. */ }
+  }
+  if (returnToPortal) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = home.textContent;
+    back.onclick = returnToPortal;
+    home.replaceWith(back);
+  } else {
+    home.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!window.dispatchEvent(new Event('jmb:volver', {cancelable:true}))) event.preventDefault();
+    });
+  }
+})();
+
+</script>
+
 <main>
   <div class="tabs" role="tablist" aria-label="Secciones del simulador">
     <button data-tab="explorar" class="active" aria-selected="true">Tipos de enlace</button>
@@ -534,7 +635,7 @@ function updatePeriodicHighlight(d){
  document.querySelectorAll('#ptable .cell').forEach(c=>c.classList.toggle('selected',ids.has(Number(c.dataset.z))));
 }
 
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+
 const groups={1:['Alcalinos (excepto H)','1 electrón externo; tienden a perderlo → catión +1',[[3,[2,1]],[11,[2,8,1]],[19,[2,8,8,1]]],1],2:['Alcalinotérreos','2 electrones externos; tienden a perderlos → catión +2',[[4,[2,2]],[12,[2,8,2]],[20,[2,8,8,2]]],2],13:['Familia del boro (térreos)','3 electrones externos. El aluminio forma Al³⁺ con frecuencia; el boro suele formar enlaces covalentes.',[[5,[2,3]],[13,[2,8,3]],[31,[2,8,18,3]]],0],14:['Familia del carbono (carbonoideos)','4 electrones externos. El carbono y el silicio suelen compartir electrones; no se presupone que formen iones de carga ±4.',[[6,[2,4]],[14,[2,8,4]],[32,[2,8,18,4]]],0],15:['Familia del nitrógeno (nitrogenoideos)','5 electrones externos. N y P suelen compartir electrones; el nitrógeno puede formar N³⁻ en algunos nitruros.',[[7,[2,5]],[15,[2,8,5]],[33,[2,8,18,5]]],0],16:['Calcógenos (anfígenos)','6 electrones externos. O y S pueden ganar dos electrones en compuestos iónicos o compartirlos en enlaces covalentes.',[[8,[2,6]],[16,[2,8,6]],[34,[2,8,18,6]]],-2],17:['Halógenos','7 electrones externos; tienden a ganar 1 → anión −1',[[9,[2,7]],[17,[2,8,7]],[35,[2,8,18,7]]],-1],18:['Gases nobles','Capa externa completa: 8 electrones, salvo He (2). Habitualmente átomos aislados; no suelen ganar, perder ni compartir electrones.',[[2,[2]],[10,[2,8]],[18,[2,8,8]]],0]};let g=1,ion=false;
 function atomSVG(sym,levels,q){let s=circle(100,100,16,'#456638','#365633')+tag(100,105,sym,15);levels.forEach((n,i)=>{let r=27+i*19;s+=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${i===levels.length-1?'#b68c23':'#a8b7a0'}" stroke-width="${i===levels.length-1?2:1}"/>`;for(let k=0;k<n;k++){let a=k*2*Math.PI/n;s+=dot(100+r*Math.cos(a),100+r*Math.sin(a),3,i===levels.length-1?'#b9860c':'#287ed2')}});return `<svg viewBox="0 0 200 200" aria-label="Capas de ${sym}">${s}</svg>`}
 function groupDraw(){let [title,txt,atoms,q]=groups[g];$('groupbar').innerHTML=Object.keys(groups).map(x=>`<button data-g="${x}" class="${+x===g?'active':''}">Grupo ${x}${[1,2,17,18].includes(+x)?" ★":""}</button>`).join('');document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=+b.dataset.g;ion=false;groupDraw()});$('groupTitle').textContent='Grupo '+g+' · '+title;$('groupText').textContent=txt;$('groupAtoms').innerHTML=atoms.map(([z,lev])=>{let l=[...lev];if(ion&&q>0)l.pop();if(ion&&q<0)l[l.length-1]-=q;let sym=names[z][0]+(ion&&q? q===1?'⁺':q===2?'²⁺':q===-2?'²⁻':'⁻':'');return `<div class="card"><b>${names[z][1]} · Z = ${z}</b>${atomSVG(sym,l,q)}<b>${l.join(' – ')}</b><p>${ion&&q?'Ion · '+(z-q)+' electrones':'Átomo neutro · '+z+' electrones'}</p></div>`}).join('');$('groupIon').textContent=ion?'Volver a átomos neutros':'Mostrar tendencia al formar iones';$('groupIon').hidden=!q;}$('groupIon').onclick=()=>{ion=!ion;groupDraw()};groupDraw();
@@ -950,6 +1051,11 @@ SOFTWARE.
           window.parent.jmbJourney?.attach(window, aula, close);
       } catch { /* An unrelated embedding page has no access to the session. */ }
     }
+    window.addEventListener('jmb:volver', event => {
+      if (aula.isDrawing() || ((aula.state.students.length || aula.groups.size) &&
+          !confirm('Al volver se cerrará la sesión local. ¿Has guardado los datos que quieres conservar?')))
+        event.preventDefault();
+    });
     aula.mount(mount);
     sync();
     return {aula, question, answer, close, canAnswer: () => !!pending && (!active() || !!turn())};

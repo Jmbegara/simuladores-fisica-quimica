@@ -26,6 +26,11 @@
   }
 
   window.jmbJourney = {
+    navigation(source) {
+      if (!session || source !== frame.contentWindow || !dialog.open) return;
+      dialog.querySelector('button').hidden = true;
+      return back;
+    },
     attach(source, aula, close) {
       if (!session || source !== frame.contentWindow || !dialog.open) return;
       transfer(session, aula);
@@ -54,6 +59,7 @@
   document.querySelectorAll('.cards a').forEach(link => link.addEventListener('click', event => {
     if (!session || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
+    dialog.querySelector('button').hidden = false;
     dialog.showModal();
     frame.src = link.href;
   }));

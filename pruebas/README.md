@@ -13,6 +13,8 @@ Ambos simuladores comparten [Modo aula](modo-aula/README.md). Está desactivado 
 
 ## Uso local
 
+La cabecera de ambos laboratorios comparte diseño y controles en `comunes/cabecera.css` y `comunes/cabecera.js`. «Volver al índice» conserva la jornada iniciada en el portal. Si abres una sesión independiente, guarda sus datos antes de salir. En un portátil separado del ZIP, el enlace al índice requiere que el portal siga en la carpeta superior.
+
 Desde la raíz del repositorio ejecuta `python3 -m http.server 8000 --bind 127.0.0.1` y abre `http://127.0.0.1:8000/`. No se necesita compilación. Para distribuir cada laboratorio en un archivo, ejecuta `python3 tools/build_portables.py` y utiliza el [portátil de Atómico](laboratorio-atomico/Laboratorio_atomico_5_6_portatil.html) o el [portátil de Enlaces](laboratorio-enlaces/Laboratorio_enlaces_2_7_portatil.html). Para el sitio web conserva la estructura de carpetas, incluida modo-aula/. También puedes descomprimir el ZIP completo y abrir index.html desde el disco. Las tarjetas y los dos enlaces históricos abren archivos explícitos. En modo local cada laboratorio tiene su propia sesión. La jornada compartida requiere HTTP o HTTPS.
 
 ## Publicación y mantenimiento

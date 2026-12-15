@@ -2,6 +2,8 @@
 
 ## Atómico 5.6 y Enlaces 2.7 · Pendiente de publicación
 
+- Ambos laboratorios incorporan la cabecera común con vuelta al índice y control de pantalla completa.
+
 - Se incorpora una jornada opcional en memoria con grupos independientes, Excel maestro, alias, exclusiones temporales, parada manual, tres velocidades y asignación directa.
 - Se externaliza Modo aula 1.2.0 con licencia MIT. Los dos adaptadores usan la misma coordinación de turnos, independiente del banco de preguntas.
 - Se añade Modo aula a Jugar y se conserva la integración de Ponte a prueba. Se bloquean respuestas durante la ruleta y se invalidan los turnos de ausentes.
