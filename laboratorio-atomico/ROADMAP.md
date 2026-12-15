@@ -1,3 +1,9 @@
+# Laboratorio atómico 5.7
+
+- [x] Separar las ayudas de juegos y fichas y conservar la preferencia local.
+- [x] Reutilizar la tabla sin selección y justificar el cálculo de partículas.
+- [x] Comprobar la conservación de respuestas y del turno de aula.
+
 # Laboratorio atómico 5.5 — alcance aprobado
 Base: proyecto modular 5.4 suministrado. Primero compara con la versión publicada y conserva cualquier cambio posterior legítimo. No des por hecho que la 5.4 ya está en GitHub.
 

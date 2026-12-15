@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     p.set_default_timeout(4500)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
-    for lab, version in [('atomico','5_6'), ('enlaces','2_7')]:
+    for lab, version in [('atomico','5_7'), ('enlaces','2_7')]:
         for entry in ['index.html', f'Laboratorio_{lab}_{version}_portatil.html']:
             p.goto(base + 'laboratorio-' + lab + '/' + entry)
             for width in [320,390,768,1024,1440]:
