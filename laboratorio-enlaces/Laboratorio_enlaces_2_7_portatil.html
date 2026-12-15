@@ -684,6 +684,17 @@ SOFTWARE.
   const csvEscape = x => {let v=String(x ?? ''); if (/^[\t\r\n ]*[=+@-]/.test(v) && typeof x !== 'number')v="'"+v; return '"'+v.replace(/"/g,'""')+'"';};
   const csv = rows => '\ufeff'+rows.map(r => r.map(csvEscape).join(';')).join('\r\n');
   const safeName = s => norm(s).slice(0,120);
+  async function rosterText(file) {
+    // Excel puede exportar CSV en UTF-8 o en la codificación local de Windows.
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (bytes[0] === 255 && bytes[1] === 254) return new TextDecoder('utf-16le').decode(bytes);
+    if (bytes[0] === 254 && bytes[1] === 255) return new TextDecoder('utf-16be').decode(bytes);
+    try {
+      return new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+    } catch {
+      return new TextDecoder('windows-1252').decode(bytes);
+    }
+  }
   function csvRows(s) {
     s = String(s).replace(/^\ufeff/,'');
     const first = s.split(/\r?\n/,1)[0];
@@ -723,7 +734,7 @@ SOFTWARE.
     sheets.forEach((s,i)=>{const rows=s.rows.map((r,j)=>`<row r="${j+1}">`+r.map((v,k)=>{if(v===null||v===undefined)return '';const pos=excelCol(k)+(j+1);return typeof v==='number'&&Number.isFinite(v)?`<c r="${pos}"><v>${v}</v></c>`:`<c r="${pos}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(v)}</t></is></c>`;}).join('')+'</row>').join('');files[`xl/worksheets/sheet${i+1}.xml`]=`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows}</sheetData></worksheet>`;});return zipStore(files);
   }
   async function rowsFromXlsx(buffer){const z=await unzip(buffer);const parse=s=>new DOMParser().parseFromString(td.decode(s),'application/xml');const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';const tag=(node,name)=>Array.from(node?.getElementsByTagNameNS(ns,name)||[]);const shared=z['xl/sharedStrings.xml']?tag(parse(z['xl/sharedStrings.xml']),'si').map(si=>tag(si,'t').map(t=>t.textContent).join('')):[];
-    const sheet=Object.keys(z).filter(x=>/^xl\/worksheets\/sheet\d+\.xml$/.test(x)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]))[0];if(!sheet)throw Error('No se encontró una hoja de cálculo');const doc=parse(z[sheet]);const rows=tag(doc,'row').map(row=>{let cells=[];tag(row,'c').forEach(cell=>{const ref=cell.getAttribute('r')||'A1',col=ref.match(/^[A-Z]+/)[0];let k=0;for(let ch of col)k=k*26+ch.charCodeAt(0)-64;k--;let value=cell.getAttribute('t')==='inlineStr'?tag(cell,'t').map(t=>t.textContent).join(''):tag(cell,'v')[0]?.textContent??'';if(cell.getAttribute('t')==='s')value=shared[Number(value)]??'';cells[k]=value;});return cells;});return rows;
+    const sheet=Object.keys(z).filter(x=>/^xl\/worksheets\/sheet\d+\.xml$/.test(x)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]))[0];if(!sheet)throw Error('No se encontró una hoja de cálculo');const doc=parse(z[sheet]);const rows=tag(doc,'row').map(row=>{let cells=[];cells.sheetRow=Number(row.getAttribute('r'));tag(row,'c').forEach(cell=>{const ref=cell.getAttribute('r')||'A1',col=ref.match(/^[A-Z]+/)[0];let k=0;for(let ch of col)k=k*26+ch.charCodeAt(0)-64;k--;let value=cell.getAttribute('t')==='inlineStr'?tag(cell,'t').map(t=>t.textContent).join(''):tag(cell,'v')[0]?.textContent??'';if(cell.getAttribute('t')==='s')value=shared[Number(value)]??'';cells[k]=value;});return cells;});return rows;
   }
   async function namesFromXlsx(buffer){return namesFromRows(await rowsFromXlsx(buffer))}
   function summarize(state){const active=state.events.filter(e=>!e.void&&!e.nonEvaluable);const students=state.students.map(s=>{const participations=state.events.filter(e=>e.studentId===s.id&&!e.void);const valid=active.filter(e=>e.studentId===s.id);const answered=valid.filter(e=>e.outcome==='correct'||e.outcome==='incorrect');const correct=answered.filter(e=>e.outcome==='correct').length;const incorrect=answered.length-correct;const unanswered=valid.filter(e=>e.outcome==='unanswered').length;const percent=answered.length?100*correct/answered.length:null;const grade=answered.length>=state.config.minForGrade?+(10*correct/answered.length).toFixed(2):null;return {id:s.id,name:s.name,first:s.first,last:s.last,present:s.present,participations:participations.length,evaluable:valid.length,correct,incorrect,unanswered,answered:answered.length,percent,grade};});
@@ -731,7 +742,8 @@ SOFTWARE.
     const allAnswered=active.filter(e=>e.outcome!=='unanswered');return {students,topics,global:{students:students.length,participated:students.filter(x=>x.participations>0).length,participations:state.events.filter(e=>!e.void).length,evaluable:active.length,correct:allAnswered.filter(e=>e.outcome==='correct').length,incorrect:allAnswered.filter(e=>e.outcome==='incorrect').length,unanswered:active.filter(e=>e.outcome==='unanswered').length,percent:allAnswered.length?+(100*allAnswered.filter(e=>e.outcome==='correct').length/allAnswered.length).toFixed(1):null}};
   }
   const eligible = s => s.present && (!s.excluded || s.override);
-  const lower = v => norm(v ?? '').toLocaleLowerCase('es');
+  const cleanCell = v => norm(String(v ?? '').replace(/[\u200B\u200E\u200F\u2060\uFEFF]/g,'').normalize('NFC'));
+  const lower = v => cleanCell(v).toLocaleLowerCase('es');
   function rosterGroups(rows) {
     const header = (rows[0] || []).map(lower);
     if (!header.includes('curso') && !header.includes('participa')) return null;
@@ -741,17 +753,22 @@ SOFTWARE.
     const groups = new Map();
     for (const [i,row] of rows.entries()) {
       if (!i || !row.some(lower)) continue;
-      const get = col => norm(row[header.indexOf(col)] ?? '');
+      const line = row.sheetRow || i+1;
+      const cell = col => excelCol(header.indexOf(col)) + line;
+      const get = col => cleanCell(row[header.indexOf(col)]);
       const group = get('curso'), first = get('nombre'), last = get('apellidos');
       const name = get('alias') || first;
-      const flag = lower(get('participa'));
-      if (!group || !first || !['sí','si','no','1','0','true','false'].includes(flag))
-        throw Error(`Fila ${i+1}: revisa Nombre, Curso y Participa (Sí/No).`);
+      if (!first) throw Error(`${cell('nombre')}: falta el Nombre.`);
+      if (!group) throw Error(`${cell('curso')}: falta el Curso.`);
+      const flag = lower(get('participa')).replace(/_x000[9ad]_/gi,'').trim();
+      if (!flag) throw Error(`${cell('participa')}: falta Participa. Elige Sí o No.`);
+      if (!['sí','si','no','1','0','true','false'].includes(flag))
+        throw Error(`${cell('participa')}: valor de Participa no reconocido. Elige Sí o No en el desplegable y guarda el archivo.`);
       const excluded = ['no','0','false'].includes(flag);
       if (!groups.has(group)) groups.set(group,[]);
       const students = groups.get(group);
       if (name.length>120 || students.some(s=>lower(s.name)===lower(name)))
-        throw Error(`Fila ${i+1}: usa un alias único de hasta 120 caracteres en ${group}.`);
+        throw Error(`Fila ${line}: usa un alias único de hasta 120 caracteres en ${group}.`);
       students.push({name,first,last,excluded,present:!excluded});
     }
     if (!groups.size) throw Error('No se encontraron cursos con alumnado');
@@ -772,8 +789,9 @@ SOFTWARE.
     resetRound(){this.state.roundRemaining=this.state.students.filter(eligible).map(s=>s.id);this.emit('round');return this;}
     setQuestion(q,{draw=this.options.autoDraw}={}){if(this._busy)throw Error('Espera a que termine el sorteo');this._turn=null;if(this.state.endedAt)throw Error('Sesión finalizada');this.state.question=q?{id:String(q.id||uid()),text:String(q.text||''),topic:String(q.topic||'General')}:null;this.state.currentStudentId=null;this.emit('question');if(draw&&this.state.enabled&&this.state.question)return this.draw();return null;}
     // Only the active class is serialized. The rest of the day stays in memory.
-    loadRoster(rows) {
+    loadRoster(rows, master = false) {
       const groups = rosterGroups(rows);
+      if (master && !groups) throw Error('Se requieren Curso y Participa');
       if (!groups) return this.setStudents(namesFromRows(rows));
       if (this._busy) throw Error('Espera al final del sorteo');
       if (this.groups.size || this.state.students.length || this.state.events.length) {
@@ -912,7 +930,7 @@ SOFTWARE.
       topics:[['Fecha inicio','Grupo','Aplicación','Actividad','Temática','Participaciones evaluables','Aciertos','Errores','Sin responder','Porcentaje'],...s.topics.map(x=>[...common,x.topic,x.participations,x.correct,x.incorrect,x.unanswered,x.percent??''])],
       global:[['Fecha inicio','Fecha fin','Grupo','Aplicación','Actividad','Alumnos','Alumnos participantes','Participaciones','Evaluables','Aciertos','Errores','Sin responder','Porcentaje'],[this.state.createdAt,this.state.endedAt||'',meta.group,meta.app,meta.activity,s.global.students,s.global.participated,s.global.participations,s.global.evaluable,s.global.correct,s.global.incorrect,s.global.unanswered,s.global.percent??'']]};}
     exportXLSX(){const t=this.tables();return xlsxBlob([{name:'Resumen individual',rows:t.individual},{name:'Detalle',rows:t.detail},{name:'Por temática',rows:t.topics},{name:'Global',rows:t.global}]);}
-    async importNamesFile(file){const name=(file?.name||'').toLowerCase();if(name.endsWith('.xlsx')){if(typeof DOMParser==='undefined')throw Error('XLSX requiere navegador');this.loadRoster(await rowsFromXlsx(await file.arrayBuffer()));}else{const txt=await file.text();if(name.endsWith('.csv'))this.loadRoster(csvRows(txt));else this.setStudents(txt.split(/\r?\n/).map(x=>safeName(x)).filter(Boolean));}return this.state.students.length;}
+    async importNamesFile(file){const name=(file?.name||'').toLowerCase();if(name.endsWith('.xlsx')){if(typeof DOMParser==='undefined')throw Error('XLSX requiere navegador');this.loadRoster(await rowsFromXlsx(await file.arrayBuffer()));}else{const txt=await rosterText(file);if(name.endsWith('.csv'))this.loadRoster(csvRows(txt));else this.setStudents(txt.split(/\r?\n/).map(x=>safeName(x)).filter(Boolean));}return this.state.students.length;}
     mount(target){if(typeof document==='undefined')throw Error('La interfaz requiere navegador');const el=typeof target==='string'?document.querySelector(target):target;if(!el)throw Error('Contenedor no encontrado');this.host=el;this.shadow=el.shadowRoot||el.attachShadow({mode:'open'});this.render();return this;}
     unmount(){if(this.shadow)this.shadow.innerHTML='';this.host=null;this.shadow=null;}
 
@@ -948,10 +966,9 @@ SOFTWARE.
       <div class="overlay" hidden aria-hidden="true"><div class="slot" role="dialog" aria-modal="true" aria-label="Sorteo de alumnado"><h3>🎰 ¿Quién responde?</h3><div class="window"><div class="reel"></div></div><button id="stopDraw" hidden>Parar ruleta</button><div class="hint">Sorteando…</div><span class="winner visually-hidden"></span></div></div>`;
       this.shadow.querySelectorAll('details').forEach((x,i)=>x.open=!!opened[i]);const $=sel=>this.shadow.querySelector(sel),action=(sel,fn)=>$(sel)?.addEventListener('click',()=>{try{fn()}catch(e){this.message(e.message)}}),msg=e=>this.message(e.message);
       $('#master').onchange = async e => {
-        try { const file=e.target.files[0]; if(!file)return;
-          const rows=file.name.toLowerCase().endsWith('.xlsx')?await rowsFromXlsx(await file.arrayBuffer()):csvRows(await file.text());
-          if (!rosterGroups(rows)) throw Error('Se requieren Curso y Participa');
-          this.loadRoster(rows);
+        try { const file=e.target.files[0]; if(!file)return; e.target.value="";
+          const rows=file.name.toLowerCase().endsWith('.xlsx')?await rowsFromXlsx(await file.arrayBuffer()):csvRows(await rosterText(file));
+          this.loadRoster(rows, true);
         } catch(err){msg(err)}
       };
       $('#course')?.addEventListener('change',e=>{

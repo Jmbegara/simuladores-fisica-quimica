@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 book = load_workbook(Path(__file__).resolve().parents[1] / 'Plantilla_alumnado.xlsx')
 for i, group in enumerate(['G1', 'G1', 'G1', 'G2'], 1):
-    book.active.append([f'N{i}', f'X{i}', f'T{i}', group, 'No' if i == 3 else 'Sí'])
+    book.active.append([f'N{i}', f'X{i}', f'T{i}', group, 'No' if i == 3 else 'Si\u0301'])
 data = BytesIO()
 book.save(data)
 

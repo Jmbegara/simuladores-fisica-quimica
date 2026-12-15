@@ -49,3 +49,17 @@ assert.equal(day.state.students[1].present,false);
 day.leaveDay();
 assert.equal(day.state.students.length+day.groups.size,0);
 console.log('OK: cursos, exclusiones, alias, elección directa y cierre');
+
+for (const flag of ['Sí','Si\u0301','SÍ\u200b','\ufeffSí\u00a0','Sí_x000D_','NO','No\u2060']) {
+  const group = M.create();
+  group.loadRoster([columns,['T1','X1','T1','3º ESO-A',flag]]);
+  assert.equal(group.state.students[0].present, !flag.startsWith('N'));
+}
+for (const [pos,cell] of [[0,'A'],[3,'D'],[4,'E']]) {
+  const incomplete = [...row];
+  incomplete[pos]='';
+  incomplete.sheetRow=7;
+  assert.throws(()=>M.create().loadRoster([columns,incomplete]),new RegExp(cell+'7:'));
+}
+assert.throws(()=>M.create().loadRoster([columns,[...row.slice(0,4),'?']]),/E2:.*Participa/);
+console.log('OK: equivalencia de tildes, espacios invisibles y diagnóstico por celda');

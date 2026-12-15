@@ -1,6 +1,7 @@
 # Historial de cambios
 
 ## Atómico 5.6 y Enlaces 2.7 · Pendiente de publicación
+- El importador admite tildes compuestas o separadas y CSV de Windows. Los errores de validación del listado señalan la celda.
 
 - Ambos laboratorios incorporan la cabecera común con vuelta al índice y control de pantalla completa.
 
