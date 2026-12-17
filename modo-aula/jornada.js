@@ -48,7 +48,7 @@
       return;
     }
     session = ModoAula.create({
-      metadata:{app:'Jornada JMB'}, compact:true, autoDraw:true,
+      metadata:{app:'Jornada JMB'}, compact:true, autoDraw:false,
       hostEvaluation:true, canDraw:()=>false
     });
     panel.hidden = false;

@@ -1,6 +1,10 @@
 # Historial de cambios
 
-## Modo aula 1.3.0 · En revisión
+## Modo aula 1.3.1 · En revisión
+
+- Las nuevas sesiones presentan cada pregunta antes del sorteo, tanto en el portal como en los laboratorios independientes y portátiles. El inicio automático sigue disponible en Gestionar aula.
+
+## Modo aula 1.3.0
 
 - Ruleta ampliada y nombres adaptados al espacio de proyección. La animación conserva las velocidades y el frenado.
 - Atómico 5.7 y Enlaces 2.7 muestran el resultado y la explicación en una ventana ampliada solo durante las partidas de aula. Se puede cerrar o pasar al siguiente reto sin repetir la evaluación.

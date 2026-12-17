@@ -1,4 +1,4 @@
-# Modo aula 1.3.0
+# Modo aula 1.3.1
 
 La fuente compartida es [modo-aula.js](modo-aula.js), basada en la versión 1.1.1 incluida en las fuentes de Enlaces 2.6. Se conserva la [licencia MIT del componente](LICENSE). Las licencias de los simuladores permanecen intactas.
 
@@ -19,7 +19,7 @@ Los adaptadores pasan a `connectQuiz` dos elementos opcionales, `feedback` (corr
 
 ## Controles de la ruleta
 
-**Sorteo automático** controla el inicio al presentar una pregunta. Si lo desmarcas, pulsa **Sortear** para empezar. **Parada** permite elegir entre parar automáticamente o esperar a **Parar ruleta**. La selección aleatoria se fija al empezar. La parada inicia la frenada y no altera el resultado. Puedes seleccionar velocidad lenta, normal o rápida.
+Por defecto, cada pregunta aparece sin iniciar la ruleta. Pulsa **Sortear** cuando la clase haya leído el enunciado. Las respuestas se habilitan al finalizar el sorteo. Si prefieres que la ruleta arranque al presentar cada pregunta, activa **Sorteo automático** en **Gestionar aula**. Al recuperar una sesión se conserva su configuración. **Parada** permite elegir entre parar automáticamente o esperar a **Parar ruleta**. La selección aleatoria se fija al empezar. La parada inicia la frenada y no altera el resultado. Puedes seleccionar velocidad lenta, normal o rápida.
 
 Para escoger una persona concreta, abre **Gestionar aula → Elección directa → Asignar sin sorteo**. Debe estar presente y habilitada. La elección queda marcada en el historial y en el detalle exportado. Si la persona estaba pendiente en la ronda, se descuenta su turno. Para evitar consumir antes otro turno aleatorio, desactiva el inicio automático.
 

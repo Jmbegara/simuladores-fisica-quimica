@@ -1,6 +1,6 @@
 'use strict';const assert=require('node:assert/strict');const M=require('../modo-aula.js');
 const a=M.create({metadata:{app:'Test'}});
-assert.equal(M.version,'1.3.0');a.setStudents(['A01','A02','A01','A03']);assert.equal(a.state.students.length,3,'Duplicados omitidos');
+assert.equal(M.version,'1.3.1');a.setStudents(['A01','A02','A01','A03']);assert.equal(a.state.students.length,3,'Duplicados omitidos');
 a.enable();a.setQuestion({id:'p1',text:'¿Prueba?',topic:'Átomos'});let picked=new Set();for(let i=0;i<3;i++){let p=a.draw();assert(!picked.has(p.id),'Sin repetición');picked.add(p.id);}assert.equal(picked.size,3);assert.equal(a.state.roundRemaining.length,0);assert(a.draw(),'Ronda nueva');
 a.setQuestion({id:'p2',topic:'Enlaces'});a.draw();let event=a.record('incorrect');assert.equal(a.summary().global.incorrect,1);a.updateEvent(event.id,{outcome:'correct'});assert.equal(a.summary().global.correct,1);a.updateEvent(event.id,{nonEvaluable:true});assert.equal(a.summary().global.evaluable,0);a.updateEvent(event.id,{nonEvaluable:false,void:true});assert.equal(a.summary().global.correct,0);a.updateEvent(event.id,{void:false});
 const t=a.tables();assert(t.individual[0].includes('Nota orientativa (0-10)'));assert.equal(a.summary().students.filter(x=>x.participations===0).length,2);assert(a.exportXLSX().size>1000,'Excel sin dependencias');assert(a.exportCSV().includes('Átomos')===false);assert(a.exportCSV().includes('Enlaces'));
