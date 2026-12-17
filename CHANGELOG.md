@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Modo aula 1.3.0 · En revisión
+
+- Ruleta ampliada y nombres adaptados al espacio de proyección. La animación conserva las velocidades y el frenado.
+- Atómico 5.7 y Enlaces 2.7 muestran el resultado y la explicación en una ventana ampliada solo durante las partidas de aula. Se puede cerrar o pasar al siguiente reto sin repetir la evaluación.
+- Portátiles regenerados con el módulo común y los dos adaptadores.
+
 ## Atómico 5.6 y Enlaces 2.7 · Pendiente de publicación
 - El importador admite tildes compuestas o separadas y CSV de Windows. Los errores de validación del listado señalan la celda.
 
