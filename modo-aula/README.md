@@ -1,4 +1,4 @@
-# Modo aula 1.2.0
+# Modo aula 1.3.0
 
 La fuente compartida es [modo-aula.js](modo-aula.js), basada en la versión 1.1.1 incluida en las fuentes de Enlaces 2.6. Se conserva la [licencia MIT del componente](LICENSE). Las licencias de los simuladores permanecen intactas.
 
@@ -10,6 +10,12 @@ Desde el portal pulsa **Iniciar jornada de aula**, activa Modo aula y entra en *
 - Selecciona el curso en la barra y entra por una tarjeta. **Volver al índice** permite cambiar de laboratorio sin recargar la página. Los resultados y la ronda continúan en el grupo activo. Al cambiar de grupo se cierra la partida y se recupera la sesión de ese grupo. Un turno asignado que se abandona cuenta como sin responder.
 - El Excel maestro se lee una vez. Los grupos permanecen en la memoria de esta pestaña. Guardar JSON y exportar CSV o Excel incluyen solo el curso activo. El detalle identifica la aplicación y las elecciones directas. **Finalizar sesión** cierra únicamente el curso activo. **Cerrar jornada** elimina todos los grupos. Guarda cada curso antes de salir. No se modifica el Excel de origen.
 - La navegación directa, una pestaña independiente y los HTML portátiles funcionan de forma autónoma. Para compartir la jornada, usa el portal servido por HTTP o HTTPS, en una misma pestaña.
+
+## Proyección en clase
+
+La ruleta adapta el tamaño del nombre al espacio disponible. Al responder con Modo aula activo, el laboratorio muestra la corrección ampliada. Usa **Cerrar** o **Esc** para revisar el enunciado y la explicación en la página, o avanza directamente desde la ventana. Las explicaciones largas se pueden desplazar. La ventana permanece abierta hasta que el docente decida continuar.
+
+Los adaptadores pasan a `connectQuiz` dos elementos opcionales, `feedback` (corrección del laboratorio) y `next` (botón de avance). El laboratorio debe completar ambos al procesar la respuesta de forma síncrona. El módulo presenta la misma corrección después de registrarla. Omitir una pregunta o jugar con Modo aula desactivado no abre la ventana.
 
 ## Controles de la ruleta
 

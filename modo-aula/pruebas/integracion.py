@@ -30,7 +30,7 @@ def exercise(browser, lab, portable):
     page.goto(url)
     js, click, loc = page.evaluate, page.click, page.locator
     js('window.testAula=' + ('atomQuiz.aula' if atom else 'aulaEnlaces'))
-    assert js("ModoAula.version==='1.2.0' && !testAula.state.enabled")
+    assert js("ModoAula.version==='1.3.0' && !testAula.state.enabled")
     assert loc('#aulaMount').count() == 1
     click('[data-tab=game]' if atom else '[data-tab=practicar]')
     start = '[data-mode=iso]' if atom else '#quizStart'
@@ -49,6 +49,21 @@ def exercise(browser, lab, portable):
             click(f'#answers [data-answer="{index}"]' if correct else
                   f'#answers button:not([data-answer="{index}"])')
             assert not js('answerQuiz(session[qi].correct)')
+
+        modal = loc('dialog.aulaProjection')
+        if not js('testAula.state.enabled'):
+            assert not modal.count()
+            return
+        assert modal.is_visible()
+        assert modal.locator('#gameFeedback' if atom else '#feedback').inner_text().strip()
+        assert modal.evaluate('d => d.scrollWidth <= d.clientWidth')
+        before = events()
+        if correct:
+            page.keyboard.press('Escape')
+        else:
+            modal.get_by_text('Cerrar',exact=True).click()
+        page.wait_for_selector('dialog.aulaProjection',state='detached')
+        assert events() == before
 
     def wait_draw():
         assert loc(submit).is_disabled() and loc(restart).is_disabled()

@@ -56,6 +56,10 @@ def exercise(browser, width, style, active):
     page.click('#checkGame')
     assert js('game.score===2 && aula.state.events.length') == int(active)
     assert js('game.score') == 2
+    assert loc('.aulaProjection').is_visible() == active
+    if active:
+        page.click('.aulaProjection .aulaButtons button:first-child')
+        page.wait_for_selector('.aulaProjection', state='detached')
     feedback = loc('#gameFeedback').inner_text()
     assert '26 − 12 = 14' in feedback and '12 − 2 = 10' in feedback
     js("""tab('worksheet'); document.querySelectorAll('#worksheetTopics input')

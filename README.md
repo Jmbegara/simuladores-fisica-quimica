@@ -7,7 +7,7 @@ Aplicaciones educativas de JMB para 3.º de ESO. El [portal](./index.html) reún
 | [Laboratorio atómico](./laboratorio-atomico/index.html) | `./laboratorio-atomico/` | 5.7 |
 | [Laboratorio de enlaces](./laboratorio-enlaces/index.html) | `./laboratorio-enlaces/` | 2.7 |
 
-## Modo aula 1.2.0
+## Modo aula 1.3.0
 
 Ambos simuladores comparten [Modo aula](modo-aula/README.md). Está desactivado por defecto en **Jugar** y **Ponte a prueba**. La gestión del alumnado y los resultados es local. Pulsa **Iniciar jornada de aula** en el portal para compartir los turnos entre laboratorios en esa pestaña. Las entradas directas y los portátiles mantienen sesiones independientes. [Plantilla Excel vacía](modo-aula/Plantilla_alumnado.xlsx).
 

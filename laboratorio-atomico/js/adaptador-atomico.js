@@ -1,6 +1,7 @@
 /* JMB · Solo los retos de Jugar participan en la sesión de aula. */
 const atomQuiz = (() => {
   const quiz = ModoAula.connectQuiz({
+    feedback:$('gameFeedback'), next:$('nextGame'),
     metadata: {app:'Laboratorio atómico', activity:'Jugar'},
     mount:'#aulaMount', skip:$('aulaSkip'), status:$('aulaStatus'),
     lock(blocked, drawing) {

@@ -4,6 +4,7 @@
   const api = window.LaboratorioEnlacesQuiz;
   const key = q => q.sessionId + ':' + q.id;
   const quiz = ModoAula.connectQuiz({
+    feedback:el('feedback'), next:el('nextBtn'),
     metadata: {app:'Laboratorio de enlaces', activity:'Ponte a prueba'},
     mount:'#aulaMount', skip:el('aulaSkip'), status:el('aulaStatus'),
     lock(blocked, drawing) {
