@@ -30,7 +30,7 @@ def exercise(browser, lab, portable):
     page.goto(url)
     js, click, loc = page.evaluate, page.click, page.locator
     js('window.testAula=' + ('atomQuiz.aula' if atom else 'aulaEnlaces'))
-    assert js("ModoAula.version==='1.3.0' && !testAula.state.enabled")
+    assert js("ModoAula.version==='1.3.1' && !testAula.state.enabled")
     assert loc('#aulaMount').count() == 1
     click('[data-tab=game]' if atom else '[data-tab=practicar]')
     start = '[data-mode=iso]' if atom else '#quizStart'
@@ -87,11 +87,16 @@ def exercise(browser, lab, portable):
                                      'buffer':b'Nombre\nT01\nT02\nT03\nT01'})
     page.wait_for_function('testAula.state.students.length===3')
     js("testAula.setPresent(testAula.state.students[2].id,false)")
-    page.uncheck('#autoDraw')
+    assert not loc('#autoDraw').is_checked()
     click('#settingsClose')
     assert loc('#quickDraw').is_disabled()
     click(start)
-    assert loc(submit).is_disabled()
+    assert loc('.gamePrompt' if atom else '#question').is_visible()
+    assert not js('testAula.isDrawing() || testAula.currentTurn()')
+    assert loc('#quickDraw').is_enabled() and loc('#quickDraw').inner_text() == 'Sortear'
+    assert loc(submit).is_disabled() and loc('#aulaSkip').is_disabled()
+    assert not loc('#gameBody input:enabled' if atom else '#answers button:enabled').count()
+    assert not events()
     click('#quickDraw')
     first = wait_draw()
     if atom:
